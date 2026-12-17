@@ -1,62 +1,75 @@
-# Publicação inicial no Cloudflare Pages
+# Publicação no Cloudflare Workers
 
-Estado em 16/12/2026: o portal estático está versionado em `site/` e pode ser
-publicado como demonstração histórica de agosto de 2025. Não é uma atualização
-automática dos dados. A origem e as limitações estão visíveis no portal e em
-`VALIDACAO_REAL.md`; o CSV nacional original permanece fora do repositório e
-do pacote público.
+O repositório agora contém a configuração do Worker em `wrangler.jsonc`, o
+roteador da API em `worker.mjs` e os arquivos estáticos em `site/`. O Worker
+serve a API em `/api/v1/*` e encaminha os demais caminhos aos assets estáticos.
+O `run_worker_first` fica limitado às rotas da API para manter os arquivos
+estáticos no caminho direto de assets. Cabeçalhos de `_headers` protegem os
+assets; as respostas geradas pelo Worker definem seus próprios cabeçalhos.
 
-## Conectar o repositório
+## Preparar e publicar
 
-1. Entre no [painel Cloudflare](https://dash.cloudflare.com/) e abra **Workers & Pages**.
-2. Escolha **Create application** e continue para **Pages**.
-3. Selecione **Import an existing Git repository** e conecte sua conta GitHub.
-4. Escolha `murilo-mg/rastro-de-territorio`.
-5. No setup, configure:
+No terminal, na raiz do repositório:
 
-   | Campo | Valor |
-   | --- | --- |
-   | Project name | `rastro-de-territorio` ou outro nome livre |
-   | Production branch | `feat/portal-api-seguranca` para a primeira publicação desta versão |
-   | Framework preset | `None` |
-   | Build command | Deixe vazio |
-   | Build output directory | `site` |
-   | Root directory | deixe o padrão (`/`) |
-   | Environment variables | nenhuma |
+```bash
+node --test testes/worker.test.mjs
+npx wrangler login
+npx wrangler deploy
+```
 
-6. Inicie o deploy. O Pages deve mostrar a URL `*.pages.dev` do projeto.
-7. Abra a URL e confira a página inicial, agosto de 2025, o total 1.842, os
-   downloads e o caderno. Em DevTools > Network, confirme `index.html` e
-   `_headers`; em Headers da resposta confira `Content-Security-Policy`,
-   `X-Content-Type-Options`, `Referrer-Policy` e `X-Frame-Options`.
+`wrangler login` abre a autenticação OAuth na sua conta Cloudflare. Revise o
+nome `rastro-de-territorio` e a configuração `assets.directory = "./site"`
+antes do deploy. Se esse nome já corresponder ao Worker publicado, o deploy
+atualiza essa implantação; se não, o Wrangler cria outro Worker no escopo da
+conta autenticada. A configuração habilita `workers.dev`.
 
-O branch `feat/portal-api-seguranca` já foi enviado ao GitHub. Os commits
-posteriores nessa branch geram deploys automáticos enquanto ela estiver
-configurada como branch de produção. Depois de integrar a branch à `main`,
-altere a **Production branch** do Pages para `main` em Settings > Builds &
-deployments > Branch control.
+Depois do deploy, confira:
 
-## Domínio próprio
+```bash
+curl -I 'https://SEU-WORKER.workers.dev/'
+curl 'https://SEU-WORKER.workers.dev/api/v1/status'
+curl 'https://SEU-WORKER.workers.dev/api/v1/openapi.json'
+curl 'https://SEU-WORKER.workers.dev/api/v1/serie?inicio=2025-08&fim=2026-07'
+```
 
-Depois de conferir o endereço `pages.dev`, abra **Custom domains** no projeto,
-adicione um domínio que você controla e siga a configuração DNS indicada pelo
-Cloudflare. O endereço `pages.dev` já usa HTTPS. Não é necessário publicar a
-API local para hospedar este portal estático.
+O domínio público atual foi informado pelo autor como
+`https://rastro-de-territorio.murilo-goncalves.workers.dev/`. O pacote da
+versão com API também precisa ser publicado antes de `/api/v1/*` responder.
 
-## Limites desta publicação
+## Acrescentar meses
 
-- O portal contém agosto de 2025 apenas; não representa dados atuais.
-- A cobertura observacional continua desconhecida e não há mapa ou validação espacial.
-- O filtro municipal altera a contagem da tabela, enquanto downloads e cadernos
-  preservam o mês completo.
-- A origem do arquivo real é documentada como INPE, com acesso e hash em
-  `VALIDACAO_REAL.md`. A identidade SHA-256 verifica integridade, não autentica
-  o servidor ou o conteúdo científico.
-- Esta branch inclui o código-fonte; o repositório não declara uma licença de
-  código. As tabelas derivadas seguem a atribuição e a licença descritas no
-  portal e em `DADOS.md`.
-- A URL pública deve ser tratada como uma publicação acessível a qualquer pessoa.
+O primeiro deploy tinha apenas agosto de 2025. O `site/` versionado agora contém
+16 meses até novembro de 2026. Para buscar novos meses ausentes, processar,
+conferir hashes e gerar um pacote novo sem sobrescrever o atual:
 
-Referências oficiais: [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/),
-[build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) e
-[headers](https://developers.cloudflare.com/pages/configuration/headers/).
+```bash
+rastro atualizar --inicio 2025-09 --fim 2026-11 --saida /tmp/rastro-publicacao-2
+```
+
+O intervalo é inclusivo e limitado a 120 meses encerrados. Aquisições já
+preservadas em `dados/coletas` são reutilizadas. O comando pode baixar uma
+quantidade grande de dados e levar tempo; execute lotes menores quando estiver
+fazendo um backfill inicial. Confira o novo catálogo, manifesto e séries locais
+antes da publicação. Só depois atualize o diretório `site/` e execute
+`npx wrangler deploy`.
+
+O Worker não coleta dados em tempo de requisição nem dispara atualizações
+agendadas. Isso evita uma requisição pública alterar o catálogo e deixa a
+revisão dos novos dados no fluxo de publicação.
+
+## Limites e interpretação
+
+- Detecções não são incêndios distintos nem área queimada. Cobertura de
+  observação permanece desconhecida; meses ausentes ficam explicitamente
+  identificados como lacunas.
+- Os hashes registram a integridade dos artefatos, não autenticam o servidor
+  que forneceu o CSV nem a validade científica do conteúdo.
+- A API do Worker consulta o catálogo estático publicado e não permite escrita,
+  CORS ou acesso a arquivos fora da lista de artefatos.
+- O projeto não define licença para o código. As tabelas seguem atribuição e
+  licença dos dados descritas em `DADOS.md`.
+
+Referências oficiais do Cloudflare: [Workers Static Assets e bindings](https://developers.cloudflare.com/workers/static-assets/binding/),
+[cabeçalhos em assets](https://developers.cloudflare.com/workers/static-assets/headers/),
+[autenticação Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/general/)
+e [deploy Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/workers/).

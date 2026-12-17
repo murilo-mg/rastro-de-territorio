@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from rastro.atualizacao import atualizar_periodos, meses_entre
 from rastro.caderno import gerar_caderno
 from rastro.coleta import url_mensal
 from rastro.execucao import _hash_manifesto, executar_snapshot
@@ -53,6 +54,23 @@ class TestAtualizacao(unittest.TestCase):
                 self.assertIn(mes, texto)
                 self.assertNotIn("agosto", texto)
                 self.assertIn(f"Os {n} dias UTC", texto)
+
+    def test_intervalo_incremental_e_reuso_sem_nova_coleta(self):
+        self.assertEqual(meses_entre("2025-12", "2026-02"),
+                         ["2025-12", "2026-01", "2026-02"])
+        with self.assertRaisesRegex(ValueError, "posterior"):
+            meses_entre("2025-09", "2025-08")
+        with self.assertRaisesRegex(ValueError, "120 meses"):
+            meses_entre("2010-01", "2026-12")
+        resultados = self.raiz / "resultados-existentes"
+        resultados.mkdir()
+        p, _ = exportar_resultado(self.resultado(), resultados)
+        with patch("rastro.atualizacao.coletar_mes", side_effect=AssertionError("não deveria coletar")):
+            pagina = atualizar_periodos("2025-08", "2025-08", resultados=resultados,
+                                        coletas=self.raiz / "coletas", saida=self.raiz / "portal-novo")
+        self.assertTrue(pagina.is_file())
+        self.assertEqual(json.loads((pagina.parent / "catalogo.json").read_text())["versao_portal"], 4)
+        self.assertTrue(p.is_dir())
 
     def test_recortes_invalidos(self):
         for mes in ["2025-13", "2025-00", "25-08", "2025-8", "2025-08/../../", "2000-01", None, True]:
@@ -116,13 +134,17 @@ class TestAtualizacao(unittest.TestCase):
                     for mes in ("2025-08", "2025-09")]
         entrada = gerar_portal(caminhos, self.raiz / "portal")
         catalogo = json.loads((entrada.parent / "catalogo.json").read_text())
-        self.assertEqual(catalogo["versao_portal"], 2)
+        self.assertEqual(catalogo["versao_portal"], 4)
         self.assertEqual([r["mes"] for r in catalogo["resultados"]], ["2025-08", "2025-09"])
         self.assertEqual([r["deteccoes"] for r in catalogo["resultados"]], [2, 1])
+        self.assertEqual(len(catalogo["resultados"][0]["dias"]), 31)
+        self.assertEqual(len(catalogo["resultados"][0]["municipios_diarios"][0]["valores"]), 31)
         for r in catalogo["resultados"]:
             verificar_resultado(entrada.parent / "resultados" / r["execucao_sha256"])
         self.assertIn("Cobertura desconhecida", entrada.read_text())
         self.assertIn("Sintética", entrada.read_text())
+        self.assertIn("id=\"serie-diaria\"", entrada.read_text())
+        self.assertIn("id=\"ranking\"", entrada.read_text())
         cabecalhos = (entrada.parent / "_headers").read_text()
         self.assertIn("X-Content-Type-Options: nosniff", cabecalhos)
         self.assertIn("frame-ancestors 'none'", cabecalhos)

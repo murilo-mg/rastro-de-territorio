@@ -37,6 +37,9 @@ jobs:
       - name: Executar testes
         run: python -m unittest discover -s testes -p 'test_*.py' -v
 
+      - name: Testar API do Worker
+        run: node --test testes/worker.test.mjs testes/worker_publication.test.mjs
+
       - name: Instalar Chromium headless
         run: python -m playwright install --with-deps --only-shell chromium
 

@@ -1,5 +1,35 @@
 # Diagnóstico inicial e plano de evolução
 
+## Atualização em 17/12/2026
+
+Esta revisão substituiu a consulta simples por um painel de exploração com
+resumo do recorte, série diária, ranking pesquisável, filtro de município,
+metadados de execução e links para artefatos. A publicação local `site/` contém
+agora 16 meses consecutivos de agosto de 2025 a novembro de 2026. Os quinze
+meses novos foram coletados do endereço mensal fixo do INPE, validados e
+preservados sob `dados/coletas/`; a montagem não publicou CSVs nacionais.
+
+O comando `rastro atualizar --inicio AAAA-MM --fim AAAA-MM --saida PASTA`
+reutiliza resultados existentes, coleta apenas os meses ausentes, processa e
+gera uma publicação nova sem sobrescrever a atual. O lote foi montado em
+`/tmp/rastro-backfill-preview`, conferido como catálogo v4 e então copiado para
+`site/` após revisão. A API Cloudflare no `worker.mjs` expõe `/api/v1/*` sobre
+esse catálogo; `wrangler.jsonc` configura a combinação Worker + assets e o
+OpenAPI fica disponível em `/api/v1/openapi.json`. A API FastAPI local segue
+disponível como serviço separado.
+
+O teste Chromium conferiu a página de 16 meses, filtros, consulta municipal,
+série diária, busca, URL compartilhável, downloads, largura móvel e fallback
+sem JavaScript. Foram acrescentados testes Node para o roteador do Worker e
+para o catálogo publicado. A página pública que o autor informou continua no
+Cloudflare; esta alteração ainda precisa de novo deploy para que a API e o
+histórico novo apareçam naquele endereço.
+
+Pontos ainda pendentes: configurar uma rotina agendada de coleta e deploy,
+medir a carga da API em produção, definir retenção e backup com restauração,
+diagnóstico espacial e licença do código. A atualização permanece manual e
+revisável; nenhum job dispara coleta ou publicação em background.
+
 Este diagnóstico foi escrito em 19/10/2026, na revisão `77d59af`.
 Direção informada pelo autor: **público geral consultando um painel na internet**.
 As observações e caixas de tarefas abaixo registram o estado daquela revisão.

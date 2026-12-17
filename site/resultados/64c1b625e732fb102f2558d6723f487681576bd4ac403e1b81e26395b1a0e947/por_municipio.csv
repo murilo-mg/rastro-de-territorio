@@ -1,0 +1,23 @@
+municipio_id,nomes_json,deteccoes,sem_nome,nomes_divergentes
+1300300,"[""AUTAZES""]",4,0,false
+1300409,"[""BARCELOS""]",8,0,false
+1300508,"[""BARREIRINHA""]",2,0,false
+1300805,"[""BORBA""]",2,0,false
+1300839,"[""CAAPIRANGA""]",2,0,false
+1300904,"[""CANUTAMA""]",3,0,false
+1301605,"[""FONTE BOA""]",1,0,false
+1301902,"[""ITACOATIARA""]",2,0,false
+1302207,"[""JURUÁ""]",1,0,false
+1302306,"[""JUTAÍ""]",1,0,false
+1302504,"[""MANACAPURU""]",1,0,false
+1302603,"[""MANAUS""]",1,0,false
+1302702,"[""MANICORÉ""]",1,0,false
+1303007,"[""NHAMUNDÁ""]",1,0,false
+1303205,"[""NOVO AIRÃO""]",1,0,false
+1303536,"[""PRESIDENTE FIGUEIREDO""]",2,0,false
+1303601,"[""SANTA ISABEL DO RIO NEGRO""]",1,0,false
+1303809,"[""SÃO GABRIEL DA CACHOEIRA""]",1,0,false
+1304062,"[""TABATINGA""]",2,0,false
+1304203,"[""TEFÉ""]",2,0,false
+1304260,"[""UARINI""]",1,0,false
+1304401,"[""URUCURITUBA""]",1,0,false

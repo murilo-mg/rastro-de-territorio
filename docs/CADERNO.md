@@ -113,10 +113,13 @@ Limites de concorrência e durabilidade permanecem descritos no contrato.
 ## Validação desta etapa
 
 Na etapa original, 169 testes offline passaram com Python 3.12.14 no Linux.
-Em 16/12/2026, a suíte ampliada passou com 210 testes. Eles cobrem limites,
+Em 17/12/2026, a suíte passou com 212 testes Python; os testes da API Worker
+também passaram em Node. Eles cobrem limites,
 snapshots, identidade, agregações, referência adulterada, extração ODS
 reproduzível, matriz com margens incoerentes, conferência cadastral alterada,
 novos CSVs, leitura histórica, HTML/JSON, CSP, publicação, falhas e CLI.
+O teste de navegador exercita o painel de 16 meses, as séries diárias e a busca
+municipal, além do fallback sem JavaScript e da largura móvel.
 
 | Resultado real nas regras 5 | Valor |
 | --- | --- |
