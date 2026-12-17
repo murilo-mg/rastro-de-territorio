@@ -9,21 +9,22 @@ Os comandos completos e as saídas da fixture estão no [README](../README.md).
 ## Pergunta e recorte
 
 Como as detecções do satélite de referência se distribuíram pelo Amazonas
-em agosto de 2025, e quais limitações devemos considerar ao interpretar esses números?
+em um mês UTC escolhido, e quais limitações devemos considerar ao interpretar esses números?
 
 | Critério | Regra implementada |
 | --- | --- |
 | Estado | `estado_id` inteiro positivo, selecionado quando igual a `13` |
 | Satélite | Igualdade exata com `AQUA_M-T` após aparar espaços |
-| Início | `2025-08-01T00:00:00Z`, inclusive |
-| Fim | `2025-09-01T00:00:00Z`, exclusive |
+| Início | Primeiro dia do mês escolhido, 00:00 UTC, inclusive |
+| Fim | Primeiro dia do mês seguinte, 00:00 UTC, exclusive |
 | Tempo | UTC; o horário local do computador não altera o recorte |
 | Latitude | `Decimal` finito entre -90 e 90, inclusive |
 | Longitude | `Decimal` finito entre -180 e 180, inclusive |
 
-Esses critérios estão fixos no código; não são parâmetros da linha de comando.
+O mês é informado por `--mes AAAA-MM` e o padrão é `2025-08`; são aceitos
+meses entre 2003 e 9998. Estado, satélite e fuso permanecem fixos.
 `AQUA_M-M` e outros satélites ficam fora do recorte. O nome textual do estado
-não substitui o código. Não há conferência de códigos com uma tabela oficial,
+não substitui o código. Há conferência cadastral com a DTB 2025, mas não há
 teste de ponto dentro de polígono, validação de datum ou transformação de CRS.
 A precisão decimal não informa a precisão do sensor.
 
@@ -81,7 +82,7 @@ Código vazio vira `None`; código malformado ou com prefixo de outra UF vira
 aparado e preservado com maiúsculas, acentos e grafia originais; vazio vira `None`.
 O nome não é usado para inferir um código ausente. Os valores brutos originais
 continuam preservados no snapshot, inclusive códigos que não foram aceitos.
-Nas regras 4, a execução acrescenta uma comparação cadastral separada contra
+Nas regras 4 e 5, a execução acrescenta uma comparação cadastral separada contra
 a DTB 2025 preservada. Essa comparação não altera a classificação do leitor,
 os códigos aceitos ou os nomes originais e não testa pontos em polígonos.
 
@@ -200,7 +201,7 @@ de focos não é mantida em memória; as tabelas finais são materializadas no r
   participa das duas contagens, que não devem ser somadas como categorias exclusivas.
 
 Cada uma das tabelas precisa somar exatamente `ids_selecionados_unicos`.
-Recorte vazio gera 31 dias com zero e lista municipal vazia. Uma repetição de
+Recorte vazio gera todos os dias do mês com zero e lista municipal vazia. Uma repetição de
 ID ou falha de leitura impede a conclusão; o CLI não publica tabelas parciais.
 Zero detecções em um dia não comprova ausência de fogo ou cobertura completa.
 
@@ -232,16 +233,17 @@ prazo total de 900 segundos para toda a execução.
 
 O leitor trabalha com uma linha limitada por vez. O controle de IDs usa disco
 temporário, sem manter um conjunto completo em memória. Grupos por dia,
-código e nome também são acumulados no SQLite. O resultado final depende
-do número de grupos e nomes distintos. Não há limite medido
-de RAM, quota ou reserva de disco para o SQLite temporário, medição de desempenho
-do arquivo nacional ou limite global de execuções concorrentes. Cada chamada
-usa seu próprio banco temporário, normalmente removido ao terminar ou falhar;
-interrupção abrupta pode deixar arquivos temporários.
+código e nome também são acumulados no SQLite. O banco configura até 512 MiB
+em páginas SQLite; a materialização final admite até 1.000 grupos municipais
+e 512 KiB de nomes distintos acumulados. Essas proteções não reservam disco
+contra outros processos nem representam um orçamento global de RAM ou de
+execuções concorrentes. Cada chamada usa seu próprio banco temporário,
+normalmente removido ao terminar ou falhar; interrupção abrupta pode deixar
+arquivos temporários.
 
 Limite excedido, UTF-8 inválido, cabeçalho inválido ou CSV estruturalmente inválido
 interrompem o CLI do leitor com código 2 e erro em stderr, sem resumo parcial
-em stdout. A API propaga exceções; consumidores de `ler_csv` devem descartar
+em stdout. A função `ler_csv` propaga exceções; seus consumidores devem descartar
 resultados parciais se ocorrer uma falha. A futura importação persistente ainda
 precisa definir como ativar apenas resultados concluídos.
 
@@ -265,8 +267,9 @@ do hash. A extensão `.csv` não comprova conteúdo válido.
 
 A data local não é a data da observação, da publicação do INPE ou de execução
 do processamento. Reutilizar os mesmos bytes preserva o manifesto inicial,
-inclusive nome e data; não cria histórico de coletas. Uma futura coleta HTTP
-precisará registrar URL e metadados sem confundir Last-Modified com publicação.
+inclusive nome e data; não cria histórico de coletas. O comando `rastro coletar`
+grava URL, data de acesso, ETag e Last-Modified em `aquisicao.json`, fora do
+snapshot. Last-Modified não é tratado como data de publicação original.
 
 ### Publicação e integridade
 
@@ -291,9 +294,10 @@ precisará registrar URL e metadados sem confundir Last-Modified com publicaçã
   mudar permissões ou substituir arquivos. Não há assinatura digital nem
   proteção absoluta contra alterações por quem controla o armazenamento.
 
-O processamento verifica a entrada e depois a reabre para ler o CSV; não faz
-uma nova comparação de hash ao final nem trava contra edição externa durante
-a leitura. Mantenha o armazenamento sob controle local. O hash do CSV não
+O processamento verifica a entrada e depois a reabre para ler o CSV. O leitor
+calcula SHA-256 dos bytes efetivamente consumidos e confere hash e tamanho
+antes de concluir; uma alteração detectada impede a publicação. A verificação
+não impede escrita externa concorrente no armazenamento. O hash do CSV não
 cobre o manifesto do snapshot e não prova procedência científica.
 
 ### Espaço e tempo
@@ -314,15 +318,16 @@ garantia geral contra trocas concorrentes de caminhos ou links em ancestrais.
 
 ## Execução e manifesto
 
-`executar_snapshot(diretorio, perfil="fixture")` retorna `ResultadoExecucao`
+`executar_snapshot(diretorio, perfil="fixture", recorte=Recorte("2025-08"))`
+retorna `ResultadoExecucao`
 com hash e tamanho do snapshot, IDs selecionados únicos, resumo, agregações,
 manifesto e `execucao_sha256`. Essa API não grava arquivos nem cria banco
 persistente. `exportar_resultado` publica o resultado; o
-[CLI do README](../README.md#executar-o-exemplo-sintético) combina as duas APIs.
+[CLI do README](../README.md#instalar-e-processar) combina as duas APIs.
 
 O manifesto de execução contém:
 
-- `versao_manifesto_execucao = 3` e `versao_regras = 4`.
+- `versao_manifesto_execucao = 4` e `versao_regras = 5`.
 - `snapshot`: SHA-256 e tamanho da entrada.
 - `recorte`: estado, satélite, início inclusivo, fim exclusivo e fuso UTC da agregação.
 - `perfil` e `limites`: os seis limites efetivos do leitor.
@@ -340,8 +345,8 @@ em UTF-8. Não é hash do código, dos objetos `Foco` ou dos bytes do JSON
 formatado exportado. A assinatura interna de um foco serve somente
 à classificação de repetições; não é publicada no manifesto.
 
-Mesmo snapshot, regras e perfil produzem a mesma identidade nas condições
-testadas. Outro perfil altera o manifesto e o hash, mesmo que as contagens
+Mesmo snapshot, regras, perfil e mês produzem a mesma identidade nas condições
+testadas. Outro perfil ou mês altera o manifesto e o hash, mesmo que as contagens
 sejam iguais. Mudar um byte do original altera a identidade da entrada, mesmo
 que seja só uma linha vazia. Caminho, data da cópia e horário de execução não
 fazem parte do hash da execução.
@@ -361,7 +366,7 @@ hash do código. A versão das regras é uma constante manual. Assim, igualdade
 de `execucao_sha256` não comprova que dois códigos diferentes executaram o
 mesmo processamento nem certifica igualdade de todos os focos interpretados.
 A comparação após reexecução confere os cinco artefatos determinísticos
-das regras 4 (três nas regras 3).
+das regras 4 e 5 (três nas regras 3).
 Também existe leitura independente por `verificar_resultado(diretorio)`:
 ela valida os arquivos exportados sem reler ou reexecutar o snapshot.
 
@@ -372,13 +377,14 @@ distintas, e nenhuma substitui as demais.
 
 ## CLI e exportação
 
-`PYTHONPATH=src python3 -m rastro` recebe `--csv` ou `--snapshot`,
-`--perfil fixture|mensal` e `--saida`. No modo CSV, `--snapshots` define a
+`rastro` recebe `--csv` ou `--snapshot`, `--mes AAAA-MM`,
+`--perfil fixture|mensal` e `--saida`. Sem instalação, use
+`PYTHONPATH=src python3 -m rastro`. No modo CSV, `--snapshots` define a
 raiz de cópias. O padrão de saída é `dados/resultados/<execucao_sha256>/`.
 Os erros de argumentos, leitura, identidade ou publicação terminam com código
 2 e mensagem em stderr; stdout só recebe o resumo após a conclusão.
 
-O diretório das regras 4 contém `manifesto.json` (manifesto e hash),
+O diretório das regras 4 e 5 contém `manifesto.json` (manifesto e hash),
 `por_dia.csv`, `por_municipio.csv`, `por_municipio_dia.csv`,
 `conferencia_municipal.csv` e `contexto.json`. CSVs são UTF-8 com LF,
 vírgula e cabeçalho. `nomes_json` é uma lista JSON dentro da célula CSV,
@@ -394,8 +400,9 @@ divergentes ou sem referência. As duas conferências de divergência de nomes
 A publicação usa trava POSIX não bloqueante na raiz de saída, grava os seis
 arquivos em pasta temporária, executa `fsync` nos arquivos e renomeia a pasta
 completa. Falhas normais removem o temporário; interrupção abrupta pode deixar
-`.tmp-*`. Não há `fsync` dos diretórios, quota da exportação ou garantia de
-durabilidade após queda de energia. A trava coordena publicações na mesma raiz,
+`.tmp-*`. Cada artefato determinístico é limitado a 16 MiB antes da publicação.
+Não há `fsync` dos diretórios nem garantia de durabilidade após queda de energia.
+A trava coordena publicações na mesma raiz,
 não limita execuções simultâneas nem gravações externas não cooperantes.
 
 Ao encontrar o mesmo resultado, a exportação compara manifesto e CSVs byte
@@ -411,17 +418,18 @@ não muda de formato; os novos resultados ficam em outro hash de execução.
 
 ## Verificação independente e caderno local
 
-`rastro.resultado.verificar_resultado()` aceita duas combinações: manifesto
-2/regras 3/agregações 1 com quatro arquivos, e manifesto 3/regras 4/agregações
-2 com seis arquivos. A pasta pode ter outro nome: a identidade é lida do
-manifesto. O recorte e os perfis precisam corresponder aos implementados.
+`rastro.resultado.verificar_resultado()` aceita três combinações: manifesto
+2/regras 3/agregações 1 com quatro arquivos; manifesto 3/regras 4/agregações
+2 com seis arquivos; e manifesto 4/regras 5/agregações 2 com seis arquivos.
+A pasta pode ter outro nome: a identidade é lida do manifesto. As versões
+históricas exigem agosto de 2025; a versão 4 valida o mês registrado.
 Outras versões, incluindo manifesto 1, são recusadas. A leitura histórica
 não modifica resultados nem cria matriz ou conferência retroativamente.
 
 O verificador confere estrutura, tipos, limites das contagens, SHA-256
 canônico, igualdade entre IDs e selecionadas, partição das linhas lidas,
-31 datas ordenadas, somas diárias e municipais, códigos únicos e ordenados,
-nomes, ausências e problemas por campo. Nas regras 4, confere também códigos
+o calendário completo e ordenado do mês, somas diárias e municipais, códigos
+únicos e ordenados, nomes, ausências e problemas por campo. Nas regras 4 e 5, confere também códigos
 e dimensão da matriz, somas de linhas/colunas e identidade da referência;
 recalcula a conferência cadastral a partir dos nomes preservados. Reconstitui
 todos os artefatos determinísticos da versão e exige igualdade byte a byte. Até uma mudança de formatação
@@ -443,7 +451,7 @@ validar a associação de cada observação ao município sem reprocessar a entr
 `rastro.caderno.gerar_caderno()` verifica a exportação e gera um HTML completo
 fora da pasta original. A apresentação não altera o manifesto, o hash da
 execução ou as versões das regras. O formato visual tem versão própria,
-atualmente 2, salvo por padrão em `dados/cadernos/v2/`. Mesmos arquivos
+atualmente 3, salvo por padrão em `dados/cadernos/v3/`. Mesmos arquivos
 exportados e gerador produzem os mesmos bytes;
 mudanças de contexto alteram o HTML mesmo sem alterar o hash da execução.
 
@@ -453,14 +461,14 @@ O temporário é removido em falhas ordinárias. Uma publicação concorrente po
 falhar com código 2; execute novamente para conferir/reutilizar. Arquivos
 existentes idênticos são reutilizados; divergentes exigem outro caminho.
 O sistema de arquivos precisa suportar hard links. Não há `fsync` do diretório,
-quota de HTML ou garantia após queda de energia. Interrupções abruptas podem
+garantia após queda de energia. O HTML tem limite de 32 MiB. Interrupções abruptas podem
 deixar `.rastro-caderno-*`.
 
 O HTML carrega todos os grupos em memória, com limite de 10.000 grupos,
 e contém a tabela completa também sem JavaScript. Há busca por código/nome
 e ordenação, série diária com origem em zero e tabela de valores exatos.
 O gráfico geral e os indicadores gerais não mudam com a busca municipal.
-Nas regras 4, controles próprios selecionam até três grupos para um segundo
+Nas regras 4 e 5, controles próprios selecionam até três grupos para um segundo
 gráfico baseado na matriz município × dia, com eixo comum começando em zero.
 O resumo mostra total, participação no recorte, dias com detecções, máximo
 diário e todas as datas UTC empatadas no máximo. A matriz completa permanece
@@ -483,11 +491,12 @@ sintéticas não são detectadas automaticamente. Detalhes em [CADERNO.md](CADER
 `referencias/ibge/dtb2025/` versiona o ODS municipal original (206.091 bytes),
 o CSV com 62 municípios do Amazonas e o manifesto. O hash do manifesto é
 fixado em `territorio.py`; hashes de ODS e CSV são conferidos antes de usar
-a referência. Não há consulta HTTP durante a execução. A receita reproduz
+a referência. O pacote instalado inclui uma cópia desses três arquivos.
+Não há consulta HTTP durante a execução. A receita reproduz
 o CSV diretamente do ODS, sem bibliotecas externas de planilhas.
 
-A referência é IBGE DTB 2025, data-base 31/12/2025, posterior ao recorte de
-agosto de 2025. A comparação não identifica a edição territorial usada pelo
+A referência é IBGE DTB 2025, data-base 31/12/2025, posterior ao recorte
+validado de agosto de 2025. A comparação não identifica a edição territorial usada pelo
 INPE nem valida coordenadas contra limites espaciais. Código desconhecido
 permanece selecionado, com diagnóstico; nomes não inferem códigos.
 
@@ -512,12 +521,47 @@ Isso não confirma unidades, completude da cobertura, estabilidade dos IDs,
 CRS ou plausibilidade científica de todos os campos.
 Datas da listagem não são tratadas como datas de publicação original.
 
-A [FAQ do INPE, itens 3, 5 e 36](https://data.inpe.br/queimadas/faq/) confirma
-acesso sem custo e orienta citar o INPE e registrar a data de acesso.
-Não foi confirmada nesta revisão uma licença específica de redistribuição
-do arquivo mensal. Não se atribui uma licença presumida aos dados reais.
-O repositório versiona a fixture sintética; condições de uso e atribuição
-devem ser verificadas antes de redistribuir dados reais ou publicar derivados.
+A [FAQ do INPE, itens 3, 5, 36 e 46](https://data.inpe.br/queimadas/faq/)
+confirma acesso sem custo, orienta citar o INPE e registrar a data de acesso,
+e informa CC BY-SA 4.0 para os dados do Programa Queimadas. As tabelas
+derivadas distribuídas pelo projeto seguem a mesma licença, identificando
+filtragem e agregação. A licença do código do repositório continua indefinida.
+
+## Coleta, portal e API de leitura
+
+`rastro coletar --mes AAAA-MM` monta um endereço mensal fixo no servidor do
+INPE e aceita apenas meses encerrados em UTC. HTTPS, verificação de certificado,
+ausência de redirecionamentos, prazo, limite de bytes e três tentativas no
+máximo protegem a aquisição. O CSV inteiro é validado antes de criar o snapshot;
+falhas não substituem coletas anteriores. `aquisicao.json` registra URL,
+horário de acesso, tamanho, hash e metadados de resposta. A coleta, por si só,
+não executa o recorte nem atualiza uma publicação.
+
+`rastro portal RESULTADO... --saida PASTA` aceita um resultado verificado por
+mês e cria uma pasta nova com `index.html`, catálogo JSON, resumo CSV, cadernos
+e os artefatos determinísticos. Reconstrói os CSVs dos objetos verificados,
+limita o pacote a 128 MiB e não inclui o CSV nacional original. O portal
+mostra a cobertura como desconhecida; o filtro municipal altera apenas a
+contagem visível e a URL compartilhável. Cadernos e downloads mantêm o mês
+completo. Uma pasta de destino existente não é substituída.
+
+No catálogo versão 2, `aquisicao` é `null` por padrão. Com
+`--aquisicao CAMINHO`, repetível, o portal lê registros `aquisicao.json`
+limitados a 4 KiB e associa cada um a um resultado pelo mês, SHA-256 e tamanho
+do snapshot. Registros extras, duplicados, malformados, links simbólicos
+diretos e associações divergentes são recusados antes da publicação. O catálogo inclui
+URL e data de acesso registradas para as associações válidas e marca a origem
+como `coleta_registrada`; sem registro, indica `entrada_local`. A data de
+acesso não é a data da observação nem da publicação pelo INPE. O arquivo de
+aquisição é um registro local, fora do hash da execução; pode ser editado por
+quem controla o armazenamento e não autentica
+o servidor remoto. O portal não inclui o CSV original.
+
+`rastro servir RESULTADO...` inicia uma API FastAPI opcional em `127.0.0.1`.
+Ela verifica as exportações na partida, guarda agregações e downloads em
+memória, exige hosts explícitos, limita consultas e não habilita CORS
+permissivo. A API não serve o CSV original, aceita apenas leitura e não
+substitui HTTPS e controles operacionais de uma hospedagem pública.
 
 ## Arquivos fora do Git e pendências
 
@@ -532,6 +576,8 @@ As agregações por dia e código municipal, exportação, verificação indepen
 matriz município × dia, conferência cadastral e interface HTML local estão implementadas.
 Para avançar na análise, falta aprofundar a conferência de metodologia e unidades
 com a fonte, avaliar a estabilidade dos IDs e medir recursos e desempenho de
-forma sistemática. Persistência em banco, outros períodos, mapa e
-interface web hospedada ainda são etapas futuras.
+forma sistemática. Hospedagem pública, política de retenção, cobertura do
+caderno em navegador automatizado, mapa e diagnóstico espacial ainda são
+etapas futuras. A procedência da coleta pode ser associada ao catálogo do
+portal, e o CI confere os fluxos principais do portal no Chromium.
 O comportamento atual não determina a edição da malha municipal usada pela fonte.

@@ -33,9 +33,9 @@ class TestManifestoExecucao(unittest.TestCase):
 
         self.assertEqual(
             resultado.manifesto["versao_manifesto_execucao"],
-            3,
+            4,
         )
-        self.assertEqual(resultado.manifesto["versao_regras"], 4)
+        self.assertEqual(resultado.manifesto["versao_regras"], 5)
         self.assertEqual(resultado.manifesto["referencia_municipal"]["edicao"], 2025)
         self.assertEqual(resultado.manifesto["recorte"], {
             "estado_id": 13, "satelite": "AQUA_M-T",

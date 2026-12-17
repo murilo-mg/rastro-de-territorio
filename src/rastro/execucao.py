@@ -9,7 +9,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .agregacoes import AcumuladorAgregacoes
-from .leitor import Foco, PERFIS, ler_csv, ESTADO_ID, SATELITE, INICIO, FIM
+from .leitor import Foco, PERFIS, ler_csv
+from .recorte import Recorte
+from .limites import LIMITE_SQLITE
 from .snapshot import verificar_snapshot
 from .territorio import carregar_referencia, conferir_municipios
 
@@ -94,18 +96,13 @@ def _criar_manifesto_execucao(
     resumo,
     agregacoes,
     referencia,
+    recorte,
 ):
     return {
-        "versao_manifesto_execucao": 3,
-        "versao_regras": 4,
+        "versao_manifesto_execucao": 4,
+        "versao_regras": 5,
         "referencia_municipal": referencia.descricao,
-        "recorte": {
-            "estado_id": ESTADO_ID,
-            "satelite": SATELITE,
-            "inicio_inclusive": INICIO.isoformat(),
-            "fim_exclusive": FIM.isoformat(),
-            "fuso_agregacao": "UTC",
-        },
+        "recorte": recorte.descricao,
         "snapshot": {
             "sha256": snapshot.sha256,
             "bytes": snapshot.bytes,
@@ -143,7 +140,7 @@ def _hash_manifesto(manifesto):
     return hashlib.sha256(canonico).hexdigest()
 
 
-def executar_snapshot(diretorio, *, perfil="fixture"):
+def executar_snapshot(diretorio, *, perfil="fixture", recorte=Recorte()):
     """
     Verifica o snapshot e executa o leitor sobre os bytes preservados.
 
@@ -163,6 +160,10 @@ def executar_snapshot(diretorio, *, perfil="fixture"):
         banco = Path(pasta) / "identidades.sqlite3"
 
         with sqlite3.connect(banco) as conexao:
+            conexao.execute("PRAGMA page_size=4096")
+            conexao.execute(f"PRAGMA max_page_count={LIMITE_SQLITE // 4096}")
+            conexao.execute("PRAGMA cache_size=-8192")
+            conexao.execute("PRAGMA temp_store=FILE")
             conexao.execute("""
                 CREATE TABLE identidades (
                     source_id TEXT PRIMARY KEY,
@@ -170,9 +171,10 @@ def executar_snapshot(diretorio, *, perfil="fixture"):
                     assinatura BLOB NOT NULL
                 ) WITHOUT ROWID
             """)
-            acumulador = AcumuladorAgregacoes(conexao)
+            acumulador = AcumuladorAgregacoes(conexao, recorte)
 
-            for resultado in ler_csv(original, limites=limites):
+            for resultado in ler_csv(original, limites=limites, recorte=recorte,
+                                     sha256_esperado=snapshot.sha256, bytes_esperados=snapshot.bytes):
                 contagens["lidas"] += 1
                 contagens[resultado.categoria] += 1
 
@@ -238,6 +240,7 @@ def executar_snapshot(diretorio, *, perfil="fixture"):
         resumo=resumo,
         agregacoes=agregacoes,
         referencia=referencia,
+        recorte=recorte,
     )
     execucao_sha256 = _hash_manifesto(manifesto)
 

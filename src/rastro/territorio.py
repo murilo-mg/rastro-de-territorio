@@ -13,6 +13,8 @@ from zipfile import BadZipFile, ZipFile
 
 
 RAIZ_REFERENCIA = Path(__file__).resolve().parents[2] / "referencias/ibge/dtb2025"
+if not RAIZ_REFERENCIA.is_dir():
+    RAIZ_REFERENCIA = Path(__file__).resolve().parent / "dados_referencia"
 MANIFESTO_SHA256 = "3ce4bd162a2bde157d5f8be51992ff0b4bed28098d7c10d0b5c8223e5eef1b68"
 
 

@@ -15,11 +15,12 @@ from pathlib import Path
 from .agregacoes import CAMPOS_AUSENTES
 from .execucao import ResultadoExecucao, _hash_manifesto
 from .exportacao import _artefatos
-from .leitor import ESTADO_ID, FIM, INICIO, PERFIS, SATELITE
+from .leitor import PERFIS
 from .territorio import carregar_referencia, conferir_municipios
 
 
-LIMITE_ARTEFATO = 16 * 1024 * 1024
+from .limites import LIMITE_ARTEFATO
+from .recorte import Recorte
 ARQUIVOS = {"manifesto.json", "por_dia.csv", "por_municipio.csv", "contexto.json"}
 ARQUIVOS_NOVOS = ARQUIVOS | {"por_municipio_dia.csv", "conferencia_municipal.csv"}
 PROBLEMAS = {
@@ -85,18 +86,16 @@ def _json_estrito(conteudo):
 
 def _validar_manifesto(m):
     _exigir(type(m) is dict, "Estrutura inválida: manifesto")
-    novo = m.get("versao_manifesto_execucao") == 3
+    novo = m.get("versao_manifesto_execucao") in (3, 4)
     campos = ["versao_manifesto_execucao", "versao_regras", "recorte", "snapshot",
               "perfil", "limites", "politica_identidade", "resultado"]
     _chaves(m, campos + (["referencia_municipal"] if novo else []), "manifesto")
     _exigir(type(m["versao_manifesto_execucao"]) is int and type(m["versao_regras"]) is int
-            and (m["versao_manifesto_execucao"], m["versao_regras"]) in ((2, 3), (3, 4)),
-            "Versões não suportadas: esperado manifesto/regras 2/3 ou 3/4")
-    _exigir(m["recorte"] == {
-        "estado_id": ESTADO_ID, "satelite": SATELITE,
-        "inicio_inclusive": INICIO.isoformat(), "fim_exclusive": FIM.isoformat(),
-        "fuso_agregacao": "UTC",
-    } and type(m["recorte"]["estado_id"]) is int, "Recorte não suportado")
+            and (m["versao_manifesto_execucao"], m["versao_regras"]) in ((2, 3), (3, 4), (4, 5)),
+            "Versões não suportadas: esperado manifesto/regras 2/3, 3/4 ou 4/5")
+    recorte = Recorte.do_manifesto(m["recorte"])
+    if m["versao_manifesto_execucao"] < 4:
+        _exigir(recorte == Recorte(), "Recorte histórico não suportado")
     perfil = m["perfil"]
     _exigir(type(perfil) is str and perfil in PERFIS, "Perfil não suportado")
     limites = asdict(PERFIS[perfil])
@@ -125,7 +124,7 @@ def _validar_manifesto(m):
     _exigir(resultado["ids_selecionados_unicos"] == total, "Total de IDs divergente")
     _exigir(resumo["lidas"] == total + resumo["fora_do_recorte"] + resumo["rejeitadas"],
             "Categorias não somam as linhas lidas")
-    _validar_agregacoes(resultado["agregacoes"], total, resumo["problemas_opcionais"], 2 if novo else 1)
+    _validar_agregacoes(resultado["agregacoes"], total, resumo["problemas_opcionais"], 2 if novo else 1, recorte)
     if novo:
         referencia = carregar_referencia()
         _exigir(_hash_manifesto(m["referencia_municipal"]) == _hash_manifesto(referencia.descricao),
@@ -135,7 +134,7 @@ def _validar_manifesto(m):
                 "Conferência municipal divergente")
 
 
-def _validar_agregacoes(a, total, problemas, versao):
+def _validar_agregacoes(a, total, problemas, versao, recorte=Recorte()):
     campos = ["versao_agregacoes", "por_dia_utc", "por_municipio",
                 "municipios_com_codigo", "sem_municipio_id",
                 "municipios_com_nomes_divergentes", "ausencias", "problemas_por_campo"]
@@ -144,11 +143,11 @@ def _validar_agregacoes(a, total, problemas, versao):
     _exigir(type(a["versao_agregacoes"]) is int and a["versao_agregacoes"] == versao,
             "Versão de agregações não suportada")
     dias = a["por_dia_utc"]
-    n_dias = (FIM.date() - INICIO.date()).days
+    n_dias = (recorte.fim.date() - recorte.inicio.date()).days
     _exigir(type(dias) is list and len(dias) == n_dias, "Calendário incompleto")
     for indice, dia in enumerate(dias):
         _chaves(dia, ("dia_utc", "deteccoes"), "dia")
-        _exigir(dia["dia_utc"] == (INICIO.date() + timedelta(days=indice)).isoformat(),
+        _exigir(dia["dia_utc"] == (recorte.inicio.date() + timedelta(days=indice)).isoformat(),
                 "Calendário fora de ordem ou com dia inválido")
         _inteiro(dia["deteccoes"], "deteccoes por dia", maximo=total)
     _exigir(sum(d["deteccoes"] for d in dias) == total, "Soma diária divergente")
@@ -251,7 +250,7 @@ def verificar_resultado(diretorio):
     _exigir(_sha(registro["execucao_sha256"]), "Hash da execução inválido")
     m = registro["manifesto"]
     _validar_manifesto(m)
-    _exigir(arquivos == (ARQUIVOS_NOVOS if m["versao_manifesto_execucao"] == 3 else ARQUIVOS),
+    _exigir(arquivos == (ARQUIVOS_NOVOS if m["versao_manifesto_execucao"] in (3, 4) else ARQUIVOS),
             "Conjunto de arquivos incompatível com a versão do manifesto")
     _exigir(_hash_manifesto(m) == registro["execucao_sha256"], "Hash da execução divergente")
     r = m["resultado"]

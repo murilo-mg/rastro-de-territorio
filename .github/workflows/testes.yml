@@ -10,20 +10,35 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
 
     steps:
       - name: Baixar código
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Configurar Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Executar testes offline
-        env:
-          PYTHONPATH: src
+      - name: Instalar projeto e dependências fixadas
+        run: python -m pip install -r requirements-dev.lock -e .
+
+      - name: Conferir dependências
+        run: |
+          python -m pip check
+          python -m pip_audit --no-deps --disable-pip -r requirements-dev.lock
+
+      - name: Analisar código
+        run: ruff check .
+
+      - name: Executar testes
         run: python -m unittest discover -s testes -p 'test_*.py' -v
+
+      - name: Instalar Chromium headless
+        run: python -m playwright install --with-deps --only-shell chromium
+
+      - name: Conferir portal no navegador
+        run: python scripts/verificar_navegador.py

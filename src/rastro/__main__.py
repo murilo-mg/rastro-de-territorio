@@ -10,6 +10,7 @@ from pathlib import Path
 from .execucao import executar_snapshot
 from .exportacao import exportar_resultado
 from .leitor import PERFIS
+from .recorte import Recorte
 from .snapshot import criar_snapshot
 from .resultado import verificar_resultado
 from .caderno import gerar_caderno
@@ -59,17 +60,62 @@ def _consultar(argv):
         print("Esquema, hash, somas e CSVs conferidos. A origem não foi autenticada.")
 
 
+def _operar(argv):
+    comando = argv[0]
+    parser = argparse.ArgumentParser(prog=f"rastro {comando}")
+    if comando == "coletar":
+        parser.add_argument("--mes", required=True, help="Mês encerrado em UTC, AAAA-MM")
+        parser.add_argument("--saida", type=Path, default=Path("dados/coletas"))
+    else:
+        parser.add_argument("resultados", nargs="+", type=Path, help="Uma exportação verificada por mês")
+        if comando == "portal":
+            parser.add_argument("--saida", type=Path, required=True, help="Nova pasta para publicação completa")
+            parser.add_argument("--aquisicao", action="append", type=Path, default=[],
+                                help="Registro aquisicao.json associado por mês e SHA-256; pode repetir")
+        else:
+            parser.add_argument("--porta", type=int, default=8000)
+            parser.add_argument("--host-permitido", action="append", default=[])
+    args = parser.parse_args(argv[1:])
+    try:
+        if comando == "coletar":
+            from .coleta import coletar_mes
+            print("snapshot:", coletar_mes(args.mes, args.saida))
+        elif comando == "portal":
+            from .portal import gerar_portal
+            print("portal:", gerar_portal(args.resultados, args.saida, aquisicoes=args.aquisicao))
+        else:
+            if not 1024 <= args.porta <= 65535:
+                parser.error("--porta deve estar entre 1024 e 65535")
+            try:
+                import uvicorn
+                from .api import criar_app
+            except ImportError:
+                parser.exit(2, 'Instale a API: python -m pip install ".[api]"\n')
+            app = criar_app(args.resultados, hosts=["127.0.0.1", "localhost", *args.host_permitido])
+            uvicorn.run(app, host="127.0.0.1", port=args.porta, proxy_headers=False,
+                        server_header=False, limit_concurrency=32, timeout_keep_alive=5,
+                        access_log=False)
+    except (OSError, ValueError) as erro:
+        parser.exit(2, f"Não foi possível concluir {comando}: {erro}\n")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in ("portal", "coletar", "servir"):
+        return _operar(argv)
     if argv and argv[0] in ("verificar", "caderno"):
         return _consultar(argv)
     parser = argparse.ArgumentParser(
-        description="Detecções do INPE: Amazonas, agosto/2025, AQUA_M-T.",
-        epilog="Outros comandos: verificar PASTA [--json]; caderno PASTA [--saida ARQUIVO.html].",
+        description="Detecções do INPE: Amazonas, mês configurável, AQUA_M-T.",
+        epilog=("Outros comandos: verificar PASTA [--json]; "
+                "caderno PASTA [--saida ARQUIVO.html]; "
+                "portal, coletar, servir (use COMANDO --help)."),
     )
     entrada = parser.add_mutually_exclusive_group(required=True)
     entrada.add_argument("--csv", type=Path, help="CSV local a preservar em snapshot")
     entrada.add_argument("--snapshot", type=Path, help="Diretório de snapshot já existente")
+    parser.add_argument("--mes", type=Recorte, default=Recorte(), metavar="AAAA-MM",
+                        help="Mês em UTC (padrão: 2025-08)")
     parser.add_argument("--perfil", choices=PERFIS, default="fixture")
     parser.add_argument("--snapshots", type=Path, help="Raiz de snapshots para --csv")
     parser.add_argument("--saida", type=Path, default=Path("dados/resultados"))
@@ -84,7 +130,7 @@ def main(argv=None):
                 argumentos.snapshots or Path("dados/snapshots"),
                 perfil=argumentos.perfil,
             ).diretorio
-        resultado = executar_snapshot(diretorio, perfil=argumentos.perfil)
+        resultado = executar_snapshot(diretorio, perfil=argumentos.perfil, recorte=argumentos.mes)
         saida, reutilizado = exportar_resultado(resultado, argumentos.saida)
     except (OSError, ValueError, UnicodeError, csv.Error, sqlite3.Error) as erro:
         parser.exit(2, f"Não foi possível concluir a execução: {erro}\n")
