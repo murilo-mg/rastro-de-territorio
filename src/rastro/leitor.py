@@ -1,6 +1,7 @@
 """Protótipo de leitura e recorte. Sem banco, rede ou deduplicação."""
 
 import argparse
+import hashlib
 import csv
 import math
 import os
@@ -12,6 +13,12 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+
+
+if __package__:
+    from .recorte import Recorte
+else:  # Compatibilidade com python src/rastro/leitor.py
+    from recorte import Recorte
 
 
 CAMPOS = (
@@ -123,7 +130,7 @@ def opcional(valor, campo, problemas, *, sentinela=False,
         return None
 
 
-def interpretar(linha, numero_linha):
+def interpretar(linha, numero_linha, *, recorte=Recorte()):
     if None in linha or any(valor is None for valor in linha.values()):
         return ResultadoLinha(numero_linha, "rejeitada", problemas=("colunas",))
     valores = {campo: valor.strip() for campo, valor in linha.items()}
@@ -142,7 +149,7 @@ def interpretar(linha, numero_linha):
         return ResultadoLinha(numero_linha, "rejeitada", problemas=(str(erro),))
 
     if not (valores["satelite"] == SATELITE and estado_id == ESTADO_ID
-            and INICIO <= observado_em < FIM):
+            and recorte.inicio <= observado_em < recorte.fim):
         return ResultadoLinha(numero_linha, "fora_do_recorte")
 
     problemas = []
@@ -171,15 +178,20 @@ def interpretar(linha, numero_linha):
     return ResultadoLinha(numero_linha, "selecionada", foco, tuple(problemas))
 
 
-def ler_csv(caminho, *, limites=PERFIS["fixture"]):
+def ler_csv(caminho, *, limites=PERFIS["fixture"], recorte=Recorte(),
+            sha256_esperado=None, bytes_esperados=None):
     """Lê CSV UTF-8 com um registro por linha física, usando memória limitada."""
     caminho = Path(caminho)
     metadados = caminho.stat()
     if not stat.S_ISREG(metadados.st_mode):
         raise ValueError("A entrada deve ser um arquivo regular local")
     inicio_leitura = time.monotonic()
-    with caminho.open("rb") as entrada:
-        tamanho = os.fstat(entrada.fileno()).st_size
+    with os.fdopen(os.open(caminho, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as entrada:
+        info = os.fstat(entrada.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError("A entrada deve ser um arquivo regular local")
+        assinatura = hashlib.sha256()
+        tamanho = info.st_size
         if tamanho > limites.bytes_arquivo:
             raise ErroLimiteCSV(f"Arquivo excede {limites.bytes_arquivo} bytes")
         campos = None
@@ -193,6 +205,7 @@ def ler_csv(caminho, *, limites=PERFIS["fixture"]):
                 raise ErroLimiteCSV(f"Leitura excede {limites.segundos:g} segundos")
             if not bruto:
                 break
+            assinatura.update(bruto)
             numero_linha += 1
             total_bytes += len(bruto)
             if total_bytes > limites.bytes_arquivo:
@@ -229,9 +242,12 @@ def ler_csv(caminho, *, limites=PERFIS["fixture"]):
             elif len(valores) != len(campos):
                 yield ResultadoLinha(numero_linha, "rejeitada", problemas=("colunas",))
             else:
-                yield interpretar(dict(zip(campos, valores)), numero_linha)
+                yield interpretar(dict(zip(campos, valores)), numero_linha, recorte=recorte)
         if campos is None:
             raise ValueError("CSV vazio: cabeçalho ausente")
+        if ((sha256_esperado is not None and assinatura.hexdigest() != sha256_esperado)
+                or (bytes_esperados is not None and total_bytes != bytes_esperados)):
+            raise ValueError("Os bytes consumidos não correspondem ao snapshot verificado")
 
 
 def resumir(caminho, *, limites=PERFIS["fixture"]):

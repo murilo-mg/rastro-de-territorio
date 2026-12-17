@@ -6,14 +6,14 @@ apresenta contagens, comparação municipal, procedência e limitações.
 
 ## Fluxo
 
-1. `python -m rastro --csv ...` ou `--snapshot ...` gera os seis arquivos das regras 4.
-2. `python -m rastro verificar PASTA` confere a consistência interna.
-3. `python -m rastro caderno PASTA` repete a conferência e publica o HTML.
+1. `rastro --csv ARQUIVO --mes AAAA-MM` ou `--snapshot PASTA --mes AAAA-MM`
+   gera os seis arquivos das regras 5.
+2. `rastro verificar PASTA` confere a consistência interna.
+3. `rastro caderno PASTA` repete a conferência e publica o HTML.
 4. O usuário abre o HTML, seleciona grupos, busca nomes/códigos e consulta o rastro.
 
-Todos os comandos Python usam `PYTHONPATH=src` na raiz do projeto. Os comandos
-completos para a fixture e o resultado real estão no
-[README](../README.md#abrir-o-caderno-no-navegador).
+O comando `rastro` vem da instalação descrita no [README](../README.md#instalar-e-processar).
+Sem instalar, use `PYTHONPATH=src python3 -m rastro` na raiz do projeto.
 
 O verificador não precisa do snapshot e não atesta que as contagens foram
 calculadas a partir dele. Para reproduzir, reexecute o snapshot com as regras
@@ -29,14 +29,14 @@ e o perfil registrados e compare os resultados.
 | `__main__.py` | Comandos, erros e resumo para terminal ou JSON |
 | `execucao.py` e `agregacoes.py` | Resultados analíticos, matriz e manifesto |
 
-Novas execuções usam regras 4 e novos hashes, incluindo matriz e referência.
-Resultados das regras 3 permanecem legíveis, com quatro arquivos e seus
-hashes originais. O HTML fica fora da exportação. O caderno versão 2 usa
-`dados/cadernos/v2/`, já ignorado pelo Git, preservando os HTMLs anteriores.
+Novas execuções usam manifesto 4, regras 5 e mês configurável, incluindo
+matriz e referência. Resultados das regras 3 e 4 permanecem legíveis com
+seus hashes originais. O HTML fica fora da exportação. O caderno versão 3 usa
+`dados/cadernos/v3/`, ignorado pelo Git, preservando os HTMLs anteriores.
 
 ## Exploração e interpretação
 
-A série geral mostra os 31 dias UTC, inclusive zeros, com eixo começando em
+A série geral mostra todos os dias do mês UTC, inclusive zeros, com eixo começando em
 zero e tabela de valores exatos. Os indicadores gerais permanecem ligados
 ao recorte completo.
 
@@ -62,7 +62,8 @@ cadastral e distingue igualdade literal, equivalência após normalização,
 divergência e código não encontrado. O quadro de qualidade separa ausências
 de problemas opcionais; uma observação pode ter mais de um problema.
 
-A referência é DTB 2025, data-base 31/12/2025, posterior ao recorte. Ela não
+A referência é DTB 2025, data-base 31/12/2025, posterior ao recorte validado de
+agosto de 2025. Ela não
 identifica a edição usada pelo INPE nem testa a localização espacial dos
 pontos. Contagens não são incêndios distintos, área queimada ou risco.
 Detalhes em [REFERENCIA_MUNICIPAL.md](REFERENCIA_MUNICIPAL.md).
@@ -76,7 +77,7 @@ Links de referências só usam internet quando abertos pelo usuário.
 Busca, ordenação, seleção e limpeza têm rótulos e são operáveis pelo teclado.
 Regiões de status informam filtros e comparação. Tabelas e gráficos largos
 rolam dentro da seção em telas estreitas. Sem JavaScript, todas as tabelas,
-inclusive a matriz completa de 31 dias por grupo, permanecem legíveis;
+inclusive a matriz completa de todos os dias do mês por grupo, permanecem legíveis;
 os controles ficam desabilitados.
 
 A impressão mantém busca e comparação atuais. Os detalhes diários e de
@@ -87,9 +88,12 @@ navegadores; não é um PDF editorial com diagramação fixa.
 
 ## Limites e integridade
 
-São suportados manifesto/regras/agregações `2/3/1` e `3/4/2`, no recorte atual.
+São suportados manifesto/regras/agregações `2/3/1`, `3/4/2` e `4/5/2`.
+Os dois formatos históricos usam agosto de 2025; o novo formato aceita meses
+do Amazonas com o satélite `AQUA_M-T`.
 Cada JSON/CSV determinístico tem limite de 16 MiB; o contexto, 8 KiB.
-O caderno aceita até 10.000 grupos e carrega as agregações em memória.
+O HTML tem limite de 32 MiB. O caderno aceita até 10.000 grupos e carrega as
+agregações em memória; novas execuções limitam a agregação a 1.000 grupos.
 Esses limites técnicos não indicam avaliação de desempenho no máximo.
 
 Arquivos faltando, inesperados, divergentes ou malformados interrompem a
@@ -108,25 +112,26 @@ Limites de concorrência e durabilidade permanecem descritos no contrato.
 
 ## Validação desta etapa
 
-Os 169 testes offline passaram com Python 3.12.14 no Linux. Cobrem limites,
+Na etapa original, 169 testes offline passaram com Python 3.12.14 no Linux.
+Em 16/12/2026, a suíte ampliada passou com 210 testes. Eles cobrem limites,
 snapshots, identidade, agregações, referência adulterada, extração ODS
 reproduzível, matriz com margens incoerentes, conferência cadastral alterada,
 novos CSVs, leitura histórica, HTML/JSON, CSP, publicação, falhas e CLI.
 
-| Resultado real nas regras 4 | Valor |
+| Resultado real nas regras 5 | Valor |
 | --- | --- |
 | Detecções selecionadas | 1.842 |
 | Dias UTC | 31 |
 | Códigos observados e encontrados na DTB 2025 | 50 |
 | Sem código utilizável | 0 |
 | Células da matriz, inclusive zeros | 1.550 |
-| SHA-256 da execução | `62cd809c8b059aa98decc8640c8a7507a05d204f82529dc6f660a25e8f87ca92` |
+| SHA-256 da execução | `3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee` |
 
 Uma contagem independente coincidiu com todas as células da matriz. O
 registro do processamento original e da nova execução está em
 [VALIDACAO_REAL.md](VALIDACAO_REAL.md).
 
-A apresentação foi exercitada em Chrome Headless 151.0.7922.34, em viewports
+A apresentação da etapa original foi exercitada em Chrome Headless 151.0.7922.34, em viewports
 1440 × 1000 e 390 × 844. Apuí, Humaitá e Novo Aripuanã foram selecionados
 juntos; as 93 contagens diárias exibidas coincidiram com os vetores exportados.
 Foram conferidos totais, percentuais, máximos, seleção repetida desabilitada,
@@ -135,3 +140,12 @@ preservação da seleção na impressão. Não houve erros de JavaScript,
 requisições HTTP automáticas ou transbordamento horizontal da página.
 A paginação em outros navegadores e uma auditoria completa com tecnologias
 assistivas permanecem sem validação sistemática.
+
+Em 16/12/2026, o portal de agosto gerado das regras 5 também foi aberto no
+Chromium em 390 × 844: total estadual 1.842, filtro de Alvarães 14, seleção
+municipal restaurada após recarregar a URL e link para o caderno com total
+1.842. Não ocorreram erros de JavaScript. Uma checagem automatizada do portal
+no Chromium foi acrescentada ao CI: ela exercita dois meses sintéticos,
+filtros, URL compartilhável, links de download, viewport móvel e fallback sem
+JavaScript. O caderno ainda não tem cobertura de navegador automatizada
+equivalente; auditoria com tecnologias assistivas permanece pendente.

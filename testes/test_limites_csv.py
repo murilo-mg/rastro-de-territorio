@@ -126,7 +126,7 @@ class TestLimitesCSV(unittest.TestCase):
 
     def test_crescimento_durante_leitura_nao_burla_limite(self):
         conteudo = FIXTURE.read_bytes()
-        falso_stat = type("Stat", (), {"st_size": 1})()
+        falso_stat = type("Stat", (), {"st_size": 1, "st_mode": FIXTURE.stat().st_mode})()
         # Simula metadados antigos: a contagem dos bytes realmente lidos deve prevalecer.
         with patch("rastro.leitor.os.fstat", return_value=falso_stat):
             with self.assertRaisesRegex(ErroLimiteCSV, "durante a leitura"):

@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .execucao import _hash_manifesto
+from .limites import LIMITE_ARTEFATO
 
 
 def contexto_codigo():
@@ -80,7 +81,7 @@ def _artefatos(resultado):
              for x in agregacoes["por_municipio"]),
         ),
     }
-    if resultado.manifesto["versao_manifesto_execucao"] == 3:
+    if resultado.manifesto["versao_manifesto_execucao"] in (3, 4):
         artefatos["por_municipio_dia.csv"] = _csv_bytes(
             ["municipio_id", "dia_utc", "deteccoes"],
             ((g["municipio_id"] or "", dia["dia_utc"], g["deteccoes_por_dia"][i])
@@ -94,6 +95,9 @@ def _artefatos(resultado):
             ((g["municipio_id"] or "", g["nome_referencia"] or "", g["situacao_codigo"],
               *[json.dumps(g[k], ensure_ascii=False) for k in campos_nomes]) for g in conferidos),
         )
+    for nome, conteudo in artefatos.items():
+        if len(conteudo) > LIMITE_ARTEFATO:
+            raise ValueError(f"Artefato excede o limite de {LIMITE_ARTEFATO} bytes: {nome}")
     return artefatos
 
 

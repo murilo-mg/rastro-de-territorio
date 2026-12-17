@@ -71,29 +71,32 @@ marginais. O verificador confere dimensão, ordem, tipos, limites e somas.
 
 ## Versões e reprodução
 
-Novas execuções usam manifesto 3, regras 4, agregações 2 e conferência
+Novas execuções usam manifesto 4, regras 5, agregações 2 e conferência
 municipal 1. O manifesto inclui a identificação completa da referência e a
 conferência. Isso altera o hash da execução, mesmo com os mesmos bytes e
 contagens do CSV original. O snapshot continua com o mesmo hash.
 
-As regras 4 publicam seis arquivos: os quatro anteriores e
+As regras 4 e 5 publicam seis arquivos: os quatro anteriores e
 `por_municipio_dia.csv` e `conferencia_municipal.csv`. O primeiro tem uma
 linha por grupo e dia, inclusive zeros; o segundo preserva as listas de nomes
 de cada classe em células JSON. A exportação e a importação conferem todos
 os arquivos da versão.
 
-Resultados históricos com manifesto 2, regras 3 e agregações 1 continuam
-verificáveis e exploráveis. Eles mantêm quatro arquivos e seus hashes
-originais. O caderno explica que não possuem matriz nem conferência cadastral;
-não os amplia ou modifica automaticamente. Para obter novos resultados,
-reexecute o snapshot. O formato de manifesto 1 continua fora do importador.
+Resultados históricos com manifesto 2/regras 3 e manifesto 3/regras 4
+continuam verificáveis e exploráveis com seus hashes originais. Os primeiros
+mantêm quatro arquivos e não têm matriz ou conferência cadastral; os segundos
+têm seis arquivos. O caderno não amplia nem modifica resultados antigos.
+Para obter resultados das regras 5, reexecute o snapshot. O formato de
+manifesto 1 continua fora do importador.
 
 ## Validação com o CSV real
 
 Os bytes originais do INPE mantiveram o hash
 `9420a1babbf627ef80d9b39ba1d8e2b656f88e98e11c622952094704be7106c3`.
-O novo hash de execução é
+O hash da execução histórica nas regras 4 é
 `62cd809c8b059aa98decc8640c8a7507a05d204f82529dc6f660a25e8f87ca92`.
+O reprocessamento nas regras 5, com as mesmas contagens, tem hash
+`3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee`.
 
 | Resultado | Contagem |
 | --- | ---: |

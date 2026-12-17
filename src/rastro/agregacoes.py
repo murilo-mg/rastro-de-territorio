@@ -3,7 +3,8 @@
 from collections import Counter
 from datetime import timedelta
 
-from .leitor import INICIO, FIM
+from .recorte import Recorte
+from .limites import LIMITE_NOMES_BYTES, LIMITE_GRUPOS
 
 
 CAMPOS_AUSENTES = (
@@ -15,7 +16,8 @@ CAMPOS_AUSENTES = (
 class AcumuladorAgregacoes:
     """Compartilha o SQLite temporário da execução, após o controle de IDs."""
 
-    def __init__(self, conexao):
+    def __init__(self, conexao, recorte=Recorte()):
+        self.recorte = recorte
         self.conexao = conexao
         self.ausencias = Counter()
         self.problemas = Counter()
@@ -47,13 +49,14 @@ class AcumuladorAgregacoes:
             "SELECT dia, SUM(deteccoes) FROM agregados GROUP BY dia"
         ))
         por_dia = []
-        dia = INICIO.date()
-        while dia < FIM.date():
+        dia = self.recorte.inicio.date()
+        while dia < self.recorte.fim.date():
             chave = dia.isoformat()
             por_dia.append({"dia_utc": chave, "deteccoes": dias.get(chave, 0)})
             dia += timedelta(days=1)
 
         municipios = {}
+        bytes_nomes = 0
         for codigo, nome, quantidade in self.conexao.execute("""
             SELECT municipio_id, nome, SUM(deteccoes)
             FROM agregados GROUP BY municipio_id, nome
@@ -64,6 +67,9 @@ class AcumuladorAgregacoes:
                 "deteccoes": 0, "sem_nome": 0, "nomes_divergentes": False,
             })
             grupo["deteccoes"] += quantidade
+            bytes_nomes += len(nome.encode("utf-8"))
+            if bytes_nomes > LIMITE_NOMES_BYTES or len(municipios) > LIMITE_GRUPOS:
+                raise ValueError("Agregação excede o limite de nomes ou grupos municipais")
             if nome:
                 grupo["nomes"].append(nome)
             else:

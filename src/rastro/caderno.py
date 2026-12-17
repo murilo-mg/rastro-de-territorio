@@ -12,7 +12,7 @@ from string import Template
 from .resultado import verificar_resultado
 
 
-VERSAO_CADERNO = 2
+VERSAO_CADERNO = 3
 FIXTURE_SHA256 = "82d677fe686df80c69a5dffab3988446c640580f01cdc160a7c489101032e23f"
 LIMITE_GRUPOS = 10_000
 
@@ -129,7 +129,7 @@ if (matriz) {
     svg.append(elemento("title",{},"Contagens diárias dos grupos selecionados"),elemento("desc",{},"Eixo vertical comum começando em zero. Valores exatos na tabela da comparação."));
     for (const [n,y] of [[0,225],[maximo,35]]) {svg.append(elemento("line",{x1:70,x2:1050,y1:y,y2:y,class:"grade"}),elemento("text",{x:62,y:y+4,"text-anchor":"end",class:"eixo"},formato.format(n)));}
     datas.forEach((d,i)=>svg.append(elemento("text",{x:80+i*32,y:248,"text-anchor":"middle",class:"eixo"},d.slice(-2))));
-    svg.append(elemento("text",{x:1050,y:277,"text-anchor":"end",class:"eixo"},"Dia de agosto (UTC)"));
+    svg.append(elemento("text",{x:1050,y:277,"text-anchor":"end",class:"eixo"},"Dia do mês (UTC)"));
     let soma=0;
     codigos.forEach((c,j)=>{
       const valores=series[j], g=gruposPorCodigo.get(c), nome=rotulo(c);
@@ -163,17 +163,17 @@ PAGINA = Template("""<!doctype html>
 <title>$titulo · Rastro de Território</title><style>$css</style></head>
 <body><a href="#conteudo" class="pular">Pular para o conteúdo</a>
 <div class="marca"><strong>RASTRO DE TERRITÓRIO</strong><span class="local">Caderno local · funciona offline</span></div>
-<main id="conteudo"><header><span class="etiqueta">Amazonas / agosto de 2025 / UTC</span>
+<main id="conteudo"><header><span class="etiqueta">Amazonas / $mes / UTC</span>
 <h1>$titulo</h1><p class="subtitulo">Como as detecções do satélite AQUA_M-T se distribuíram pelo Amazonas durante o mês?</p></header>
 <div class="aviso">$aviso <strong>Detecções não equivalem a incêndios distintos nem a área queimada.</strong></div>
 <div class="indicadores" aria-label="Resumo do recorte">
 <div class="indicador"><strong class="numero">$total</strong><span>detecções selecionadas</span></div>
 <div class="indicador"><strong class="numero">$municipios</strong><span>códigos municipais na fonte</span></div>
-<div class="indicador"><strong class="numero">$dias_com_deteccao / 31</strong><span>dias UTC com detecções</span></div>
+<div class="indicador"><strong class="numero">$dias_com_deteccao / $n_dias</strong><span>dias UTC com detecções</span></div>
 <div class="indicador"><strong class="numero">$sem_codigo</strong><span>detecções sem código utilizável</span></div>
 </div>
 <section aria-labelledby="serie-titulo"><div class="secao-topo"><h2 id="serie-titulo">O mês, dia a dia</h2><span class="selo">Total do recorte</span></div>
-<p class="nota">Os 31 dias UTC estão representados, incluindo os dias com zero. A busca municipal abaixo não altera esta série.</p>
+<p class="nota">Os $n_dias dias UTC estão representados, incluindo os dias com zero. A busca municipal abaixo não altera esta série.</p>
 <div class="grafico">$grafico</div><p class="nota">$pico</p>
 <details><summary>Consultar os valores diários</summary><div class="tabela"><table>
 <caption>Contagem de detecções por dia UTC</caption><thead><tr><th scope="col">Dia UTC</th><th scope="col" class="num">Detecções</th></tr></thead><tbody>$dias_tabela</tbody></table></div></details></section>
@@ -192,12 +192,12 @@ $comparacao
 <p class="nota">Problemas opcionais contam ocorrências por campo e podem se acumular na mesma observação. Eles não excluem a detecção selecionada.</p></div><div>
 <h3>Valores ausentes no recorte</h3><div class="tabela"><table><caption>Ausências incluem vazios, sentinelas reconhecidas e valores opcionais inválidos.</caption><thead><tr><th scope="col">Campo</th><th scope="col" class="num">Ausentes</th><th scope="col" class="num">Inválidos</th></tr></thead><tbody>$ausencias</tbody></table></div></div></div></section>
 <section aria-labelledby="limites-titulo"><h2 id="limites-titulo">Como interpretar</h2><ul class="listas">
-<li>O recorte usa o estado <code>13</code>, satélite exato <code>AQUA_M-T</code> e o intervalo de 01/08/2025 inclusive até 01/09/2025 exclusive, em UTC.</li>
+<li>O recorte usa o estado <code>13</code>, satélite exato <code>AQUA_M-T</code> e o intervalo de $inicio inclusive até $fim exclusive, em UTC.</li>
 <li>Uma contagem maior não mede, sozinha, gravidade, extensão queimada ou risco. Cobertura e condições de observação precisam ser consideradas.</li>
-<li>Ausência de detecções não comprova ausência de fogo. A tabela só lista códigos que apareceram entre os selecionados; ela não é um cadastro de todos os municípios do Amazonas.</li>
+<li>Cobertura observacional não informada pelo CSV. Zero significa nenhuma detecção registrada neste recorte; ausência de detecções não comprova ausência de fogo. A tabela só lista códigos que apareceram entre os selecionados; ela não é um cadastro de todos os municípios do Amazonas.</li>
 <li>$nota_matriz</li>
 <li>Os arquivos passaram por conferência interna. Para reproduzir a análise, preserve o snapshot e execute a revisão correspondente; o hash não comprova a procedência científica.</li></ul>
-<p class="nota fonte">Referência do projeto: INPE / Programa Queimadas. As referências abaixo exigem internet quando abertas: <a href="https://data.inpe.br/queimadas/dados-abertos/" target="_blank" rel="noopener noreferrer">dados abertos</a> e <a href="https://data.inpe.br/queimadas/faq/" target="_blank" rel="noopener noreferrer">perguntas frequentes</a>. Consulte as condições de uso antes de publicar derivados. A data da primeira exportação abaixo não é a data de acesso à fonte.</p></section>
+<p class="nota fonte">Referência do projeto: INPE / Programa Queimadas. As referências abaixo exigem internet quando abertas: <a href="https://data.inpe.br/queimadas/dados-abertos/" target="_blank" rel="noopener noreferrer">dados abertos</a> e <a href="https://data.inpe.br/queimadas/faq/" target="_blank" rel="noopener noreferrer">perguntas frequentes</a>. Os dados do Programa e as tabelas derivadas neste caderno seguem CC BY-SA 4.0, conforme a FAQ oficial, questão 46. Este caderno filtra e agrega as observações; não é um produto oficial do INPE. A data da primeira exportação abaixo não é a data de acesso à fonte.</p></section>
 <section aria-labelledby="origem-titulo"><button id="imprimir" class="imprimir" type="button" disabled>Imprimir / salvar PDF</button>
 <h2 id="origem-titulo">Rastro deste resultado</h2><p class="nota">Verificados na geração: esquema, hash canônico, calendário, somas e correspondência dos CSVs. O contexto é declarado e fica fora do hash da execução.</p><dl>$proveniencia</dl>
 $rastro_referencia
@@ -224,19 +224,19 @@ def _grafico(dias):
     maximo = max(d["deteccoes"] for d in dias)
     teto = max(maximo, 1)
     partes = ['<svg viewBox="0 0 1080 285" role="img" aria-labelledby="grafico-titulo grafico-descricao">',
-              '<title id="grafico-titulo">Detecções diárias em agosto de 2025</title>',
-              '<desc id="grafico-descricao">31 barras com eixo iniciando em zero. Os valores exatos estão na tabela diária abaixo.</desc>']
+              '<title id="grafico-titulo">Detecções diárias no mês selecionado</title>',
+              '<desc id="grafico-descricao">Barras diárias com eixo iniciando em zero. Os valores exatos estão na tabela diária abaixo.</desc>']
     for valor, y in ((0, 225), (teto, 40)):
         partes.append(f'<line x1="46" x2="1064" y1="{y}" y2="{y}" class="grade"/>')
         partes.append(f'<text x="38" y="{y+4}" text-anchor="end" class="eixo">{_numero(valor)}</text>')
     for i, dia in enumerate(dias):
         n = dia["deteccoes"]
         altura = 185 * n / teto
-        x = 53 + i * 32.5
+        x = 53 + i * (1007 / len(dias))
         partes.append(f'<rect x="{x:.2f}" y="{225-altura:.2f}" width="22" height="{altura:.2f}" class="barra"><title>{dia["dia_utc"]}: {n} detecções</title></rect>')
         partes.append(f'<text x="{x+11:.2f}" y="249" text-anchor="middle" class="eixo">{i+1:02}</text>')
         partes.append(f'<text x="{x+11:.2f}" y="{217-altura:.2f}" text-anchor="middle" class="valor">{n}</text>')
-    partes.append('<text x="1064" y="277" text-anchor="end" class="eixo">Dia de agosto (UTC)</text></svg>')
+    partes.append('<text x="1064" y="277" text-anchor="end" class="eixo">Dia do mês (UTC)</text></svg>')
     return "".join(partes)
 
 
@@ -304,8 +304,8 @@ def _comparacao_html(a, conferencias):
 <p id="estado-comparacao" class="nota" role="status" aria-live="polite">Selecione de um a três grupos para comparar. A seleção interativa precisa de JavaScript.</p>
 <div id="dados-comparacao" hidden><div class="grafico"><svg id="grafico-comparacao" viewBox="0 0 1080 285" role="img" aria-label="Contagens diárias dos grupos selecionados"></svg></div>
 <p id="legenda-comparacao" class="legenda-serie"></p><div class="tabela"><table><caption>Resumo dos grupos selecionados; os percentuais usam todas as detecções do recorte.</caption><thead><tr><th scope="col">Grupo</th><th scope="col" class="num">Total</th><th scope="col" class="num">% do recorte</th><th scope="col" class="num">Dias com detecções</th><th scope="col" class="num">Máximo diário</th><th scope="col">Dia(s) UTC do máximo</th></tr></thead><tbody id="resumo-comparacao"></tbody></table></div>
-<details><summary>Valores diários da comparação</summary><div class="tabela"><table><caption>Contagens exatas dos 31 dias UTC para a seleção atual</caption><tbody id="valores-comparacao"></tbody></table></div></details></div>
-<details class="matriz-completa"><summary>Matriz completa município × dia</summary><p class="nota">Todos os grupos observados e os 31 dias, inclusive zeros. Esta tabela permanece disponível sem JavaScript; não entra na impressão.</p><div class="tabela"><table><caption>Matriz completa; municípios não observados não são acrescentados.</caption><thead><tr>{cabecalho}</tr></thead><tbody>{linhas}</tbody></table></div></details></section>'''
+<details><summary>Valores diários da comparação</summary><div class="tabela"><table><caption>Contagens exatas dos {len(a["por_dia_utc"])} dias UTC para a seleção atual</caption><tbody id="valores-comparacao"></tbody></table></div></details></div>
+<details class="matriz-completa"><summary>Matriz completa município × dia</summary><p class="nota">Todos os grupos observados e os {len(a["por_dia_utc"])} dias, inclusive zeros. Esta tabela permanece disponível sem JavaScript; não entra na impressão.</p><div class="tabela"><table><caption>Matriz completa; municípios não observados não são acrescentados.</caption><thead><tr>{cabecalho}</tr></thead><tbody>{linhas}</tbody></table></div></details></section>'''
 
 
 def _renderizar(verificado):
@@ -343,12 +343,14 @@ def _renderizar(verificado):
                "rejeitadas": "Rejeitadas", "problemas_opcionais": "Problemas opcionais"}
     alterado = {True: "Sim", False: "Não", None: "Não informado"}[contexto["alteracoes_locais"]]
     return PAGINA.substitute(
+        mes=_esc(m["recorte"]["inicio_inclusive"][:7]), n_dias=len(dias),
+        inicio=_esc(m["recorte"]["inicio_inclusive"][:10]), fim=_esc(m["recorte"]["fim_exclusive"][:10]),
         titulo=_esc(titulo), aviso=aviso, css=CSS, js=JS, dados=dados, csp=_esc(csp),
         total=_numero(total), municipios=_numero(a["municipios_com_codigo"]),
         dias_com_deteccao=sum(d["deteccoes"] > 0 for d in dias), sem_codigo=_numero(a["sem_municipio_id"]),
         grafico=_grafico(dias), pico=_esc(pico), municipios_tabela=tabela,
         comparacao=_comparacao_html(a, conferencias),
-        nota_referencia=("Código e nomes vêm do CSV. A conferência cadastral usa IBGE DTB 2025 (data-base 31/12/2025), preservando os nomes originais. Ela não verifica a localização dos pontos nem a edição usada pelo INPE em agosto." if referencia else "Código e nomes vêm do CSV. Este resultado histórico não inclui conferência com a referência municipal."),
+        nota_referencia=("Código e nomes vêm do CSV. A conferência cadastral usa IBGE DTB 2025 (data-base 31/12/2025), preservando os nomes originais. Ela não verifica a localização dos pontos nem a edição usada pelo INPE no período selecionado." if referencia else "Código e nomes vêm do CSV. Este resultado histórico não inclui conferência com a referência municipal."),
         coluna_referencia='<th scope="col">IBGE DTB 2025</th>' if referencia else "",
         nota_matriz=("Os percentuais usam todas as detecções selecionadas, inclusive as sem código. A comparação diária usa a matriz município × dia; buscar um nome na tabela municipal filtra somente a tabela." if referencia else "Os percentuais usam todas as detecções selecionadas, inclusive as sem código. Este resultado histórico não contém o cruzamento município × dia."),
         rastro_referencia=("<details><summary>Referência cadastral preservada — IBGE DTB 2025</summary><dl>" + _lista_definicoes((
@@ -391,7 +393,10 @@ def gerar_caderno(diretorio_resultado, destino=None):
     """
     verificado = verificar_resultado(diretorio_resultado)
     conteudo = _renderizar(verificado)
-    destino = Path(destino) if destino is not None else Path("dados/cadernos/v2") / f"{verificado.execucao.execucao_sha256}.html"
+    from .limites import LIMITE_HTML
+    if len(conteudo) > LIMITE_HTML:
+        raise ValueError("Caderno excede 32 MiB")
+    destino = Path(destino) if destino is not None else Path("dados/cadernos/v3") / f"{verificado.execucao.execucao_sha256}.html"
     if destino.suffix.lower() != ".html":
         raise ValueError("O destino do caderno precisa ter extensão .html")
     if destino.is_symlink():

@@ -239,3 +239,25 @@ classes de comparação e limites estão em
 [REFERENCIA_MUNICIPAL.md](REFERENCIA_MUNICIPAL.md). O caderno versão 2 apresenta
 seleção de até três grupos com gráfico diário e tabela exata; a conferência de
 navegador está em [CADERNO.md](CADERNO.md#validação-desta-etapa).
+
+## Reprocessamento nas regras 5, em 16/12/2026
+
+O mesmo snapshot
+`9420a1babbf627ef80d9b39ba1d8e2b656f88e98e11c622952094704be7106c3`
+foi executado com `--perfil mensal --mes 2025-08`. O manifesto 4/regras 5
+produziu o hash
+`3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee`.
+A exportação passou por `rastro verificar` e preservou as contagens:
+594.309 linhas lidas, 1.842 selecionadas, 592.467 fora do recorte, zero
+rejeitadas e 50 códigos municipais. O novo hash identifica a mudança das
+regras e do manifesto; não indica mudança do CSV original.
+
+Foi gerado um portal local com essa execução. A consulta móvel mostrou 1.842
+detecções no estado e 14 em Alvarães, restaurou o filtro pela URL e abriu o
+caderno correspondente. Isso verifica o fluxo local; não constitui publicação
+na internet nem auditoria completa de acessibilidade.
+
+Uma repetição com `/usr/bin/time -v` levou 5,22 s de tempo decorrido e usou
+23.112 KiB de memória residente máxima no ambiente local, reutilizando a
+exportação já existente. É uma medição pontual desse CSV e desta máquina;
+não mede pico de disco temporário nem capacidade máxima do serviço.
