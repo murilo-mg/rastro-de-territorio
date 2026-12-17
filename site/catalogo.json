@@ -1,0 +1,226 @@
+{
+  "resultados": [
+    {
+      "aquisicao": null,
+      "cobertura": "desconhecida",
+      "deteccoes": 1842,
+      "execucao_sha256": "3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee",
+      "matriz_disponivel": true,
+      "mes": "2025-08",
+      "municipios": [
+        {
+          "codigo": "1300029",
+          "deteccoes": 14
+        },
+        {
+          "codigo": "1300060",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1300144",
+          "deteccoes": 416
+        },
+        {
+          "codigo": "1300201",
+          "deteccoes": 1
+        },
+        {
+          "codigo": "1300300",
+          "deteccoes": 20
+        },
+        {
+          "codigo": "1300409",
+          "deteccoes": 1
+        },
+        {
+          "codigo": "1300508",
+          "deteccoes": 4
+        },
+        {
+          "codigo": "1300607",
+          "deteccoes": 1
+        },
+        {
+          "codigo": "1300631",
+          "deteccoes": 6
+        },
+        {
+          "codigo": "1300706",
+          "deteccoes": 68
+        },
+        {
+          "codigo": "1300805",
+          "deteccoes": 45
+        },
+        {
+          "codigo": "1300839",
+          "deteccoes": 12
+        },
+        {
+          "codigo": "1300904",
+          "deteccoes": 181
+        },
+        {
+          "codigo": "1301100",
+          "deteccoes": 11
+        },
+        {
+          "codigo": "1301159",
+          "deteccoes": 11
+        },
+        {
+          "codigo": "1301209",
+          "deteccoes": 5
+        },
+        {
+          "codigo": "1301308",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1301407",
+          "deteccoes": 14
+        },
+        {
+          "codigo": "1301506",
+          "deteccoes": 29
+        },
+        {
+          "codigo": "1301654",
+          "deteccoes": 3
+        },
+        {
+          "codigo": "1301704",
+          "deteccoes": 210
+        },
+        {
+          "codigo": "1301803",
+          "deteccoes": 5
+        },
+        {
+          "codigo": "1301902",
+          "deteccoes": 11
+        },
+        {
+          "codigo": "1301951",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1302009",
+          "deteccoes": 4
+        },
+        {
+          "codigo": "1302306",
+          "deteccoes": 7
+        },
+        {
+          "codigo": "1302405",
+          "deteccoes": 161
+        },
+        {
+          "codigo": "1302504",
+          "deteccoes": 6
+        },
+        {
+          "codigo": "1302553",
+          "deteccoes": 5
+        },
+        {
+          "codigo": "1302603",
+          "deteccoes": 3
+        },
+        {
+          "codigo": "1302702",
+          "deteccoes": 158
+        },
+        {
+          "codigo": "1302900",
+          "deteccoes": 61
+        },
+        {
+          "codigo": "1303007",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1303106",
+          "deteccoes": 1
+        },
+        {
+          "codigo": "1303205",
+          "deteccoes": 3
+        },
+        {
+          "codigo": "1303304",
+          "deteccoes": 269
+        },
+        {
+          "codigo": "1303403",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1303502",
+          "deteccoes": 26
+        },
+        {
+          "codigo": "1303536",
+          "deteccoes": 4
+        },
+        {
+          "codigo": "1303569",
+          "deteccoes": 3
+        },
+        {
+          "codigo": "1303908",
+          "deteccoes": 1
+        },
+        {
+          "codigo": "1303957",
+          "deteccoes": 4
+        },
+        {
+          "codigo": "1304005",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1304062",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1304104",
+          "deteccoes": 20
+        },
+        {
+          "codigo": "1304203",
+          "deteccoes": 12
+        },
+        {
+          "codigo": "1304237",
+          "deteccoes": 2
+        },
+        {
+          "codigo": "1304260",
+          "deteccoes": 3
+        },
+        {
+          "codigo": "1304302",
+          "deteccoes": 1
+        },
+        {
+          "codigo": "1304401",
+          "deteccoes": 6
+        }
+      ],
+      "origem": "entrada_local",
+      "primeira_exportacao_em_utc": "2026-12-16T19:30:27.278308+00:00",
+      "recorte": {
+        "estado_id": 13,
+        "fim_exclusive": "2025-09-01T00:00:00+00:00",
+        "fuso_agregacao": "UTC",
+        "inicio_inclusive": "2025-08-01T00:00:00+00:00",
+        "satelite": "AQUA_M-T"
+      },
+      "sintetico": false,
+      "snapshot_sha256": "9420a1babbf627ef80d9b39ba1d8e2b656f88e98e11c622952094704be7106c3"
+    }
+  ],
+  "versao_portal": 2
+}

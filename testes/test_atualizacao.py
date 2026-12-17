@@ -123,6 +123,10 @@ class TestAtualizacao(unittest.TestCase):
             verificar_resultado(entrada.parent / "resultados" / r["execucao_sha256"])
         self.assertIn("Cobertura desconhecida", entrada.read_text())
         self.assertIn("Sintética", entrada.read_text())
+        cabecalhos = (entrada.parent / "_headers").read_text()
+        self.assertIn("X-Content-Type-Options: nosniff", cabecalhos)
+        self.assertIn("frame-ancestors 'none'", cabecalhos)
+        self.assertIn("connect-src 'none'", cabecalhos)
 
     def test_portal_recusa_mes_duplicado_e_limpa_temporario(self):
         p, _ = exportar_resultado(self.resultado(), self.raiz / "resultados")

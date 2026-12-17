@@ -73,6 +73,19 @@ meses.addEventListener("change",()=>atualizar(true));municipio.addEventListener(
 atualizar();
 '''.strip()
 
+
+def _cabecalhos_cloudflare():
+    csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(JS)}'; "
+           f"style-src 'sha256-{_hash_csp(PORTAL_CSS)}'; connect-src 'none'; "
+           "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+    return ("/*\n"
+            "  X-Content-Type-Options: nosniff\n"
+            "  Referrer-Policy: no-referrer\n"
+            "  X-Frame-Options: DENY\n"
+            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=()\n"
+            "  Cache-Control: public, max-age=300\n"
+            f"  Content-Security-Policy: {csp}\n")
+
 PAGINA = Template('''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="$csp"><title>Rastro de Território · consulta mensal</title><style>$css</style></head>
@@ -226,6 +239,7 @@ def gerar_portal(diretorios, destino, *, aquisicoes=()):
             resultados.sort(key=lambda r: r["mes"])
             catalogo = {"versao_portal": 2, "resultados": resultados}
             escrever("catalogo.json", _json_bytes(catalogo))
+            escrever("_headers", _cabecalhos_cloudflare().encode("utf-8"))
             escrever("resumo_mensal.csv", _csv_bytes(
                 ["mes_utc", "deteccoes", "cobertura", "snapshot_sha256", "execucao_sha256"],
                 ((r["mes"], r["deteccoes"], r["cobertura"], r["snapshot_sha256"], r["execucao_sha256"])

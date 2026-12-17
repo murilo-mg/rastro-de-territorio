@@ -91,6 +91,24 @@ O portal aceita uma execução por mês e preserva uma pasta de publicação já
 O catálogo vincula o registro de coleta ao mês, ao hash e ao tamanho do snapshot;
 mostra a data de acesso registrada. Esse vínculo não autentica a resposta do INPE.
 
+## Publicar no Cloudflare Pages
+
+O diretório `site/` é o portal estático gerado da execução real preservada de
+agosto de 2025. Inclui somente HTML, agregações e manifestos verificados; o CSV
+nacional original não é publicado. As respostas recebem cabeçalhos de segurança
+por meio do arquivo `_headers`. Consulte o [guia de publicação no Cloudflare](docs/PUBLICACAO_CLOUDFLARE.md).
+
+Para regenerar `site/`, exporte o resultado real para uma pasta de publicação
+nova, confira-o e gere o portal:
+
+```bash
+rastro verificar dados/resultados/3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee
+rastro portal dados/resultados/3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee --saida /tmp/rastro-publicacao
+```
+
+Copie os arquivos de `/tmp/rastro-publicacao/` para `site/` em uma alteração
+revisada e envie a mudança à branch conectada ao Pages.
+
 A API opcional carrega resultados verificados na partida e serve agregados
 e downloads em memória. O comando local escuta em `127.0.0.1`:
 
