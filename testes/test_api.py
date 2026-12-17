@@ -56,6 +56,16 @@ class TestAPI(unittest.TestCase):
             self.assertEqual(sum(d["deteccoes"] for d in r.json()["dias"]), 2)
         self.assertEqual(self.client.get("/v1/meses/2025-08/serie?municipio_id=1399999").status_code, 404)
 
+    def test_serie_mensal_intervalo_explica_lacunas_sem_zerar(self):
+        r = self.client.get("/v1/serie?inicio=2025-08&fim=2025-10")
+        self.assertEqual(r.status_code, 200)
+        corpo = r.json()
+        self.assertEqual([p["mes"] for p in corpo["meses_disponiveis"]], ["2025-08"])
+        self.assertEqual(corpo["meses_sem_resultado"], ["2025-09", "2025-10"])
+        self.assertEqual(corpo["meses_disponiveis"][0]["deteccoes"], 2)
+        self.assertEqual(self.client.get("/v1/serie?inicio=2025-10&fim=2025-08").status_code, 422)
+        self.assertEqual(self.client.get("/v1/serie?inicio=2003-01&fim=2026-12").status_code, 422)
+
     def test_download_coincide_com_exportacao(self):
         r = self.client.get("/v1/meses/2025-08/downloads/por_dia.csv")
         self.assertEqual(r.content, (self.pasta / "por_dia.csv").read_bytes())

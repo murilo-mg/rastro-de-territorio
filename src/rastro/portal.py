@@ -20,6 +20,48 @@ LIMITE_PORTAL = 128 * 1024 * 1024
 LIMITE_MESES = 120
 
 PORTAL_CSS = CSS + """
+.portal-shell{max-width:1320px}
+.portal-bar{background:#172f2b;color:#eff4ed;padding:0 max(24px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;min-height:58px;font:12px ui-monospace,monospace;letter-spacing:.08em}
+.portal-bar strong{font-size:13px;letter-spacing:.12em}.portal-bar span{color:#b8c9c0}
+.portal-intro{padding:54px 0 32px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:end}
+.portal-intro h1{max-width:780px;font-size:clamp(38px,6vw,68px);letter-spacing:-.055em;margin:12px 0 15px}.ponto{color:#9b6b31}
+.portal-intro .subtitulo{font-size:18px;max-width:680px}
+.carimbo{border-left:1px solid var(--linha);padding:6px 0 6px 18px;font:12px/1.7 ui-monospace,monospace;color:var(--muted)}
+.carimbo strong{display:block;color:var(--tinta);font-size:13px;font-weight:650}
+.barra-filtros{background:#e8ede5;border-block:1px solid var(--linha);padding:14px max(24px,calc((100vw - 1320px)/2));display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+.barra-filtros label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:5px}
+.barra-filtros select{min-width:190px;background:#fffefa}.barra-filtros label:nth-child(2) select{min-width:260px}
+.barra-filtros .nota{margin-left:auto;font:12px ui-monospace,monospace}
+.portal-shell section{border:0;border-top:1px solid var(--linha);background:transparent;padding:28px 0;margin:0}
+.portal-shell section h2{font-size:20px;letter-spacing:-.02em}
+.section-kicker{font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--rio);margin-bottom:7px}
+.metricas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--linha);margin:8px 0 28px;background:#fffefa}
+.metrica{padding:19px 22px;border-right:1px solid var(--linha)}.metrica:last-child{border:0}
+.metrica small{display:block;color:var(--muted);font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
+.metrica strong{display:block;font-size:31px;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:5px 0}
+.metrica span{font-size:12px;color:var(--muted)}
+.analise-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:34px;align-items:start}
+.painel{background:#fffefa;border:1px solid var(--linha);padding:20px 22px;min-width:0}
+.painel-topo{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:14px}
+.painel-topo h2{margin:0}.painel-topo p{font-size:12px;color:var(--muted);margin:5px 0}
+.chip{font:11px ui-monospace,monospace;border:1px solid var(--linha);padding:4px 7px;white-space:nowrap;color:var(--muted)}
+.grafico-portal{width:100%;height:auto;display:block;overflow:visible}.grafico-portal text{font:11px ui-monospace,monospace;fill:var(--muted)}
+.grafico-portal .serie-area{fill:#1b635315}.grafico-portal .serie-linha{fill:none;stroke:#1b6353;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.grafico-portal .serie-ponto{fill:#fffefa;stroke:#1b6353;stroke-width:2;vector-effect:non-scaling-stroke}
+.legenda-grafico{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-top:8px}
+.ranking-controls{display:flex;gap:8px;margin:12px 0}.ranking-controls input{min-width:0;padding:8px 10px;font-size:13px}.ranking-controls select{padding:8px;font-size:12px}
+.ranking-lista{list-style:none;padding:0;margin:0;max-height:390px;overflow:auto}.ranking-lista li{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:9px;align-items:center;border-top:1px solid #e5e9e2;padding:9px 0;font-size:12px}
+.ranking-lista li button{border:0;padding:0;background:none;text-align:left;font-size:12px;overflow-wrap:anywhere}.ranking-lista li button:hover{text-decoration:underline}
+.ranking-pos{color:#78857d;font:11px ui-monospace,monospace}.ranking-valor{font:12px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.barra-rank{height:3px;background:#e4eae2;grid-column:2/4;margin-top:-7px;width:100%;display:block}.barra-rank rect{fill:#1b6353}
+.tabela-dados table{font-variant-numeric:tabular-nums}.tabela-dados th{font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
+.tabela-dados td{font-size:12px}.tabela-dados td.hash{font:11px ui-monospace,monospace;overflow-wrap:anywhere}
+.portal-aviso{border-left:3px solid #a87931;background:#ece8db;padding:13px 16px;font-size:13px;color:#374b43;margin:0 0 20px}
+.rastro-details{background:#fffefa;border:1px solid var(--linha);padding:0 17px;margin:10px 0}.rastro-details summary{font-size:13px}.rastro-details dl{grid-template-columns:170px minmax(0,1fr);font-size:12px}
+.links-dados{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;margin-top:16px}
+.sem-dados{font-size:13px;color:var(--muted);padding:30px 0;text-align:center}
+@media(max-width:800px){.portal-intro{grid-template-columns:1fr;gap:18px;padding-top:34px}.carimbo{border-left:0;border-top:1px solid var(--linha);padding:12px 0 0}.analise-grid{grid-template-columns:1fr}.barra-filtros .nota{width:100%;margin:2px 0 0}}
+@media(max-width:560px){.portal-bar{padding-inline:14px}.portal-bar span{font-size:10px}.barra-filtros{padding-inline:14px}.barra-filtros label,.barra-filtros label:nth-child(2){flex:1;min-width:130px}.barra-filtros select,.barra-filtros label:nth-child(2) select{min-width:0;width:100%}.metricas{grid-template-columns:1fr 1fr}.metrica{padding:14px;border-bottom:1px solid var(--linha)}.metrica:nth-child(2){border-right:0}.metrica:nth-child(n+3){border-bottom:0}.metrica strong{font-size:25px}.portal-shell{width:calc(100% - 28px)}.painel{padding:15px}.rastro-details dl{grid-template-columns:1fr;gap:3px}}
 @media(max-width:700px){
 #resultados tr[hidden]{display:none!important}
 #resultados tr{display:block;border:1px solid var(--linha);margin:0 0 14px}
@@ -47,18 +89,72 @@ for (const [seletor,chave] of [[meses,"mes"],[municipio,"municipio"]]) {
   const valor=consulta.get(chave);
   if (valor && [...seletor.options].some(opcao=>opcao.value===valor)) seletor.value=valor;
 }
+const nomeMunicipio=c=>[...municipio.options].find(o=>o.value===(c||"@sem_codigo"))?.textContent || (c||"Sem código");
+const NS="http://www.w3.org/2000/svg";
+function elemento(nome,atributos={}){const e=document.createElementNS(NS,nome);for(const [k,v] of Object.entries(atributos))e.setAttribute(k,v);return e}
+function renderizarSerie(r,codigo){
+  const svg=document.getElementById("serie-diaria");svg.replaceChildren();
+  const matriz=(r.municipios_diarios||[]).find(x=>(x.codigo||"@sem_codigo")===codigo);
+  const serie=codigo?(matriz?.valores||r.dias.map(()=>0)):r.dias.map(d=>d[1]);
+  const max=Math.max(1,...serie),W=760,H=230,L=43,R=12,T=12,B=31,iw=W-L-R,ih=H-T-B;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",`Série diária de ${nomeMunicipio(codigo)} em ${r.mes}; escala de zero a ${formato.format(max)} detecções`);
+  for(let i=0;i<4;i++){const y=T+ih*i/3,v=Math.round(max*(1-i/3));svg.append(elemento("line",{x1:L,y1:y,x2:W-R,y2:y,stroke:"#d3dbd2","stroke-width":"1"}));const t=elemento("text",{x:L-8,y:y+4,"text-anchor":"end"});t.textContent=formato.format(v);svg.append(t)}
+  const points=serie.map((v,i)=>[L+(serie.length<2?0:iw*i/(serie.length-1)),T+ih*(1-v/max)]);
+  const d=points.map(([x,y],i)=>`${i?"L":"M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const area=`${d} L${points.at(-1)[0]},${T+ih} L${points[0][0]},${T+ih} Z`;
+  svg.append(elemento("path",{d:area,class:"serie-area"}),elemento("path",{d,class:"serie-linha"}));
+  for(const i of [0,Math.floor((serie.length-1)/2),serie.length-1]){const [x,y]=points[i],t=elemento("text",{x,y:H-7,"text-anchor":i===0?"start":i===serie.length-1?"end":"middle"});t.textContent=r.dias[i][0].slice(8);svg.append(t)}
+  document.getElementById("legenda-serie").textContent=`${codigo?nomeMunicipio(codigo):"Amazonas"} · ${r.mes} · UTC`;
+  document.getElementById("soma-serie").textContent=`${formato.format(serie.reduce((a,b)=>a+b,0))} no período`;
+}
+function renderizarRanking(r,codigo){
+  const lista=document.getElementById("ranking");lista.replaceChildren();
+  const busca=document.getElementById("busca-municipio").value.trim().toLocaleLowerCase("pt-BR");
+  const ordenar=document.getElementById("ordenar-ranking").value;
+  let grupos=r.municipios.map(g=>({codigo:g.codigo,n:g.deteccoes,nome:nomeMunicipio(g.codigo)}));
+  if(codigo)grupos=grupos.filter(g=>g.codigo===(codigo==="@sem_codigo"?null:codigo));
+  grupos=grupos.filter(g=>`${g.nome} ${g.codigo||""}`.toLocaleLowerCase("pt-BR").includes(busca));
+  grupos.sort(ordenar==="nome"?(a,b)=>a.nome.localeCompare(b.nome,"pt-BR"):(a,b)=>b.n-a.n||a.nome.localeCompare(b.nome,"pt-BR"));
+  if(!grupos.length){const li=document.createElement("li");li.className="sem-dados";li.textContent="Nenhum grupo corresponde a esta busca.";lista.append(li);return}
+  const maior=Math.max(1,...grupos.map(g=>g.n));
+  grupos.forEach((g,i)=>{const li=document.createElement("li"),pos=document.createElement("span"),btn=document.createElement("button"),valor=document.createElement("span"),faixa=elemento("svg",{viewBox:"0 0 100 3",preserveAspectRatio:"none",class:"barra-rank","aria-hidden":"true"}),barra=elemento("rect",{x:"0",y:"0",width:String(Math.max(1,g.n/maior*100)),height:"3"});
+    pos.className="ranking-pos";pos.textContent=String(i+1).padStart(2,"0");btn.type="button";btn.textContent=g.nome;btn.title="Filtrar por este município";btn.addEventListener("click",()=>{municipio.value=g.codigo||"@sem_codigo";atualizar(true)});
+    valor.className="ranking-valor";valor.textContent=formato.format(g.n);faixa.append(barra);li.append(pos,btn,valor,faixa);lista.append(li);
+  });
+  document.getElementById("ranking-count").textContent=`${grupos.length} grupo(s) · ${r.mes}`;
+}
+function renderizarMetadados(r,conjunto,codigo){
+  const grupos=new Set(conjunto.flatMap(x=>x.municipios.filter(g=>!codigo||((g.codigo||"@sem_codigo")===codigo)).map(g=>g.codigo||"@sem_codigo")));
+  const total=conjunto.reduce((s,x)=>s+(codigo?(x.municipios.find(g=>(g.codigo||"@sem_codigo")===codigo)?.deteccoes||0):x.deteccoes),0);
+  document.getElementById("met-total").textContent=formato.format(total);
+  document.getElementById("met-municipios").textContent=formato.format(grupos.size);
+  document.getElementById("met-dias").textContent=formato.format(conjunto.reduce((s,x)=>s+x.dias.filter(d=>d[1]>0).length,0));
+  document.getElementById("met-periodo").textContent=conjunto.length===1?r.mes:`${conjunto[0].mes} — ${conjunto.at(-1).mes}`;
+  document.getElementById("carimbo-periodo").textContent=`${catalogo.resultados.length} mês(es) no catálogo`;
+  document.getElementById("origem").textContent=r.sintetico?"Fixture sintética":r.aquisicao?"Coleta registrada":"Entrada local · origem a conferir";
+  document.getElementById("hash-snapshot").textContent=r.snapshot_sha256;
+  document.getElementById("hash-execucao").textContent=r.execucao_sha256;
+  document.getElementById("id-recorte").textContent=`${r.recorte.satelite} · estado ${r.recorte.estado_id} · ${r.recorte.fuso_agregacao}`;
+  document.getElementById("link-manifesto").href=`resultados/${r.execucao_sha256}/manifesto.json`;
+  document.getElementById("link-contexto").href=`resultados/${r.execucao_sha256}/contexto.json`;
+}
 function atualizar(compartilhar=false) {
+  const codigo=municipio.value,selecionado=meses.value;
   let exibidos=0;
   linhas.forEach((tr,i)=>{
     const r=catalogo.resultados[i];
-    tr.hidden=Boolean(meses.value && meses.value!==r.mes);
+    tr.hidden=Boolean(selecionado && selecionado!==r.mes);
     if(!tr.hidden) exibidos++;
-    const g=r.municipios.find(g=>(g.codigo || "@sem_codigo")===municipio.value);
-    const n=municipio.value ? (g?.deteccoes || 0) : r.deteccoes;
+    const g=r.municipios.find(g=>(g.codigo || "@sem_codigo")===codigo);
+    const n=codigo ? (g?.deteccoes || 0) : r.deteccoes;
     tr.querySelector(".contagem").textContent=formato.format(n);
-    tr.querySelector(".situacao").textContent=municipio.value && !g ? "Sem registro neste recorte; cobertura desconhecida" : "Cobertura desconhecida";
+    tr.querySelector(".situacao").textContent=codigo && !g ? "Sem registro neste recorte; cobertura desconhecida" : "Cobertura desconhecida";
   });
-  document.getElementById("estado").textContent=exibidos+" mês(es) exibido(s) · "+municipio.selectedOptions[0].textContent+". Os downloads e cadernos contêm o mês inteiro.";
+  const conjunto=catalogo.resultados.filter(r=>!selecionado||r.mes===selecionado),serie=conjunto.length?conjunto.at(-1):catalogo.resultados.at(-1);
+  const total=codigo?conjunto.reduce((s,r)=>s+(r.municipios.find(g=>(g.codigo||"@sem_codigo")===codigo)?.deteccoes||0),0):conjunto.reduce((s,r)=>s+r.deteccoes,0);
+  document.getElementById("estado").textContent=exibidos+" mês(es) no recorte · "+municipio.selectedOptions[0].textContent+" · "+formato.format(total)+" detecções";
+  if(serie){renderizarMetadados(serie,conjunto,codigo);renderizarSerie(serie,codigo);renderizarRanking(serie,codigo);}
   if (compartilhar) {
     const url=new URL(window.location.href);
     for (const [chave,valor] of [["mes",meses.value],["municipio",municipio.value]]) {
@@ -70,6 +166,8 @@ function atualizar(compartilhar=false) {
 }
 meses.disabled=false;municipio.disabled=false;
 meses.addEventListener("change",()=>atualizar(true));municipio.addEventListener("change",()=>atualizar(true));
+document.getElementById("busca-municipio").addEventListener("input",()=>atualizar());
+document.getElementById("ordenar-ranking").addEventListener("change",()=>atualizar());
 atualizar();
 '''.strip()
 
@@ -88,29 +186,32 @@ def _cabecalhos_cloudflare():
 
 PAGINA = Template('''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="$csp"><title>Rastro de Território · consulta mensal</title><style>$css</style></head>
-<body><a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="marca"><strong>RASTRO DE TERRITÓRIO</strong><span>Amazonas · AQUA_M-T · UTC</span></div>
-<main id="conteudo"><header><span class="etiqueta">Observações ambientais com procedência</span>
-<h1>O Amazonas, mês a mês</h1><p class="subtitulo">Consulte detecções registradas, explore cada mês e confira de onde vieram os números.</p></header>
-<p class="aviso"><strong>Detecções não são incêndios distintos nem área queimada.</strong> Zero indica ausência de registros neste recorte. A cobertura observacional não é informada pelo CSV. Meses ausentes não são preenchidos com zero.</p>
-<section aria-labelledby="consulta"><h2 id="consulta">Consultar os resultados</h2>
-<p>$n_meses mês(es) disponível(is). O registro de coleta é associado por hash quando fornecido; ele não autentica a resposta do servidor. Resultados da fixture conhecida estão identificados como sintéticos.</p>
-<div class="filtros"><label for="mes">Período<select id="mes" disabled><option value="">Todos os meses disponíveis</option>$meses</select></label>
-<label for="municipio">Município ou grupo<select id="municipio" disabled><option value="">Amazonas · todos os grupos</option>$municipios</select></label></div>
-<noscript><p>Os filtros precisam de JavaScript. Todos os meses, cadernos e downloads continuam disponíveis abaixo.</p></noscript>
-<p id="estado" class="nota" role="status" aria-live="polite">Todos os meses disponíveis · Amazonas</p>
-<div class="tabela"><table><caption>Contagens mensais absolutas; diferenças podem refletir sazonalidade e condições de observação. Os links abrem resultados completos.</caption>
-<thead><tr><th scope="col">Mês UTC</th><th scope="col">Entrada</th><th scope="col" class="num">Detecções</th><th scope="col">Cobertura</th><th scope="col">Explorar e baixar</th></tr></thead>
-<tbody id="resultados">$linhas</tbody></table></div>
-<p><a href="resumo_mensal.csv" download>Baixar resumo de todos os meses (CSV)</a> · <a href="catalogo.json" download>Baixar catálogo e hashes (JSON)</a></p></section>
-<section><h2>Como ler esta consulta</h2><ul>
-<li>Os filtros de mês e município ficam na URL para compartilhar a consulta. O filtro municipal altera a contagem da tabela; cadernos e arquivos para download preservam o resultado completo de cada mês.</li>
-<li>O catálogo aceita uma execução por mês para evitar contar revisões da mesma entrada duas vezes. A referência cadastral é a DTB 2025 do IBGE; ela não valida a localização dos pontos.</li>
-<li>O grupo sem código reúne observações que não podem ser atribuídas a um município válido pelo campo informado.</li>
-<li>As séries diárias nos cadernos são descritivas. Comparações requerem avaliação da cobertura, sazonalidade e consistência do sensor.</li></ul>
-<p>Referência metodológica: <a href="https://data.inpe.br/queimadas/faq/" rel="noreferrer">INPE / Programa Queimadas, FAQ</a>. Os dados do Programa e as tabelas derivadas neste portal são disponibilizados sob CC BY-SA 4.0 (questão 46). Filtragem e agregação são transformações deste projeto, sem endosso do INPE. O catálogo registra o snapshot, o momento da exportação e, quando fornecido, o acesso registrado na coleta.</p></section>
-</main><footer>Portal 2 · funciona offline · sem rastreamento · nenhuma consulta externa automática</footer>
+<meta http-equiv="Content-Security-Policy" content="$csp"><title>Rastro de Território · painel de análise</title><style>$css</style></head>
+<body><a class="pular" href="#conteudo">Pular para o conteúdo</a><div class="portal-bar"><strong>RT / OBSERVATÓRIO</strong><span>AMAZONAS · AQUA_M-T · UTC</span></div>
+<main id="conteudo" class="portal-shell"><header class="portal-intro"><div><span class="etiqueta">Série de observações · Amazonas</span>
+<h1>Rastro de<br>Território<span class="ponto">.</span></h1><p class="subtitulo">Explore a distribuição temporal e municipal das detecções, compare recortes e rastreie cada número até os arquivos de origem.</p></div>
+<div class="carimbo"><strong>PAINEL DE ANÁLISE</strong>produto técnico · dados versionados<br>recortes mensais · agregação em UTC<br><span id="carimbo-periodo">catálogo local</span></div></header>
+<div class="barra-filtros"><label for="mes">Mês<select id="mes" disabled><option value="">Todos os meses</option>$meses</select></label>
+<label for="municipio">Município<select id="municipio" disabled><option value="">Amazonas · todos os grupos</option>$municipios</select></label><p id="estado" class="nota" role="status" aria-live="polite">Preparando consulta…</p></div>
+<noscript><p class="portal-aviso">A interação requer JavaScript. A tabela, os CSVs, manifestos e cadernos permanecem acessíveis abaixo.</p></noscript>
+<section aria-labelledby="visao-geral"><div class="section-kicker">01 / resumo do recorte</div><h2 id="visao-geral">Leitura rápida</h2><div class="metricas">
+<div class="metrica"><small>Detecções no recorte</small><strong id="met-total">—</strong><span>contagem do arquivo · não é área queimada</span></div>
+<div class="metrica"><small>Grupos com registro</small><strong id="met-municipios">—</strong><span>códigos e grupo sem código</span></div>
+<div class="metrica"><small>Dias com observação</small><strong id="met-dias">—</strong><span>dias com pelo menos um registro</span></div>
+<div class="metrica"><small>Período analisado</small><strong id="met-periodo">—</strong><span>mês civil · referência UTC</span></div></div>
+<p class="portal-aviso"><strong>Limite de interpretação.</strong> Detecções não representam incêndios distintos nem área queimada. Cobertura observacional não informada na entrada; ausência de registro não prova ausência de ocorrência. Meses ausentes não são preenchidos com zero.</p></section>
+<section aria-labelledby="investigacao"><div class="section-kicker">02 / exploração</div><h2 id="investigacao">Quando e onde os registros aparecem</h2><div class="analise-grid">
+<article class="painel"><div class="painel-topo"><div><h2>Série diária</h2><p>Contagem por dia civil UTC no mês selecionado ou no último mês disponível.</p></div><span class="chip" id="soma-serie">—</span></div>
+<svg id="serie-diaria" class="grafico-portal" viewBox="0 0 760 230" aria-label="Série diária" role="img"></svg><div class="legenda-grafico"><span id="legenda-serie">—</span><span>Fonte: agregação verificada</span></div></article>
+<article class="painel"><div class="painel-topo"><div><h2>Municípios</h2><p>Ordene e selecione um grupo para filtrar os meses.</p></div><span class="chip" id="ranking-count">ranking</span></div>
+<div class="ranking-controls"><label class="pular" for="busca-municipio">Buscar município</label><input id="busca-municipio" type="search" placeholder="Buscar nome ou código" aria-label="Buscar município"><select id="ordenar-ranking" aria-label="Ordenar municípios"><option value="total">Maior contagem</option><option value="nome">Nome A–Z</option></select></div><ol id="ranking" class="ranking-lista"></ol></article></div></section>
+<section aria-labelledby="resultados-titulo"><div class="section-kicker">03 / arquivos reproduzíveis</div><h2 id="resultados-titulo">Resultados e downloads</h2><p class="nota">A seleção municipal altera as contagens desta tabela. CSVs e cadernos preservam cada execução mensal completa.</p>
+<div class="tabela tabela-dados"><table><caption>Uma execução por mês · valores absolutos · cobertura desconhecida.</caption><thead><tr><th scope="col">Mês UTC</th><th scope="col">Entrada</th><th scope="col" class="num">Detecções</th><th scope="col">Cobertura</th><th scope="col">Artefatos</th></tr></thead><tbody id="resultados">$linhas</tbody></table></div>
+<div class="links-dados"><a href="resumo_mensal.csv" download>Resumo mensal · CSV</a><a href="catalogo.json" download>Catálogo completo · JSON</a></div></section>
+<section aria-labelledby="procedencia"><div class="section-kicker">04 / auditoria</div><h2 id="procedencia">Procedência e método</h2><p class="nota">Hashes permitem conferir integridade dos arquivos; não autenticam o servidor de origem nem a validade científica do conteúdo.</p>
+<details class="rastro-details"><summary>Ver identificadores, recorte e arquivos</summary><dl><dt>Entrada registrada</dt><dd id="origem">—</dd><dt>Recorte</dt><dd id="id-recorte">—</dd><dt>SHA-256 do snapshot</dt><dd class="hash" id="hash-snapshot">—</dd><dt>SHA-256 da execução</dt><dd class="hash" id="hash-execucao">—</dd><dt>Arquivos</dt><dd><a id="link-manifesto" href="#">Manifesto</a> · <a id="link-contexto" href="#">Contexto da exportação</a></dd></dl></details>
+<p>Referência municipal: DTB 2025 do IBGE para códigos e nomes, sem validação espacial dos pontos. Metodologia: <a href="https://data.inpe.br/queimadas/faq/" rel="noreferrer">FAQ do Programa Queimadas / INPE</a>. Dados e tabelas derivadas seguem a atribuição e CC BY-SA 4.0 informadas pelo INPE; as transformações são deste projeto, sem endosso institucional.</p></section>
+</main><footer>Rastro de Território · versão estática · sem rastreamento · sem consultas automáticas à rede · catálogo com $n_meses período(s)</footer>
 <script type="application/json" id="dados">$dados</script><script>$js</script></body></html>''')
 
 
@@ -233,11 +334,21 @@ def gerar_portal(diretorios, destino, *, aquisicoes=()):
                     "matriz_disponivel": "por_municipio_dia_utc" in r.agregacoes,
                     "municipios": [{"codigo": g["municipio_id"], "deteccoes": g["deteccoes"]}
                                    for g in r.agregacoes["por_municipio"]],
+                    "dias": [[d["dia_utc"], d["deteccoes"]]
+                             for d in r.agregacoes["por_dia_utc"]],
+                    "municipios_diarios": ([
+                        {"codigo": g["municipio_id"], "valores": g["deteccoes_por_dia"]}
+                        for g in r.agregacoes["por_municipio_dia_utc"]
+                    ] if "por_municipio_dia_utc" in r.agregacoes else []),
                 })
             if usados != set(registros):
                 raise ValueError("Registro de aquisição sem resultado correspondente")
             resultados.sort(key=lambda r: r["mes"])
-            catalogo = {"versao_portal": 2, "resultados": resultados}
+            referencia = carregar_referencia().municipios
+            catalogo = {"versao_portal": 4,
+                        "referencia_municipal": [{"municipio_id": codigo, "nome": nome}
+                                                for codigo, nome in referencia.items()],
+                        "resultados": resultados}
             escrever("catalogo.json", _json_bytes(catalogo))
             escrever("_headers", _cabecalhos_cloudflare().encode("utf-8"))
             escrever("resumo_mensal.csv", _csv_bytes(

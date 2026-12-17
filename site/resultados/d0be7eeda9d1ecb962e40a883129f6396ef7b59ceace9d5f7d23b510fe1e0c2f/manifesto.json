@@ -1,0 +1,3288 @@
+{
+  "execucao_sha256": "d0be7eeda9d1ecb962e40a883129f6396ef7b59ceace9d5f7d23b510fe1e0c2f",
+  "manifesto": {
+    "limites": {
+      "bytes_arquivo": 536870912,
+      "bytes_campo": 4096,
+      "bytes_linha": 65536,
+      "colunas": 32,
+      "linhas_dados": 5000000,
+      "segundos": 900
+    },
+    "perfil": "mensal",
+    "politica_identidade": {
+      "campo": "source_id",
+      "distingue_conteudo": true,
+      "duplicata": "erro"
+    },
+    "recorte": {
+      "estado_id": 13,
+      "fim_exclusive": "2026-10-01T00:00:00+00:00",
+      "fuso_agregacao": "UTC",
+      "inicio_inclusive": "2026-09-01T00:00:00+00:00",
+      "satelite": "AQUA_M-T"
+    },
+    "referencia_municipal": {
+      "acesso_em_utc": "2026-10-09",
+      "csv_sha256": "2de2aaa24b40c84d83d957a69c4fa1ef5526df3016de3b5ecf8ec7915afeff6d",
+      "data_base": "2025-12-31",
+      "edicao": 2025,
+      "estado_id": 13,
+      "fonte_url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip",
+      "instituicao": "IBGE",
+      "manifesto_sha256": "3ce4bd162a2bde157d5f8be51992ff0b4bed28098d7c10d0b5c8223e5eef1b68",
+      "membro_zip": "RELATORIO_DTB_BRASIL_2025_MUNICIPIOS.ods",
+      "normalizacao_nomes": "NFKD-sem-marcas-casefold-espacos:v1",
+      "ods_sha256": "a0606b9706c248138131511287e582a9293ba786096e0395192be36108d029fa",
+      "produto": "Divis\u00e3o Territorial Brasileira",
+      "quantidade_municipios": 62,
+      "versao_referencia": 1,
+      "zip_sha256": "d077a0e48c36cf18bcc96268b4a436200c014c6b8522c1a62d894acaf39dad27"
+    },
+    "resultado": {
+      "agregacoes": {
+        "ausencias": {
+          "dias_sem_chuva": 0,
+          "frp": 0,
+          "municipio": 0,
+          "municipio_id": 0,
+          "precipitacao": 0,
+          "risco_fogo": 18
+        },
+        "municipios_com_codigo": 56,
+        "municipios_com_nomes_divergentes": 0,
+        "por_dia_utc": [
+          {
+            "deteccoes": 361,
+            "dia_utc": "2026-09-01"
+          },
+          {
+            "deteccoes": 34,
+            "dia_utc": "2026-09-02"
+          },
+          {
+            "deteccoes": 232,
+            "dia_utc": "2026-09-03"
+          },
+          {
+            "deteccoes": 120,
+            "dia_utc": "2026-09-04"
+          },
+          {
+            "deteccoes": 16,
+            "dia_utc": "2026-09-05"
+          },
+          {
+            "deteccoes": 400,
+            "dia_utc": "2026-09-06"
+          },
+          {
+            "deteccoes": 4,
+            "dia_utc": "2026-09-07"
+          },
+          {
+            "deteccoes": 57,
+            "dia_utc": "2026-09-08"
+          },
+          {
+            "deteccoes": 153,
+            "dia_utc": "2026-09-09"
+          },
+          {
+            "deteccoes": 50,
+            "dia_utc": "2026-09-10"
+          },
+          {
+            "deteccoes": 125,
+            "dia_utc": "2026-09-11"
+          },
+          {
+            "deteccoes": 64,
+            "dia_utc": "2026-09-12"
+          },
+          {
+            "deteccoes": 60,
+            "dia_utc": "2026-09-13"
+          },
+          {
+            "deteccoes": 270,
+            "dia_utc": "2026-09-14"
+          },
+          {
+            "deteccoes": 19,
+            "dia_utc": "2026-09-15"
+          },
+          {
+            "deteccoes": 0,
+            "dia_utc": "2026-09-16"
+          },
+          {
+            "deteccoes": 51,
+            "dia_utc": "2026-09-17"
+          },
+          {
+            "deteccoes": 5,
+            "dia_utc": "2026-09-18"
+          },
+          {
+            "deteccoes": 363,
+            "dia_utc": "2026-09-19"
+          },
+          {
+            "deteccoes": 83,
+            "dia_utc": "2026-09-20"
+          },
+          {
+            "deteccoes": 253,
+            "dia_utc": "2026-09-21"
+          },
+          {
+            "deteccoes": 520,
+            "dia_utc": "2026-09-22"
+          },
+          {
+            "deteccoes": 19,
+            "dia_utc": "2026-09-23"
+          },
+          {
+            "deteccoes": 106,
+            "dia_utc": "2026-09-24"
+          },
+          {
+            "deteccoes": 30,
+            "dia_utc": "2026-09-25"
+          },
+          {
+            "deteccoes": 12,
+            "dia_utc": "2026-09-26"
+          },
+          {
+            "deteccoes": 97,
+            "dia_utc": "2026-09-27"
+          },
+          {
+            "deteccoes": 82,
+            "dia_utc": "2026-09-28"
+          },
+          {
+            "deteccoes": 25,
+            "dia_utc": "2026-09-29"
+          },
+          {
+            "deteccoes": 115,
+            "dia_utc": "2026-09-30"
+          }
+        ],
+        "por_municipio": [
+          {
+            "deteccoes": 6,
+            "municipio_id": "1300029",
+            "nomes": [
+              "ALVAR\u00c3ES"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 2,
+            "municipio_id": "1300086",
+            "nomes": [
+              "ANAM\u00c3"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 54,
+            "municipio_id": "1300102",
+            "nomes": [
+              "ANORI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 224,
+            "municipio_id": "1300144",
+            "nomes": [
+              "APU\u00cd"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 1,
+            "municipio_id": "1300201",
+            "nomes": [
+              "ATALAIA DO NORTE"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 239,
+            "municipio_id": "1300300",
+            "nomes": [
+              "AUTAZES"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 2,
+            "municipio_id": "1300409",
+            "nomes": [
+              "BARCELOS"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 58,
+            "municipio_id": "1300508",
+            "nomes": [
+              "BARREIRINHA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 1,
+            "municipio_id": "1300607",
+            "nomes": [
+              "BENJAMIN CONSTANT"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 12,
+            "municipio_id": "1300631",
+            "nomes": [
+              "BERURI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 62,
+            "municipio_id": "1300680",
+            "nomes": [
+              "BOA VISTA DO RAMOS"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 180,
+            "municipio_id": "1300706",
+            "nomes": [
+              "BOCA DO ACRE"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 70,
+            "municipio_id": "1300805",
+            "nomes": [
+              "BORBA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 101,
+            "municipio_id": "1300839",
+            "nomes": [
+              "CAAPIRANGA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 50,
+            "municipio_id": "1300904",
+            "nomes": [
+              "CANUTAMA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 8,
+            "municipio_id": "1301001",
+            "nomes": [
+              "CARAUARI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 102,
+            "municipio_id": "1301100",
+            "nomes": [
+              "CAREIRO"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 149,
+            "municipio_id": "1301159",
+            "nomes": [
+              "CAREIRO DA V\u00c1RZEA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 19,
+            "municipio_id": "1301209",
+            "nomes": [
+              "COARI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 1,
+            "municipio_id": "1301308",
+            "nomes": [
+              "CODAJ\u00c1S"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 13,
+            "municipio_id": "1301407",
+            "nomes": [
+              "EIRUNEP\u00c9"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 21,
+            "municipio_id": "1301506",
+            "nomes": [
+              "ENVIRA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 39,
+            "municipio_id": "1301654",
+            "nomes": [
+              "GUAJAR\u00c1"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 114,
+            "municipio_id": "1301704",
+            "nomes": [
+              "HUMAIT\u00c1"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 17,
+            "municipio_id": "1301803",
+            "nomes": [
+              "IPIXUNA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 34,
+            "municipio_id": "1301852",
+            "nomes": [
+              "IRANDUBA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 162,
+            "municipio_id": "1301902",
+            "nomes": [
+              "ITACOATIARA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 1,
+            "municipio_id": "1301951",
+            "nomes": [
+              "ITAMARATI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 9,
+            "municipio_id": "1302009",
+            "nomes": [
+              "ITAPIRANGA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 1,
+            "municipio_id": "1302207",
+            "nomes": [
+              "JURU\u00c1"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 2,
+            "municipio_id": "1302306",
+            "nomes": [
+              "JUTA\u00cd"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 316,
+            "municipio_id": "1302405",
+            "nomes": [
+              "L\u00c1BREA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 202,
+            "municipio_id": "1302504",
+            "nomes": [
+              "MANACAPURU"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 115,
+            "municipio_id": "1302553",
+            "nomes": [
+              "MANAQUIRI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 26,
+            "municipio_id": "1302603",
+            "nomes": [
+              "MANAUS"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 193,
+            "municipio_id": "1302702",
+            "nomes": [
+              "MANICOR\u00c9"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 158,
+            "municipio_id": "1302900",
+            "nomes": [
+              "MAU\u00c9S"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 29,
+            "municipio_id": "1303007",
+            "nomes": [
+              "NHAMUND\u00c1"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 81,
+            "municipio_id": "1303106",
+            "nomes": [
+              "NOVA OLINDA DO NORTE"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 4,
+            "municipio_id": "1303205",
+            "nomes": [
+              "NOVO AIR\u00c3O"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 490,
+            "municipio_id": "1303304",
+            "nomes": [
+              "NOVO ARIPUAN\u00c3"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 28,
+            "municipio_id": "1303403",
+            "nomes": [
+              "PARINTINS"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 49,
+            "municipio_id": "1303502",
+            "nomes": [
+              "PAUINI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 27,
+            "municipio_id": "1303536",
+            "nomes": [
+              "PRESIDENTE FIGUEIREDO"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 25,
+            "municipio_id": "1303569",
+            "nomes": [
+              "RIO PRETO DA EVA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 1,
+            "municipio_id": "1303601",
+            "nomes": [
+              "SANTA ISABEL DO RIO NEGRO"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 1,
+            "municipio_id": "1303809",
+            "nomes": [
+              "S\u00c3O GABRIEL DA CACHOEIRA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 27,
+            "municipio_id": "1303957",
+            "nomes": [
+              "S\u00c3O SEBASTI\u00c3O DO UATUM\u00c3"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 11,
+            "municipio_id": "1304005",
+            "nomes": [
+              "SILVES"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 2,
+            "municipio_id": "1304062",
+            "nomes": [
+              "TABATINGA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 31,
+            "municipio_id": "1304104",
+            "nomes": [
+              "TAPAU\u00c1"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 11,
+            "municipio_id": "1304203",
+            "nomes": [
+              "TEF\u00c9"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 5,
+            "municipio_id": "1304237",
+            "nomes": [
+              "TONANTINS"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 7,
+            "municipio_id": "1304260",
+            "nomes": [
+              "UARINI"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 20,
+            "municipio_id": "1304302",
+            "nomes": [
+              "URUCAR\u00c1"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          },
+          {
+            "deteccoes": 113,
+            "municipio_id": "1304401",
+            "nomes": [
+              "URUCURITUBA"
+            ],
+            "nomes_divergentes": false,
+            "sem_nome": 0
+          }
+        ],
+        "por_municipio_dia_utc": [
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300029"
+          },
+          {
+            "deteccoes_por_dia": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300086"
+          },
+          {
+            "deteccoes_por_dia": [
+              5,
+              0,
+              5,
+              5,
+              0,
+              9,
+              0,
+              2,
+              1,
+              0,
+              6,
+              2,
+              3,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            "municipio_id": "1300102"
+          },
+          {
+            "deteccoes_por_dia": [
+              48,
+              0,
+              22,
+              0,
+              0,
+              17,
+              0,
+              9,
+              23,
+              0,
+              16,
+              2,
+              9,
+              0,
+              0,
+              0,
+              3,
+              2,
+              1,
+              6,
+              35,
+              25,
+              0,
+              0,
+              0,
+              2,
+              4,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300144"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "municipio_id": "1300201"
+          },
+          {
+            "deteccoes_por_dia": [
+              29,
+              0,
+              12,
+              2,
+              0,
+              39,
+              0,
+              5,
+              11,
+              0,
+              9,
+              0,
+              0,
+              29,
+              0,
+              0,
+              0,
+              0,
+              36,
+              0,
+              11,
+              48,
+              0,
+              1,
+              0,
+              0,
+              3,
+              0,
+              2,
+              2
+            ],
+            "municipio_id": "1300300"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "municipio_id": "1300409"
+          },
+          {
+            "deteccoes_por_dia": [
+              1,
+              0,
+              2,
+              0,
+              2,
+              6,
+              0,
+              5,
+              0,
+              0,
+              4,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              15,
+              0,
+              0,
+              9,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300508"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300607"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300631"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              10,
+              0,
+              0,
+              7,
+              0,
+              6,
+              1,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              14,
+              0,
+              0,
+              8,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300680"
+          },
+          {
+            "deteccoes_por_dia": [
+              2,
+              9,
+              0,
+              23,
+              0,
+              0,
+              0,
+              0,
+              7,
+              14,
+              0,
+              7,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              23,
+              0,
+              0,
+              6,
+              0,
+              7,
+              0,
+              8,
+              27,
+              0,
+              45
+            ],
+            "municipio_id": "1300706"
+          },
+          {
+            "deteccoes_por_dia": [
+              8,
+              0,
+              11,
+              5,
+              0,
+              18,
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              1,
+              0,
+              5,
+              0,
+              3,
+              9,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300805"
+          },
+          {
+            "deteccoes_por_dia": [
+              16,
+              0,
+              11,
+              11,
+              0,
+              20,
+              0,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1300839"
+          },
+          {
+            "deteccoes_por_dia": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              3,
+              0,
+              2,
+              0,
+              5,
+              2,
+              0,
+              19,
+              0,
+              1,
+              1,
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "municipio_id": "1300904"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1301001"
+          },
+          {
+            "deteccoes_por_dia": [
+              6,
+              0,
+              5,
+              0,
+              0,
+              13,
+              0,
+              2,
+              6,
+              0,
+              0,
+              1,
+              1,
+              21,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              3,
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "municipio_id": "1301100"
+          },
+          {
+            "deteccoes_por_dia": [
+              10,
+              0,
+              12,
+              1,
+              3,
+              15,
+              0,
+              4,
+              5,
+              0,
+              5,
+              0,
+              2,
+              21,
+              0,
+              0,
+              0,
+              0,
+              28,
+              0,
+              9,
+              32,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "municipio_id": "1301159"
+          },
+          {
+            "deteccoes_por_dia": [
+              4,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1301209"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1301308"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "municipio_id": "1301407"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              7,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            "municipio_id": "1301506"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              5,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              9,
+              0,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              3,
+              0,
+              2,
+              0,
+              11,
+              0,
+              0,
+              1,
+              0,
+              2
+            ],
+            "municipio_id": "1301654"
+          },
+          {
+            "deteccoes_por_dia": [
+              8,
+              1,
+              18,
+              0,
+              0,
+              2,
+              0,
+              0,
+              7,
+              0,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              5,
+              0,
+              49,
+              0,
+              3,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1301704"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              2,
+              0,
+              10,
+              0,
+              0
+            ],
+            "municipio_id": "1301803"
+          },
+          {
+            "deteccoes_por_dia": [
+              5,
+              0,
+              5,
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              3,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1301852"
+          },
+          {
+            "deteccoes_por_dia": [
+              6,
+              0,
+              7,
+              2,
+              3,
+              17,
+              0,
+              7,
+              5,
+              0,
+              5,
+              0,
+              7,
+              21,
+              0,
+              0,
+              1,
+              0,
+              42,
+              0,
+              10,
+              8,
+              0,
+              12,
+              0,
+              0,
+              5,
+              0,
+              4,
+              0
+            ],
+            "municipio_id": "1301902"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1301951"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              3,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1302009"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1302207"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1302306"
+          },
+          {
+            "deteccoes_por_dia": [
+              30,
+              6,
+              0,
+              27,
+              0,
+              4,
+              3,
+              0,
+              30,
+              21,
+              8,
+              33,
+              0,
+              7,
+              5,
+              0,
+              8,
+              0,
+              0,
+              16,
+              0,
+              31,
+              1,
+              2,
+              10,
+              0,
+              1,
+              36,
+              0,
+              37
+            ],
+            "municipio_id": "1302405"
+          },
+          {
+            "deteccoes_por_dia": [
+              30,
+              2,
+              24,
+              16,
+              0,
+              24,
+              0,
+              1,
+              8,
+              0,
+              0,
+              2,
+              0,
+              42,
+              0,
+              0,
+              0,
+              0,
+              25,
+              3,
+              6,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "municipio_id": "1302504"
+          },
+          {
+            "deteccoes_por_dia": [
+              13,
+              0,
+              9,
+              1,
+              0,
+              21,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              1,
+              12,
+              0,
+              0,
+              0,
+              0,
+              33,
+              2,
+              2,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1302553"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1302603"
+          },
+          {
+            "deteccoes_por_dia": [
+              36,
+              2,
+              9,
+              0,
+              0,
+              10,
+              0,
+              0,
+              9,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              22,
+              0,
+              10,
+              1,
+              15,
+              52,
+              0,
+              1,
+              1,
+              0,
+              20,
+              0,
+              0,
+              3
+            ],
+            "municipio_id": "1302702"
+          },
+          {
+            "deteccoes_por_dia": [
+              7,
+              0,
+              8,
+              0,
+              0,
+              14,
+              0,
+              3,
+              1,
+              2,
+              24,
+              2,
+              14,
+              7,
+              0,
+              0,
+              1,
+              3,
+              24,
+              0,
+              17,
+              6,
+              0,
+              20,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            "municipio_id": "1302900"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              9,
+              0,
+              0,
+              2,
+              0,
+              4,
+              0,
+              0,
+              7,
+              0
+            ],
+            "municipio_id": "1303007"
+          },
+          {
+            "deteccoes_por_dia": [
+              4,
+              0,
+              8,
+              0,
+              0,
+              19,
+              0,
+              4,
+              2,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0,
+              0,
+              14,
+              0,
+              3,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "municipio_id": "1303106"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1303205"
+          },
+          {
+            "deteccoes_por_dia": [
+              69,
+              0,
+              38,
+              17,
+              0,
+              99,
+              0,
+              1,
+              13,
+              0,
+              19,
+              2,
+              12,
+              19,
+              1,
+              0,
+              8,
+              0,
+              15,
+              0,
+              37,
+              94,
+              0,
+              8,
+              0,
+              0,
+              29,
+              0,
+              3,
+              6
+            ],
+            "municipio_id": "1303304"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              0,
+              7,
+              0,
+              3,
+              1,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1303403"
+          },
+          {
+            "deteccoes_por_dia": [
+              5,
+              8,
+              0,
+              0,
+              1,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              3,
+              0,
+              4,
+              0,
+              0,
+              7,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              9
+            ],
+            "municipio_id": "1303502"
+          },
+          {
+            "deteccoes_por_dia": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              3,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              2,
+              3,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              1,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1303536"
+          },
+          {
+            "deteccoes_por_dia": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              4,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              5,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1303569"
+          },
+          {
+            "deteccoes_por_dia": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1303601"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1303809"
+          },
+          {
+            "deteccoes_por_dia": [
+              2,
+              0,
+              1,
+              0,
+              2,
+              3,
+              0,
+              1,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              4,
+              1,
+              1,
+              5,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1303957"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              1,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1304005"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1304062"
+          },
+          {
+            "deteccoes_por_dia": [
+              3,
+              0,
+              2,
+              0,
+              0,
+              1,
+              0,
+              0,
+              5,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              2,
+              0,
+              9,
+              0,
+              2,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1304104"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "municipio_id": "1304203"
+          },
+          {
+            "deteccoes_por_dia": [
+              3,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1304237"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              4,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1304260"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              3,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            "municipio_id": "1304302"
+          },
+          {
+            "deteccoes_por_dia": [
+              0,
+              0,
+              4,
+              0,
+              0,
+              5,
+              0,
+              1,
+              3,
+              3,
+              10,
+              0,
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              23,
+              0,
+              21,
+              2,
+              2,
+              14,
+              0,
+              0,
+              5,
+              0,
+              1,
+              0
+            ],
+            "municipio_id": "1304401"
+          }
+        ],
+        "problemas_por_campo": {},
+        "sem_municipio_id": 0,
+        "versao_agregacoes": 2
+      },
+      "conferencia_municipal": {
+        "codigos_encontrados": 56,
+        "codigos_nao_encontrados": 0,
+        "grupos_com_nomes_divergentes": 0,
+        "por_municipio": [
+          {
+            "municipio_id": "1300029",
+            "nome_referencia": "Alvar\u00e3es",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ALVAR\u00c3ES"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300086",
+            "nome_referencia": "Anam\u00e3",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ANAM\u00c3"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300102",
+            "nome_referencia": "Anori",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ANORI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300144",
+            "nome_referencia": "Apu\u00ed",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "APU\u00cd"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300201",
+            "nome_referencia": "Atalaia do Norte",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ATALAIA DO NORTE"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300300",
+            "nome_referencia": "Autazes",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "AUTAZES"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300409",
+            "nome_referencia": "Barcelos",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "BARCELOS"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300508",
+            "nome_referencia": "Barreirinha",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "BARREIRINHA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300607",
+            "nome_referencia": "Benjamin Constant",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "BENJAMIN CONSTANT"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300631",
+            "nome_referencia": "Beruri",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "BERURI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300680",
+            "nome_referencia": "Boa Vista do Ramos",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "BOA VISTA DO RAMOS"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300706",
+            "nome_referencia": "Boca do Acre",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "BOCA DO ACRE"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300805",
+            "nome_referencia": "Borba",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "BORBA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300839",
+            "nome_referencia": "Caapiranga",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "CAAPIRANGA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1300904",
+            "nome_referencia": "Canutama",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "CANUTAMA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301001",
+            "nome_referencia": "Carauari",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "CARAUARI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301100",
+            "nome_referencia": "Careiro",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "CAREIRO"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301159",
+            "nome_referencia": "Careiro da V\u00e1rzea",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "CAREIRO DA V\u00c1RZEA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301209",
+            "nome_referencia": "Coari",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "COARI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301308",
+            "nome_referencia": "Codaj\u00e1s",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "CODAJ\u00c1S"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301407",
+            "nome_referencia": "Eirunep\u00e9",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "EIRUNEP\u00c9"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301506",
+            "nome_referencia": "Envira",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ENVIRA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301654",
+            "nome_referencia": "Guajar\u00e1",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "GUAJAR\u00c1"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301704",
+            "nome_referencia": "Humait\u00e1",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "HUMAIT\u00c1"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301803",
+            "nome_referencia": "Ipixuna",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "IPIXUNA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301852",
+            "nome_referencia": "Iranduba",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "IRANDUBA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301902",
+            "nome_referencia": "Itacoatiara",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ITACOATIARA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1301951",
+            "nome_referencia": "Itamarati",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ITAMARATI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302009",
+            "nome_referencia": "Itapiranga",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "ITAPIRANGA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302207",
+            "nome_referencia": "Juru\u00e1",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "JURU\u00c1"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302306",
+            "nome_referencia": "Juta\u00ed",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "JUTA\u00cd"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302405",
+            "nome_referencia": "L\u00e1brea",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "L\u00c1BREA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302504",
+            "nome_referencia": "Manacapuru",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "MANACAPURU"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302553",
+            "nome_referencia": "Manaquiri",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "MANAQUIRI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302603",
+            "nome_referencia": "Manaus",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "MANAUS"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302702",
+            "nome_referencia": "Manicor\u00e9",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "MANICOR\u00c9"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1302900",
+            "nome_referencia": "Mau\u00e9s",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "MAU\u00c9S"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303007",
+            "nome_referencia": "Nhamund\u00e1",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "NHAMUND\u00c1"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303106",
+            "nome_referencia": "Nova Olinda do Norte",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "NOVA OLINDA DO NORTE"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303205",
+            "nome_referencia": "Novo Air\u00e3o",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "NOVO AIR\u00c3O"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303304",
+            "nome_referencia": "Novo Aripuan\u00e3",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "NOVO ARIPUAN\u00c3"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303403",
+            "nome_referencia": "Parintins",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "PARINTINS"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303502",
+            "nome_referencia": "Pauini",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "PAUINI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303536",
+            "nome_referencia": "Presidente Figueiredo",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "PRESIDENTE FIGUEIREDO"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303569",
+            "nome_referencia": "Rio Preto da Eva",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "RIO PRETO DA EVA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303601",
+            "nome_referencia": "Santa Isabel do Rio Negro",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "SANTA ISABEL DO RIO NEGRO"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303809",
+            "nome_referencia": "S\u00e3o Gabriel da Cachoeira",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "S\u00c3O GABRIEL DA CACHOEIRA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1303957",
+            "nome_referencia": "S\u00e3o Sebasti\u00e3o do Uatum\u00e3",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "S\u00c3O SEBASTI\u00c3O DO UATUM\u00c3"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304005",
+            "nome_referencia": "Silves",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "SILVES"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304062",
+            "nome_referencia": "Tabatinga",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "TABATINGA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304104",
+            "nome_referencia": "Tapau\u00e1",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "TAPAU\u00c1"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304203",
+            "nome_referencia": "Tef\u00e9",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "TEF\u00c9"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304237",
+            "nome_referencia": "Tonantins",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "TONANTINS"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304260",
+            "nome_referencia": "Uarini",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "UARINI"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304302",
+            "nome_referencia": "Urucar\u00e1",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "URUCAR\u00c1"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          },
+          {
+            "municipio_id": "1304401",
+            "nome_referencia": "Urucurituba",
+            "nomes_divergentes": [],
+            "nomes_equivalentes": [
+              "URUCURITUBA"
+            ],
+            "nomes_iguais": [],
+            "nomes_sem_referencia": [],
+            "situacao_codigo": "encontrado"
+          }
+        ],
+        "versao_conferencia": 1
+      },
+      "ids_selecionados_unicos": 3726,
+      "resumo": {
+        "fora_do_recorte": 773488,
+        "lidas": 777214,
+        "problemas_opcionais": 0,
+        "rejeitadas": 0,
+        "selecionadas": 3726
+      }
+    },
+    "snapshot": {
+      "bytes": 123024987,
+      "sha256": "69ecef072d0e0db63698f7e3adc101cd68f593294eefc3dcd97eeaf554bd0248"
+    },
+    "versao_manifesto_execucao": 4,
+    "versao_regras": 5
+  }
+}

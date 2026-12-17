@@ -139,6 +139,46 @@ def criar_app(diretorios, *, hosts=("127.0.0.1", "localhost"), por_minuto=120):
         return responder(request, {"referencia": "IBGE DTB 2025; conferência cadastral, não espacial",
                                    "municipios": [{"municipio_id": c, "nome": n} for c, n in referencia.items()]})
 
+    @app.head("/v1/serie", include_in_schema=False)
+    @app.get("/v1/serie")
+    def serie_intervalo(request: Request,
+                        inicio: str = Query(..., pattern=r"^20[0-9]{2}-(0[1-9]|1[0-2])$"),
+                        fim: str = Query(..., pattern=r"^20[0-9]{2}-(0[1-9]|1[0-2])$"),
+                        municipio_id: str | None = Query(None, pattern=r"^(13[0-9]{5}|sem_codigo)$")):
+        """Série mensal no intervalo; meses sem resultado são listados, nunca zerados."""
+        ano_i, mes_i = map(int, inicio.split("-"))
+        ano_f, mes_f = map(int, fim.split("-"))
+        indice_i, indice_f = ano_i * 12 + mes_i, ano_f * 12 + mes_f
+        quantidade = indice_f - indice_i + 1
+        if quantidade < 1:
+            raise HTTPException(422, "O mês final precisa ser igual ou posterior ao inicial")
+        if quantidade > LIMITE_MESES:
+            raise HTTPException(422, f"Intervalo limitado a {LIMITE_MESES} meses")
+        if municipio_id and municipio_id != "sem_codigo" and municipio_id not in referencia:
+            raise HTTPException(404, "Código não consta da referência municipal")
+        pontos, ausentes = [], []
+        for indice in range(indice_i, indice_f + 1):
+            ano, numero_mes = divmod(indice - 1, 12)
+            mes = f"{ano:04d}-{numero_mes + 1:02d}"
+            if mes not in meses:
+                ausentes.append(mes)
+                continue
+            r, _ = meses[mes]
+            if municipio_id is None:
+                contagem = r.resumo["selecionadas"]
+            else:
+                codigo = None if municipio_id == "sem_codigo" else municipio_id
+                grupo = next((g for g in r.agregacoes["por_municipio"]
+                              if g["municipio_id"] == codigo), None)
+                contagem = grupo["deteccoes"] if grupo else 0
+            pontos.append({"mes": mes, "deteccoes": contagem,
+                           "execucao_sha256": r.execucao_sha256,
+                           "snapshot_sha256": r.snapshot_sha256})
+        return responder(request, {"granularidade": "mes", "municipio_id": municipio_id,
+                                   "inicio": inicio, "fim": fim, "cobertura": "desconhecida",
+                                   "aviso": "Zero significa ausência de registros; meses sem execução não são imputados.",
+                                   "meses_disponiveis": pontos, "meses_sem_resultado": ausentes})
+
     @app.head("/v1/meses/{mes}/municipios", include_in_schema=False)
     @app.get("/v1/meses/{mes}/municipios")
     def ranking(request: Request, mes: str, limite: int = Query(50, ge=1, le=100),

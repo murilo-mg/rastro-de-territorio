@@ -63,7 +63,14 @@ def _consultar(argv):
 def _operar(argv):
     comando = argv[0]
     parser = argparse.ArgumentParser(prog=f"rastro {comando}")
-    if comando == "coletar":
+    if comando == "atualizar":
+        parser.add_argument("--inicio", required=True, help="Primeiro mês UTC, AAAA-MM")
+        parser.add_argument("--fim", required=True, help="Último mês UTC, AAAA-MM")
+        parser.add_argument("--resultados", type=Path, default=Path("site/resultados"),
+                            help="Resultados verificados existentes (padrão: site/resultados)")
+        parser.add_argument("--coletas", type=Path, default=Path("dados/coletas"))
+        parser.add_argument("--saida", type=Path, required=True, help="Nova pasta do portal; não pode existir")
+    elif comando == "coletar":
         parser.add_argument("--mes", required=True, help="Mês encerrado em UTC, AAAA-MM")
         parser.add_argument("--saida", type=Path, default=Path("dados/coletas"))
     else:
@@ -77,7 +84,11 @@ def _operar(argv):
             parser.add_argument("--host-permitido", action="append", default=[])
     args = parser.parse_args(argv[1:])
     try:
-        if comando == "coletar":
+        if comando == "atualizar":
+            from .atualizacao import atualizar_periodos
+            print("portal:", atualizar_periodos(args.inicio, args.fim, resultados=args.resultados,
+                                                coletas=args.coletas, saida=args.saida))
+        elif comando == "coletar":
             from .coleta import coletar_mes
             print("snapshot:", coletar_mes(args.mes, args.saida))
         elif comando == "portal":
@@ -101,7 +112,7 @@ def _operar(argv):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] in ("portal", "coletar", "servir"):
+    if argv and argv[0] in ("portal", "coletar", "servir", "atualizar"):
         return _operar(argv)
     if argv and argv[0] in ("verificar", "caderno"):
         return _consultar(argv)
@@ -109,7 +120,7 @@ def main(argv=None):
         description="Detecções do INPE: Amazonas, mês configurável, AQUA_M-T.",
         epilog=("Outros comandos: verificar PASTA [--json]; "
                 "caderno PASTA [--saida ARQUIVO.html]; "
-                "portal, coletar, servir (use COMANDO --help)."),
+                "portal, coletar, atualizar, servir (use COMANDO --help)."),
     )
     entrada = parser.add_mutually_exclusive_group(required=True)
     entrada.add_argument("--csv", type=Path, help="CSV local a preservar em snapshot")

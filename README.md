@@ -91,12 +91,28 @@ O portal aceita uma execução por mês e preserva uma pasta de publicação já
 O catálogo vincula o registro de coleta ao mês, ao hash e ao tamanho do snapshot;
 mostra a data de acesso registrada. Esse vínculo não autentica a resposta do INPE.
 
-## Publicar no Cloudflare Pages
+Para completar um histórico em lotes, o atualizador incremental reaproveita os
+resultados já publicados em `site/resultados`, busca apenas os meses ausentes,
+valida cada aquisição e execução e gera uma pasta de publicação nova:
 
-O diretório `site/` é o portal estático gerado da execução real preservada de
-agosto de 2025. Inclui somente HTML, agregações e manifestos verificados; o CSV
-nacional original não é publicado. As respostas recebem cabeçalhos de segurança
-por meio do arquivo `_headers`. Consulte o [guia de publicação no Cloudflare](docs/PUBLICACAO_CLOUDFLARE.md).
+```bash
+rastro atualizar --inicio 2025-09 --fim 2026-11 --saida /tmp/rastro-publicacao-2
+```
+
+O intervalo é inclusivo, limitado a 120 meses encerrados. Aquisições já
+preservadas em `dados/coletas` são reutilizadas. Nenhuma publicação existente
+é substituída: confira os dados e o catálogo, então copie a pasta gerada para
+`site/` em uma alteração revisada. Faça backfill em lotes pequenos; cada mês
+exige download e validação. Veja [API e contrato HTTP](docs/API.md) para
+consultas por intervalo, lacunas e paginação.
+
+## Publicar no Cloudflare Workers
+
+O diretório `site/` contém o portal estático e as execuções publicadas. O
+`worker.mjs` expõe a API versionada em `/api/v1/`; `wrangler.jsonc` configura
+assets estáticos mais rotas de API no mesmo Worker. O site inicial tem agosto
+de 2025. O CSV nacional original não é publicado. Consulte o
+[guia de publicação no Cloudflare](docs/PUBLICACAO_CLOUDFLARE.md).
 
 Para regenerar `site/`, exporte o resultado real para uma pasta de publicação
 nova, confira-o e gere o portal:
@@ -106,34 +122,46 @@ rastro verificar dados/resultados/3573d87642a023ee631c636da1dd19d94aa2c2c08756d0
 rastro portal dados/resultados/3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee --saida /tmp/rastro-publicacao
 ```
 
-Copie os arquivos de `/tmp/rastro-publicacao/` para `site/` em uma alteração
-revisada e envie a mudança à branch conectada ao Pages.
+Para preparar os meses ausentes, use o atualizador incremental documentado
+acima. Confira os artefatos e substitua `site/` pela pasta gerada em uma
+alteração revisada. Depois, na raiz do repositório:
 
-A API opcional carrega resultados verificados na partida e serve agregados
-e downloads em memória. O comando local escuta em `127.0.0.1`:
+```bash
+node --test testes/worker.test.mjs
+npx wrangler login
+npx wrangler deploy
+```
+
+A API Worker no caminho `/api/v1/` serve o catálogo estático publicado. A API
+FastAPI local carrega resultados verificados na partida e serve agregados e
+downloads em memória. O comando local escuta em `127.0.0.1`:
 
 ```bash
 .venv/bin/python -m pip install -e '.[api]'
 rastro servir dados/resultados/<execucao_sha256> --porta 8000
 ```
 
-Rotas: `/v1/periodos`, `/v1/municipios`,
+Rotas locais: `/v1/periodos`, `/v1/municipios`,
+`/v1/serie?inicio=AAAA-MM&fim=AAAA-MM`,
 `/v1/meses/AAAA-MM/municipios`, `/v1/meses/AAAA-MM/serie` e
 `/v1/meses/AAAA-MM/downloads/por_dia.csv`. A API é somente leitura,
 limita consultas por cliente e não habilita CORS permissivo. Exposição
-pública requer hospedagem, HTTPS e controle operacional separados.
+pública usa o Worker e HTTPS; o contrato e exemplos estão em [docs/API.md](docs/API.md).
 
 ## Testes e limites
 
 ```bash
 python3 -m pip install -e '.[api]' 'httpx>=0.27,<1'
 python3 -m unittest discover -s testes -p 'test_*.py' -v
+node --test testes/worker.test.mjs testes/worker_publication.test.mjs
 ```
 
 O CI instala as versões de `requirements-dev.lock`, executa `pip check`,
 `pip-audit`, Ruff e a suíte. Também instala Chromium headless e roda
-`python scripts/verificar_navegador.py`, que confere filtros, URL, downloads,
-layout móvel e acesso sem JavaScript. Para repetir localmente:
+`python scripts/verificar_navegador.py`, que confere filtros, URL, séries,
+busca municipal, downloads, layout móvel e acesso sem JavaScript. Os testes
+Node conferem a API Worker com catálogo isolado e com os 16 meses publicados.
+Para repetir localmente:
 
 ```bash
 python3 -m pip install -r requirements-dev.lock -e .
@@ -156,4 +184,5 @@ das transformações. Ainda não há licença definida para o código do projeto
 
 Documentação: [contrato dos dados](docs/DADOS.md),
 [referência municipal](docs/REFERENCIA_MUNICIPAL.md),
-[caderno](docs/CADERNO.md) e [diagnóstico de evolução](docs/RETOMADA.md).
+[API](docs/API.md), [caderno](docs/CADERNO.md) e
+[diagnóstico de evolução](docs/RETOMADA.md).

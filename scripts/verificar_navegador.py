@@ -1,6 +1,7 @@
 """Exercita a consulta estática real no Chromium, sem servidor ou rede."""
 
 import tempfile
+import json
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -37,20 +38,27 @@ def conferir():
             pagina.goto(portal.as_uri())
             assert pagina.title().startswith("Rastro de Território")
             assert pagina.locator("#resultados tr").count() == 2
-            assert pagina.get_by_label("Período").is_enabled()
-            assert pagina.get_by_label("Município ou grupo").is_enabled()
+            assert pagina.locator("#mes").is_enabled()
+            assert pagina.locator("#municipio").is_enabled()
             assert pagina.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert pagina.locator("#serie-diaria path").count() == 2
+            assert pagina.locator("#ranking li").count() >= 1
+            assert pagina.locator("#hash-execucao").inner_text() != "—"
 
-            pagina.get_by_label("Período").select_option("2025-09")
+            pagina.locator("#mes").select_option("2025-09")
             assert pagina.locator("#resultados tr:visible .contagem").inner_text() == "1"
-            pagina.get_by_label("Período").select_option("2025-08")
+            pagina.locator("#mes").select_option("2025-08")
             assert pagina.locator("#resultados tr:visible").count() == 1
             assert pagina.locator("#resultados tr:visible .contagem").inner_text() == "2"
-            pagina.get_by_label("Município ou grupo").select_option(codigo)
+            pagina.locator("#municipio").select_option(codigo)
             assert "mes=2025-08" in pagina.url and "municipio=" + codigo in pagina.url
+            assert codigo in pagina.locator("#serie-diaria").get_attribute("aria-label")
+            pagina.get_by_label("Buscar município").fill(codigo)
+            assert pagina.locator("#ranking li").count() == 1
+            pagina.get_by_label("Buscar município").fill("")
             pagina.reload()
-            assert pagina.get_by_label("Período").input_value() == "2025-08"
-            assert pagina.get_by_label("Município ou grupo").input_value() == codigo
+            assert pagina.locator("#mes").input_value() == "2025-08"
+            assert pagina.locator("#municipio").input_value() == codigo
             assert pagina.locator("#resultados tr:visible .contagem").inner_text() == "2"
 
             href = pagina.get_by_role("link", name="CSV municipal").first.get_attribute("href")
@@ -62,6 +70,23 @@ def conferir():
             sem_js.goto(portal.as_uri())
             assert sem_js.locator("#resultados tr:visible").count() == 2
             sem_js.close()
+
+            raiz_projeto = Path(__file__).resolve().parent.parent
+            site = raiz_projeto / "site"
+            catalogo_site = json.loads((site / "catalogo.json").read_text())
+            painel = navegador.new_page(viewport={"width": 390, "height": 844})
+            painel.on("pageerror", lambda erro: erros.append(str(erro)))
+            painel.goto((site / "index.html").as_uri() + "?mes=2026-09&municipio=1300086")
+            assert painel.locator("#mes").input_value() == "2026-09"
+            assert painel.locator("#municipio").input_value() == "1300086"
+            esperado = next(r for r in catalogo_site["resultados"] if r["mes"] == "2026-09")
+            grupo = next((g for g in esperado["municipios"] if g["codigo"] == "1300086"), None)
+            assert painel.locator("#met-total").inner_text() == f"{grupo['deteccoes'] if grupo else 0:,}".replace(",", ".")
+            assert painel.locator("#serie-diaria path").count() == 2
+            assert painel.locator("#ranking li").count() == 1
+            assert painel.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert len(catalogo_site["resultados"]) >= 12
+            painel.close()
             navegador.close()
         assert not erros, f"Erros JavaScript: {erros}"
         assert not requisicoes_externas, f"Requisições externas: {requisicoes_externas}"
