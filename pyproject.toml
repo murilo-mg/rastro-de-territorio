@@ -12,6 +12,7 @@ authors = [{name = "Murilo da Mota Gonçalves"}]
 dependencies = []
 
 [project.optional-dependencies]
+geo = ["numpy==2.5.5", "pyarrow==27.0.0", "shapely==2.2.0", "pyproj==3.8.0", "pyogrio==0.13.0", "h3==4.5.1", "duckdb==2.0.1"]
 api = ["fastapi>=0.168.1,<1", "uvicorn>=0.58.0,<1"]
 dev = ["httpx>=0.27,<1", "build>=1,<2", "pip-audit>=2,<3", "ruff>=0.9,<1", "playwright>=1.49,<2"]
 

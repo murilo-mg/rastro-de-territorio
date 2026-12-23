@@ -1,5 +1,14 @@
 # Diagnóstico inicial e plano de evolução
 
+## Atualização em 23/12/2026 — Dia 3
+
+Implementada a camada geo local opcional: malha oficial 2025 validada,
+GeoParquet, Arrow em lotes, STRtree, classificação sem desempate, proveniência,
+distância auxiliar e consultas DuckDB/H3. Os 16 meses foram reprocessados,
+com 13.297 detecções e hashes de execução históricos reproduzidos. A camada
+não altera o catálogo, API ou site atuais. Próximo passo: mapas e publicação
+versionada de dados derivados. Ver [Dia 3](DIA_3.md) e as evidências.
+
 ## Atualização em 17/12/2026
 
 Esta revisão substituiu a consulta simples por um painel de exploração com

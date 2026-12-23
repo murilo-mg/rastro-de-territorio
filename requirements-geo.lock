@@ -1,0 +1,10 @@
+# Linux x86_64 / Python 3.12; dependências da camada geo independente do núcleo.
+numpy==2.5.5
+pyarrow==27.0.0
+shapely==2.2.0
+pyproj==3.8.0
+pyogrio==0.13.0
+h3==4.5.1
+duckdb==2.0.1
+certifi==2026.11.20
+packaging==26.4

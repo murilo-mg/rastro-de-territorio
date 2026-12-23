@@ -9,7 +9,8 @@ em um portal estático. Há uma API de leitura opcional.
 ausência de registros no recorte, e o CSV não informa a cobertura
 observacional. O recorte atual fixa o estado `13` e o satélite `AQUA_M-T`;
 o mês é configurável e usa UTC. A referência IBGE DTB 2025 confere códigos
-e nomes, sem validar espacialmente as coordenadas.
+e nomes. A camada geo opcional compara as coordenadas à malha oficial IBGE
+2025, sem substituir a classificação original do INPE.
 
 A validação preservada de agosto de 2025 encontrou 1.842 detecções em 50
 códigos municipais informados pela fonte. O [registro da análise real](docs/VALIDACAO_REAL.md)
@@ -44,6 +45,13 @@ rastro --snapshot dados/snapshots/9420a1babbf627ef80d9b39ba1d8e2b656f88e98e11c62
 Com as regras 5, o hash da execução é
 `3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee`.
 Uma revisão posterior do arquivo oficial pode gerar outro snapshot.
+
+## Inteligência geoespacial (Dia 3)
+
+A camada opcional foi validada nos 16 meses do catálogo histórico (13.297
+detecções). São 13.175 correspondências espaciais, 121 divergências e uma
+detecção fora da malha. O diagnóstico não altera os resultados ou o portal
+existentes. Consulte [metodologia, instalação e comandos geo](docs/DIA_3.md).
 
 ## Coletar, verificar e consultar
 

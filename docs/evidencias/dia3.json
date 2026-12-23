@@ -1,0 +1,513 @@
+{
+  "data": "2026-12-23",
+  "base": "05b1ae24b608661530949bc38748214818888957",
+  "ambiente": "Linux x86_64, Python 3.12.16, AMD EPYC 9V45; nao notebook do autor",
+  "malha": {
+    "arquivos": {
+      "AM_Municipios_2025.zip": {
+        "bytes": 26750999,
+        "sha256": "6be84c61a9ad3c8510ea91b36a5da3b1860b580e5d3ddd29a6700c04a8e09b92"
+      },
+      "AM_UF_2025.zip": {
+        "bytes": 1153607,
+        "sha256": "fe2ba73c325c8971332d7ac48e313b357dd279e8d4514281c7fcc49d7faaa3ed"
+      },
+      "bordas.parquet": {
+        "bytes": 32143939,
+        "sha256": "7816744758d498f462467f44964ccbe04322b414310a445637db6eebb882f2ec"
+      },
+      "municipios.parquet": {
+        "bytes": 31758214,
+        "sha256": "13fc8d23335052fc4a7886b4e30475dae7f5f2f5a0811a0672d01a6778f03c20"
+      }
+    },
+    "dados": {
+      "bordas": {
+        "crs": "EPSG:5880",
+        "fragmentos": 8784,
+        "segmentos_maximos": 256
+      },
+      "crs": "EPSG:4674",
+      "edicao": 2025,
+      "fontes": {
+        "AM_Municipios_2025.zip": {
+          "bytes": 26750999,
+          "membros": {
+            "AM_Municipios_2025.cpg": {
+              "bytes": 5,
+              "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+            },
+            "AM_Municipios_2025.dbf": {
+              "bytes": 32382,
+              "sha256": "49db5f5a0edf27c2e24b2df43ba088c3156cd21293028076840e47d6a0c7ff8d"
+            },
+            "AM_Municipios_2025.prj": {
+              "bytes": 151,
+              "sha256": "b7fe68a2eb827ea974a1a995a73676e095a366b383a10a66c7498300d1c58153"
+            },
+            "AM_Municipios_2025.qmd": {
+              "bytes": 1785,
+              "sha256": "68f1b0db2a12714cf6b8d5307636ed36b17de360369f80d8e1af1ceeddccfa62"
+            },
+            "AM_Municipios_2025.shp": {
+              "bytes": 35866260,
+              "sha256": "46ae01bcb5f29c139d4f2e3c7934c45a6d8587db03266f641517710b316301de"
+            },
+            "AM_Municipios_2025.shx": {
+              "bytes": 596,
+              "sha256": "bdeaae075dbe122f52826d9f00888bc089b4445df7215e4851b3872dfb524f18"
+            },
+            "LEIA-ME.txt": {
+              "bytes": 1218,
+              "sha256": "5ae61d51a30abca9648c6c251899e41c5109abb02e44f90187bb8eb3954dbd5c"
+            }
+          },
+          "sha256": "6be84c61a9ad3c8510ea91b36a5da3b1860b580e5d3ddd29a6700c04a8e09b92",
+          "url_referencia": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/UFs/AM/AM_Municipios_2025.zip"
+        },
+        "AM_UF_2025.zip": {
+          "bytes": 1153607,
+          "membros": {
+            "AM_UF_2025.cpg": {
+              "bytes": 5,
+              "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+            },
+            "AM_UF_2025.dbf": {
+              "bytes": 348,
+              "sha256": "e89003a32dcae3103d6ceddd5dbafb1fb227c3127576b7cb2d0dd40a633a094d"
+            },
+            "AM_UF_2025.prj": {
+              "bytes": 151,
+              "sha256": "b7fe68a2eb827ea974a1a995a73676e095a366b383a10a66c7498300d1c58153"
+            },
+            "AM_UF_2025.qmd": {
+              "bytes": 666,
+              "sha256": "65574e328cbdab73ec0356f50d303e202560db4335f31b841b7b791598f44e46"
+            },
+            "AM_UF_2025.shp": {
+              "bytes": 1484588,
+              "sha256": "7c1f5db472a444e91a01ba3223a8c2408f10c194d22dde2291549d4241016e6e"
+            },
+            "AM_UF_2025.shx": {
+              "bytes": 108,
+              "sha256": "b17f8cbd7c425d47bbec9be9e962a46a81568e8755413814533d240e0113d95f"
+            },
+            "LEIA-ME.txt": {
+              "bytes": 1218,
+              "sha256": "5ae61d51a30abca9648c6c251899e41c5109abb02e44f90187bb8eb3954dbd5c"
+            }
+          },
+          "sha256": "fe2ba73c325c8971332d7ac48e313b357dd279e8d4514281c7fcc49d7faaa3ed",
+          "url_referencia": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/UFs/AM/AM_UF_2025.zip"
+        }
+      },
+      "referencia_dtb": "3ce4bd162a2bde157d5f8be51992ff0b4bed28098d7c10d0b5c8223e5eef1b68",
+      "topologia": {
+        "cobertura_valida": true,
+        "diferenca_simetrica_uf_vazia": true,
+        "geometrias_validas": 62,
+        "vertices": 2241418
+      },
+      "versoes": {
+        "gdal": "3.12.4",
+        "geos": "3.14.1",
+        "numpy": "2.5.5",
+        "proj": "9.8.1",
+        "pyarrow": "27.0.0",
+        "pyogrio": "0.13.0",
+        "pyproj": "3.8.0",
+        "shapely": "2.2.0"
+      }
+    },
+    "sha256": "7283be5c8c905c80d308032097d92849a89f67f561deec95c84e1d4607604fc8",
+    "tipo": "malha_ibge_am_2025",
+    "versao": 1
+  },
+  "meses": [
+    {
+      "mes": "2025-08",
+      "total": 1842,
+      "comparacao": {
+        "correspondencia": 1825,
+        "divergencia": 17
+      },
+      "topologia": {
+        "interior_unico": 1842
+      },
+      "execucao_pai_sha256": "3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee",
+      "snapshot_sha256": "9420a1babbf627ef80d9b39ba1d8e2b656f88e98e11c622952094704be7106c3",
+      "status": "ok",
+      "diagnostico_sha256": "63c767a4c806ed7a066be03d39d8a9b59c22165c9fa6697afdf96d313aaf49d6",
+      "distancias_sha256": "a008f8a46a9a394b91091f0e78ec0c23ab50779df32286fbd5454d2480818187",
+      "diagnostico_medicao": {
+        "seconds": 9.24,
+        "peak_child_RSS_KiB": 449480
+      },
+      "distancias_medicao": {
+        "seconds": 0.646,
+        "peak_child_RSS_KiB": 421556
+      }
+    },
+    {
+      "mes": "2025-09",
+      "total": 942,
+      "comparacao": {
+        "correspondencia": 939,
+        "divergencia": 3
+      },
+      "topologia": {
+        "interior_unico": 942
+      },
+      "execucao_pai_sha256": "9c148ee3490c5b1ef7c71eda27ba93cf33807ff7a3580c848eb5cff115abe6d4",
+      "snapshot_sha256": "16b127050803d59fc4f4be37987e2f77c2a330884365ac476a05855f007148ec",
+      "status": "ok",
+      "diagnostico_sha256": "308913ba25ef7fa9694a50a0bfa761b6ad4964c7e560bd3fd110b9c097676867",
+      "distancias_sha256": "42c1d057fbe93ffe6d37be2e877194f8d19b769830ac986f5f260eed6c46fbed",
+      "diagnostico_medicao": {
+        "seconds": 12.122,
+        "peak_child_RSS_KiB": 450752
+      },
+      "distancias_medicao": {
+        "seconds": 0.688,
+        "peak_child_RSS_KiB": 421612
+      }
+    },
+    {
+      "mes": "2025-10",
+      "status": "ok",
+      "total": 874,
+      "comparacao": {
+        "correspondencia": 872,
+        "divergencia": 2
+      },
+      "topologia": {
+        "interior_unico": 874
+      },
+      "execucao_pai_sha256": "e5e8ad510e2bf7d33f172885d5ec88a6b368de9b41e808b36303963f8ed56d5a",
+      "snapshot_sha256": "102ffd5ca6280c65253e944c5606059e9f764bea837c824e52a0cb68c70b59cb",
+      "diagnostico_sha256": "631b3e4a8f54b7598fe23a28ffd7729b8095b708e8b7d0a8f71cc1c8409fd184",
+      "distancias_sha256": "cbafd1e67b336024df71ae4bd2d00ebdd0eb43646952d2bd01a94554e0c461dc",
+      "diagnostico_medicao": {
+        "seconds": 12.181,
+        "peak_child_RSS_KiB": 449284
+      },
+      "distancias_medicao": {
+        "seconds": 0.715,
+        "peak_child_RSS_KiB": 422740
+      }
+    },
+    {
+      "mes": "2025-11",
+      "total": 271,
+      "comparacao": {
+        "correspondencia": 270,
+        "divergencia": 1
+      },
+      "topologia": {
+        "interior_unico": 271
+      },
+      "execucao_pai_sha256": "4fd327a88b21c61ecee4af90f4e28dd5abe74b30f33e4c9757367514f355379a",
+      "snapshot_sha256": "15414aac26788ba6125f2522549797cafc7195c1f70e6c8e8554e447a748a24e",
+      "status": "ok",
+      "diagnostico_sha256": "e2589203e31379e113ef66a7fc0dbc2c1046977e79934bddf870c685198c751f",
+      "distancias_sha256": "ce1fca7e6ca11852f2ed8ee92e43a94176d19e525bb308970ae52c222c975de6",
+      "diagnostico_medicao": {
+        "seconds": 5.626,
+        "peak_child_RSS_KiB": 433032
+      },
+      "distancias_medicao": {
+        "seconds": 0.544,
+        "peak_child_RSS_KiB": 419772
+      }
+    },
+    {
+      "mes": "2025-12",
+      "total": 118,
+      "comparacao": {
+        "correspondencia": 118
+      },
+      "topologia": {
+        "interior_unico": 118
+      },
+      "execucao_pai_sha256": "1278cb06d7d7760425bea1787e9b316f9ab85d9e79961c82f9f19a98818c9008",
+      "snapshot_sha256": "b6f9b421725faa47c8008c21f765bc600919a632351108751fde586a6d84802c",
+      "status": "ok",
+      "diagnostico_sha256": "657ef77a93fdfac63ddf321ea73b48b1a836965d197774d5508b4f49f1063c38",
+      "distancias_sha256": "53faa22f883b9b84ae27bf961cd349c0daade814268500360d25afd689bcda23",
+      "diagnostico_medicao": {
+        "seconds": 2.784,
+        "peak_child_RSS_KiB": 430692
+      },
+      "distancias_medicao": {
+        "seconds": 0.665,
+        "peak_child_RSS_KiB": 420656
+      }
+    },
+    {
+      "mes": "2026-01",
+      "total": 18,
+      "comparacao": {
+        "correspondencia": 18
+      },
+      "topologia": {
+        "interior_unico": 18
+      },
+      "execucao_pai_sha256": "9346a877995163c700dae687e31664b3ace162749621a286f893bbaef4284bd5",
+      "snapshot_sha256": "d497f7c85bcd0c3a3efa3b4ed2309734fa12b5128b8850127d2ef544a889bf71",
+      "status": "ok",
+      "diagnostico_sha256": "a2d2a55a9acfba18d70691b1d4c52c54b9848b210b1e9b0c787b3e97a72440a6",
+      "distancias_sha256": "2121173877fadfce604ef069d42f93903e1c5e75d7a3a0f4dbd35dada9dc6a7e",
+      "diagnostico_medicao": {
+        "seconds": 1.784,
+        "peak_child_RSS_KiB": 417052
+      },
+      "distancias_medicao": {
+        "seconds": 0.535,
+        "peak_child_RSS_KiB": 419588
+      }
+    },
+    {
+      "mes": "2026-02",
+      "total": 31,
+      "comparacao": {
+        "correspondencia": 31
+      },
+      "topologia": {
+        "interior_unico": 31
+      },
+      "execucao_pai_sha256": "975cd3648c66b6c940cf0a6211b5ec739adf127173a15749c90909e3cd986a36",
+      "snapshot_sha256": "62dab291af922c71f2bb1378148ef4b8949863ac312832deacd693a29c2f94e1",
+      "status": "ok",
+      "diagnostico_sha256": "8ebf555d9ab5dcee8a58c5fadfac4c0a1b9b7fee53192d6de63e03bf022b9318",
+      "distancias_sha256": "fa7ea7d11d78d86a4b9d7588edfab2c75a2869a991d5866c5745fb82698358f0",
+      "diagnostico_medicao": {
+        "seconds": 1.263,
+        "peak_child_RSS_KiB": 416884
+      },
+      "distancias_medicao": {
+        "seconds": 0.562,
+        "peak_child_RSS_KiB": 419648
+      }
+    },
+    {
+      "mes": "2026-03",
+      "total": 41,
+      "comparacao": {
+        "correspondencia": 41
+      },
+      "topologia": {
+        "interior_unico": 41
+      },
+      "execucao_pai_sha256": "64c1b625e732fb102f2558d6723f487681576bd4ac403e1b81e26395b1a0e947",
+      "snapshot_sha256": "c5253b7f00be76ca5d9d4e56bfd3544f5607dc1bfd6d9532ad79aa85bbcd83a7",
+      "status": "ok",
+      "diagnostico_sha256": "16e0a9e915be10553c356768052a5116f599bd38ac3a73aa55bab4689c5fee4b",
+      "distancias_sha256": "fa38820f057d56bdec5cc3572e5028729f1be68b82d29f34d8ce58c7d3b49698",
+      "diagnostico_medicao": {
+        "seconds": 1.2,
+        "peak_child_RSS_KiB": 417088
+      },
+      "distancias_medicao": {
+        "seconds": 0.51,
+        "peak_child_RSS_KiB": 420664
+      }
+    },
+    {
+      "mes": "2026-04",
+      "total": 8,
+      "comparacao": {
+        "correspondencia": 8
+      },
+      "topologia": {
+        "interior_unico": 8
+      },
+      "execucao_pai_sha256": "c2a7eb1dda9125463f1580e1df631d6d6707da91e8b844d5886a32dff8f2e1fe",
+      "snapshot_sha256": "f5f148015c66e6af18b8878f535b8b3d35556a56a77df955b896c478594f999c",
+      "status": "ok",
+      "diagnostico_sha256": "4832dc72a0d4c39e9ffe5cdfdc02e3450cc4326263a02a8256c846b10c6efc43",
+      "distancias_sha256": "23d78655d10f421f2c40a005f34f31a5ec938859708ebb391a172da14d5ef952",
+      "diagnostico_medicao": {
+        "seconds": 1.214,
+        "peak_child_RSS_KiB": 417064
+      },
+      "distancias_medicao": {
+        "seconds": 0.543,
+        "peak_child_RSS_KiB": 419648
+      }
+    },
+    {
+      "mes": "2026-05",
+      "total": 39,
+      "comparacao": {
+        "correspondencia": 39
+      },
+      "topologia": {
+        "interior_unico": 39
+      },
+      "execucao_pai_sha256": "05a2f08f77fbb85e79c91a0be69a3cef0dfec2d1a4cb10f8b01adabcf4304483",
+      "snapshot_sha256": "352d625a68a75c2857e48ddc279a19f5ee29668ecfe874e52d32ceb7e8993754",
+      "status": "ok",
+      "diagnostico_sha256": "463388a96e8af7db610998647af5598fa9c8f6a74afdf4df00dd7aa8202558a7",
+      "distancias_sha256": "ae84606b6b57aefc0fda85d23da9c4ec039a4033df963647d854e71c10e93a43",
+      "diagnostico_medicao": {
+        "seconds": 1.947,
+        "peak_child_RSS_KiB": 417004
+      },
+      "distancias_medicao": {
+        "seconds": 0.502,
+        "peak_child_RSS_KiB": 420492
+      }
+    },
+    {
+      "mes": "2026-06",
+      "total": 41,
+      "comparacao": {
+        "correspondencia": 40,
+        "divergencia": 1
+      },
+      "topologia": {
+        "interior_unico": 41
+      },
+      "execucao_pai_sha256": "82c293c35eaa8beee7a19d27c7dcccb08074c96953f05d9b9b257bb1c3b3e80c",
+      "snapshot_sha256": "cc446e981774db3e3ac61dc7efcace43af22c754da035b572244b8f4451c57da",
+      "status": "ok",
+      "diagnostico_sha256": "aba44fc671e1278ef0fbfd5cffa7eddf368b76bac95770e3b207118ec2bbd408",
+      "distancias_sha256": "01f49f63b2179d85418f88ebbb16f7ff0d7671d406f0bb1166b2e696d26326c0",
+      "diagnostico_medicao": {
+        "seconds": 2.692,
+        "peak_child_RSS_KiB": 416948
+      },
+      "distancias_medicao": {
+        "seconds": 0.617,
+        "peak_child_RSS_KiB": 420464
+      }
+    },
+    {
+      "mes": "2026-07",
+      "total": 122,
+      "comparacao": {
+        "correspondencia": 122
+      },
+      "topologia": {
+        "interior_unico": 122
+      },
+      "execucao_pai_sha256": "51f1b230c08313e2dc267a7ba604cecf41951f2ac38428f12ec688d1194fff8d",
+      "snapshot_sha256": "8ef86ddfe417b9fb719f34a0ddb7efdca10425dddffdc9aa84c337b9cfe784d9",
+      "status": "ok",
+      "diagnostico_sha256": "799fdf786e906688783b0e95598c6cb84c556622bab67c6ae53201cff1003339",
+      "distancias_sha256": "cd84633fe317b307fd2046a32ebdf5be1ad847ac98e39c0674f0d94ae970a536",
+      "diagnostico_medicao": {
+        "seconds": 3.042,
+        "peak_child_RSS_KiB": 416856
+      },
+      "distancias_medicao": {
+        "seconds": 0.517,
+        "peak_child_RSS_KiB": 420444
+      }
+    },
+    {
+      "mes": "2026-08",
+      "total": 2231,
+      "comparacao": {
+        "correspondencia": 2192,
+        "divergencia": 39
+      },
+      "topologia": {
+        "interior_unico": 2231
+      },
+      "execucao_pai_sha256": "c9b43b971ea1562d48bb19f821d1a282c6a90bf9cf798651996b01d4946f52e5",
+      "snapshot_sha256": "4574013b15b785f42078fe72dfa73b0b48a773666e88025ebe5ef440cc3694da",
+      "status": "ok",
+      "diagnostico_sha256": "644535db46e7e50eb62033514ff379a4edf57ef71e43c6060399b602d274a9bf",
+      "distancias_sha256": "7ea28ff099c0bee134c0586c746cd86f545a992cc293fb883d89114a67a5a2ad",
+      "diagnostico_medicao": {
+        "seconds": 9.774,
+        "peak_child_RSS_KiB": 452104
+      },
+      "distancias_medicao": {
+        "seconds": 0.762,
+        "peak_child_RSS_KiB": 421544
+      }
+    },
+    {
+      "mes": "2026-09",
+      "total": 3726,
+      "comparacao": {
+        "correspondencia": 3684,
+        "divergencia": 41,
+        "nao_comparavel": 1
+      },
+      "topologia": {
+        "fora_da_malha": 1,
+        "interior_unico": 3725
+      },
+      "execucao_pai_sha256": "d0be7eeda9d1ecb962e40a883129f6396ef7b59ceace9d5f7d23b510fe1e0c2f",
+      "snapshot_sha256": "69ecef072d0e0db63698f7e3adc101cd68f593294eefc3dcd97eeaf554bd0248",
+      "status": "ok",
+      "diagnostico_sha256": "f778fc8a8dabddd47e477a8393a054a58a30dd190e635f3faf68e86207787d55",
+      "distancias_sha256": "76141354c35349385693f9fc08d7c20ab5d28112dd67b63e177271f9c07ab4f5",
+      "diagnostico_medicao": {
+        "seconds": 11.678,
+        "peak_child_RSS_KiB": 464316
+      },
+      "distancias_medicao": {
+        "seconds": 0.822,
+        "peak_child_RSS_KiB": 420312
+      }
+    },
+    {
+      "mes": "2026-10",
+      "total": 2271,
+      "comparacao": {
+        "correspondencia": 2256,
+        "divergencia": 15
+      },
+      "topologia": {
+        "interior_unico": 2271
+      },
+      "execucao_pai_sha256": "6080054166f8715a048b84ad318c146c3594f8e69a118c53dc2050fdaae37a35",
+      "snapshot_sha256": "e8e09447152280c85935c83d65d818900593246070c96fbac61260a6ba94b64f",
+      "status": "ok",
+      "diagnostico_sha256": "16c58fa038788597b956cb8191b997a2c5bf578b3c437c9af7992bb35e6cf799",
+      "distancias_sha256": "45039963da098376ace2419d9618c1b204d535b5b5036f9945d3caae332a906c",
+      "diagnostico_medicao": {
+        "seconds": 13.619,
+        "peak_child_RSS_KiB": 449636
+      },
+      "distancias_medicao": {
+        "seconds": 0.697,
+        "peak_child_RSS_KiB": 421548
+      }
+    },
+    {
+      "mes": "2026-11",
+      "total": 722,
+      "comparacao": {
+        "correspondencia": 720,
+        "divergencia": 2
+      },
+      "topologia": {
+        "interior_unico": 722
+      },
+      "execucao_pai_sha256": "f6a9b577c79aa843253375ba0a21a6d40ae7eb249a2856b13035ea0980487d61",
+      "snapshot_sha256": "bcbd2cb51d87e7eab810fe329d117cee4fd6e29962e9de298d25a4a0bcee2de9",
+      "status": "ok",
+      "diagnostico_sha256": "e4d613e3049d42830d51ac1e4a1773116f5a3098d4b4c09612b18974bfa9f332",
+      "distancias_sha256": "0922c2b75170422865aed47ba77d3db37acbaa0718b03f58b90a5d7119b79e49",
+      "diagnostico_medicao": {
+        "seconds": 8.695,
+        "peak_child_RSS_KiB": 444376
+      },
+      "distancias_medicao": {
+        "seconds": 0.557,
+        "peak_child_RSS_KiB": 422592
+      }
+    }
+  ],
+  "total": 13297,
+  "comparacao": {
+    "correspondencia": 13175,
+    "divergencia": 121,
+    "nao_comparavel": 1
+  }
+}
