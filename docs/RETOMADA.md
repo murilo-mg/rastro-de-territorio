@@ -377,3 +377,16 @@ Uma primeira versão pública completa pode ter escopo pequeno: períodos
 definidos, municípios do Amazonas, contagens descritivas, comparação,
 downloads, metodologia e atualização transparente. API, banco permanente,
 alertas e múltiplos temas podem ser decididos com base no uso dessa versão.
+
+## Atualização de estado — 26/12/2026
+
+O Dia 3 implementou diagnóstico espacial independente e o Dia 4 publica
+mapa municipal, grade H3 r6 e diagnóstico dos 16 meses. A comparação
+com a malha não altera o INPE. A entrega também verifica a procedência
+do mapa, as somas, os hashes, a simplificação e a CSP HTTP. Consulte
+[Dia 3](DIA_3.md), [Dia 4](DIA_4.md) e
+[evidências](evidencias/dia4.json). Os checklists acima são o diagnóstico
+histórico inicial, não o estado atual de todas as tarefas.
+As próximas prioridades são operação/publicação automatizada,
+incerteza espacial e validação de novos produtos, mantendo a
+confiabilidade do catálogo. O deploy e CI remoto precisam confirmação.

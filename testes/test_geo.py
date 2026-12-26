@@ -276,6 +276,104 @@ class Integracao(unittest.TestCase):
         with self.assertRaises(ValueError):
             verificar_diagnostico(d)
 
+    def _portal_mapa(self, *, vazio=False):
+        from rastro.execucao import executar_snapshot
+        from rastro.exportacao import exportar_resultado
+        from rastro.portal import gerar_portal
+
+        self.criar_malha()
+        snap = self.snapshot(vazio=vazio)
+        e = executar_snapshot(snap, recorte=Recorte(), perfil="fixture")
+        resultado, _ = exportar_resultado(e, self.p / "resultados")
+        gerar_portal([resultado], self.p / "portal")
+        d = self.p / "diag"
+        diagnosticar(
+            snap, self.m, d, recorte=Recorte(), perfil="fixture", crs_origem="EPSG:4674"
+        )
+        dist = self.p / "dist"
+        calcular(self.m, d, dist)
+        return self.p / "portal", d, dist
+
+    def test_publicacao_mapa_conserva_origens_e_agregados(self):
+        import json
+        from rastro.geo.publicacao import publicar_mapa, verificar_mapa
+
+        base, diag, dist = self._portal_mapa()
+        destino = self.p / "publicacao"
+        meta = publicar_mapa(
+            base, self.m, destino, diagnosticos=[diag], distancias=[dist]
+        )
+        self.assertEqual(verificar_mapa(destino), meta)
+        self.assertFalse((base / "mapa.html").exists())
+        self.assertEqual(
+            (base / "catalogo.json").read_bytes(),
+            (destino / "catalogo.json").read_bytes(),
+        )
+        dados = json.loads((destino / "mapa.json").read_bytes())
+        self.assertEqual(len(dados["municipios"]), 62)
+        p = dados["periodos"][0]
+        self.assertEqual(p["total"], 6)
+        self.assertEqual(p["sem_codigo_reconhecido"], 2)
+        self.assertEqual(p["diagnostico"]["sem_atribuicao"], 2)
+        self.assertEqual(sum(n for _, n in p["diagnostico"]["h3"]), 6)
+        self.assertEqual(
+            p["diagnostico"]["pares_divergentes"],
+            [[self.codigos[0], self.codigos[1], 1]],
+        )
+        self.assertTrue(p["diagnostico"]["distancias"])
+        self.assertNotIn("source_id", (destino / "mapa.json").read_text())
+        self.assertIn("mapa.html", (destino / "index.html").read_text())
+        with self.assertRaises(ValueError):
+            publicar_mapa(base, self.m, destino, diagnosticos=[diag])
+        (destino / "mapa.json").write_text("{}")
+        with self.assertRaises(ValueError):
+            verificar_mapa(destino)
+
+    def test_mapa_sem_diagnostico_e_zero(self):
+        import json
+        from rastro.geo.publicacao import publicar_mapa, verificar_mapa
+
+        base, diag, dist = self._portal_mapa(vazio=True)
+        out = self.p / "sem-diagnostico"
+        publicar_mapa(base, self.m, out)
+        self.assertIsNone(
+            json.loads((out / "mapa.json").read_bytes())["periodos"][0]["diagnostico"]
+        )
+        out2 = self.p / "com-diagnostico"
+        publicar_mapa(base, self.m, out2, diagnosticos=[diag], distancias=[dist])
+        verificar_mapa(out2)
+        p = json.loads((out2 / "mapa.json").read_bytes())["periodos"][0]
+        self.assertEqual(p["total"], 0)
+        self.assertEqual(p["diagnostico"]["h3"], [])
+        self.assertIsNone(p["diagnostico"]["distancias"]["mediana_divergencias_m"])
+
+    def test_mapa_recusa_diagnostico_duplicado_distancia_sem_pai_e_catalogo_alterado(
+        self,
+    ):
+        import json
+        from rastro.geo.publicacao import publicar_mapa
+        from rastro.portal import _pagina
+
+        base, diag, dist = self._portal_mapa()
+        out = self.p / "publicacao"
+        for args in ({"diagnosticos": [diag, diag]}, {"distancias": [dist]}):
+            with self.assertRaises(ValueError):
+                publicar_mapa(base, self.m, out, **args)
+            self.assertFalse(out.exists())
+        inesperado = base / "cadernos" / "original.csv"
+        inesperado.write_text("arquivo privado inesperado")
+        with self.assertRaises(ValueError):
+            publicar_mapa(base, self.m, out)
+        self.assertFalse(out.exists())
+        inesperado.unlink()
+        c = json.loads((base / "catalogo.json").read_bytes())
+        c["resultados"][0]["deteccoes"] += 1
+        (base / "catalogo.json").write_text(json.dumps(c))
+        (base / "index.html").write_bytes(_pagina(c))
+        with self.assertRaises(ValueError):
+            publicar_mapa(base, self.m, out)
+        self.assertFalse(out.exists())
+
     def test_hash_zip_errado_e_cleanup(self):
         (self.p / "AM_Municipios_2025.zip").write_bytes(b"adulterado")
         with self.assertRaises(ValueError):
@@ -342,3 +440,26 @@ if GEO and importlib.util.find_spec("hypothesis"):
                     if a < x < b and 0 < y < 1
                 ],
             )
+
+
+@unittest.skipUnless(GEO, "Camada opcional geo não instalada")
+class PublicacaoHistorica(unittest.TestCase):
+    def test_mapa_publicado_preserva_o_catalogo(self):
+        import json
+        from rastro.geo.publicacao import verificar_mapa
+
+        raiz = Path(__file__).resolve().parent.parent
+        verificar_mapa(raiz / "site")
+        dados = json.loads((raiz / "site/mapa.json").read_bytes())
+        evidencia = json.loads((raiz / "docs/evidencias/dia3.json").read_bytes())
+        por_mes = {m["mes"]: m for m in evidencia["meses"]}
+        self.assertEqual(len(dados["municipios"]), 62)
+        self.assertEqual(len(dados["periodos"]), 16)
+        for p in dados["periodos"]:
+            e = por_mes[p["mes"]]
+            self.assertEqual(p["total"], e["total"])
+            self.assertEqual(p["diagnostico"]["sha256"], e["diagnostico_sha256"])
+            self.assertEqual(
+                p["diagnostico"]["distancias"]["sha256"], e["distancias_sha256"]
+            )
+            self.assertEqual(p["diagnostico"]["comparacao"], e["comparacao"])

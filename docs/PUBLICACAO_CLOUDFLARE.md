@@ -73,3 +73,17 @@ Referências oficiais do Cloudflare: [Workers Static Assets e bindings](https://
 [cabeçalhos em assets](https://developers.cloudflare.com/workers/static-assets/headers/),
 [autenticação Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/general/)
 e [deploy Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/workers/).
+
+## Mapa territorial (Dia 4)
+
+`site/mapa.html`, `site/mapa.json` e `site/mapa-manifesto.json`
+são assets estáticos. O novo `_headers` conserva o bloqueio de conexões
+e inclui os hashes dos scripts/estilos do portal, dos cadernos e do mapa.
+Não utilize `unsafe-inline` nem permita CDN sem revisão. A publicação
+continua sem R2, token, conta extra ou Worker de tiles. PMTiles exige
+suporte a HTTP Range; os Static Assets não o fornecem automaticamente.
+Antes de publicar, confira o catálogo e execute
+`rastro geo verificar mapa site` e os testes de navegador.
+Para novos períodos, regenere um portal-base, integre a malha e os
+diagnósticos e promova o conjunto completo; não copie só o HTML.
+O [Dia 4](DIA_4.md) detalha os comandos e os critérios de verificação.

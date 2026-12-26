@@ -1,0 +1,528 @@
+{
+  "ambiente": "Linux x86_64, Python 3.12.16; ambiente de validação, não notebook do autor",
+  "base": "3159fce19d85382609c4c9e86315fa4f18a5f056",
+  "catalogo_sha256": "4dd8bc2f348a0d5ba363bd075afe1b261fbb801f4ef8da27f80e3d60153183ee",
+  "celulas_h3_distintas": 3041,
+  "comparacao": {
+    "correspondencia": 13175,
+    "divergencia": 121,
+    "nao_comparavel": 1
+  },
+  "data": "2026-12-26",
+  "distancias_divergencias_maxima_m": 9960.1,
+  "distancias_divergencias_mediana_m": 967.8,
+  "divergencias_ate_m": {
+    "1000": 62,
+    "2000": 82,
+    "250": 34,
+    "3000": 99,
+    "500": 41
+  },
+  "malha_sha256": "7283be5c8c905c80d308032097d92849a89f67f561deec95c84e1d4607604fc8",
+  "medicao_publicacao": {
+    "peak_RSS_KiB": 526224,
+    "seconds": 5.432
+  },
+  "meses": [
+    {
+      "celulas_h3_ocupadas": 617,
+      "comparacao": {
+        "correspondencia": 1825,
+        "divergencia": 17
+      },
+      "diagnostico_sha256": "63c767a4c806ed7a066be03d39d8a9b59c22165c9fa6697afdf96d313aaf49d6",
+      "distancias_sha256": "a008f8a46a9a394b91091f0e78ec0c23ab50779df32286fbd5454d2480818187",
+      "divergencias_ate_m": {
+        "1000": 8,
+        "2000": 9,
+        "250": 3,
+        "3000": 12,
+        "500": 4
+      },
+      "execucao_sha256": "3573d87642a023ee631c636da1dd19d94aa2c2c08756d02110801450e30d49ee",
+      "mes": "2025-08",
+      "snapshot_sha256": "9420a1babbf627ef80d9b39ba1d8e2b656f88e98e11c622952094704be7106c3",
+      "total": 1842
+    },
+    {
+      "celulas_h3_ocupadas": 549,
+      "comparacao": {
+        "correspondencia": 939,
+        "divergencia": 3
+      },
+      "diagnostico_sha256": "308913ba25ef7fa9694a50a0bfa761b6ad4964c7e560bd3fd110b9c097676867",
+      "distancias_sha256": "42c1d057fbe93ffe6d37be2e877194f8d19b769830ac986f5f260eed6c46fbed",
+      "divergencias_ate_m": {
+        "1000": 3,
+        "2000": 3,
+        "250": 3,
+        "3000": 3,
+        "500": 3
+      },
+      "execucao_sha256": "9c148ee3490c5b1ef7c71eda27ba93cf33807ff7a3580c848eb5cff115abe6d4",
+      "mes": "2025-09",
+      "snapshot_sha256": "16b127050803d59fc4f4be37987e2f77c2a330884365ac476a05855f007148ec",
+      "total": 942
+    },
+    {
+      "celulas_h3_ocupadas": 527,
+      "comparacao": {
+        "correspondencia": 872,
+        "divergencia": 2
+      },
+      "diagnostico_sha256": "631b3e4a8f54b7598fe23a28ffd7729b8095b708e8b7d0a8f71cc1c8409fd184",
+      "distancias_sha256": "cbafd1e67b336024df71ae4bd2d00ebdd0eb43646952d2bd01a94554e0c461dc",
+      "divergencias_ate_m": {
+        "1000": 2,
+        "2000": 2,
+        "250": 0,
+        "3000": 2,
+        "500": 0
+      },
+      "execucao_sha256": "e5e8ad510e2bf7d33f172885d5ec88a6b368de9b41e808b36303963f8ed56d5a",
+      "mes": "2025-10",
+      "snapshot_sha256": "102ffd5ca6280c65253e944c5606059e9f764bea837c824e52a0cb68c70b59cb",
+      "total": 874
+    },
+    {
+      "celulas_h3_ocupadas": 198,
+      "comparacao": {
+        "correspondencia": 270,
+        "divergencia": 1
+      },
+      "diagnostico_sha256": "e2589203e31379e113ef66a7fc0dbc2c1046977e79934bddf870c685198c751f",
+      "distancias_sha256": "ce1fca7e6ca11852f2ed8ee92e43a94176d19e525bb308970ae52c222c975de6",
+      "divergencias_ate_m": {
+        "1000": 1,
+        "2000": 1,
+        "250": 1,
+        "3000": 1,
+        "500": 1
+      },
+      "execucao_sha256": "4fd327a88b21c61ecee4af90f4e28dd5abe74b30f33e4c9757367514f355379a",
+      "mes": "2025-11",
+      "snapshot_sha256": "15414aac26788ba6125f2522549797cafc7195c1f70e6c8e8554e447a748a24e",
+      "total": 271
+    },
+    {
+      "celulas_h3_ocupadas": 96,
+      "comparacao": {
+        "correspondencia": 118
+      },
+      "diagnostico_sha256": "657ef77a93fdfac63ddf321ea73b48b1a836965d197774d5508b4f49f1063c38",
+      "distancias_sha256": "53faa22f883b9b84ae27bf961cd349c0daade814268500360d25afd689bcda23",
+      "divergencias_ate_m": {
+        "1000": 0,
+        "2000": 0,
+        "250": 0,
+        "3000": 0,
+        "500": 0
+      },
+      "execucao_sha256": "1278cb06d7d7760425bea1787e9b316f9ab85d9e79961c82f9f19a98818c9008",
+      "mes": "2025-12",
+      "snapshot_sha256": "b6f9b421725faa47c8008c21f765bc600919a632351108751fde586a6d84802c",
+      "total": 118
+    },
+    {
+      "celulas_h3_ocupadas": 17,
+      "comparacao": {
+        "correspondencia": 18
+      },
+      "diagnostico_sha256": "a2d2a55a9acfba18d70691b1d4c52c54b9848b210b1e9b0c787b3e97a72440a6",
+      "distancias_sha256": "2121173877fadfce604ef069d42f93903e1c5e75d7a3a0f4dbd35dada9dc6a7e",
+      "divergencias_ate_m": {
+        "1000": 0,
+        "2000": 0,
+        "250": 0,
+        "3000": 0,
+        "500": 0
+      },
+      "execucao_sha256": "9346a877995163c700dae687e31664b3ace162749621a286f893bbaef4284bd5",
+      "mes": "2026-01",
+      "snapshot_sha256": "d497f7c85bcd0c3a3efa3b4ed2309734fa12b5128b8850127d2ef544a889bf71",
+      "total": 18
+    },
+    {
+      "celulas_h3_ocupadas": 27,
+      "comparacao": {
+        "correspondencia": 31
+      },
+      "diagnostico_sha256": "8ebf555d9ab5dcee8a58c5fadfac4c0a1b9b7fee53192d6de63e03bf022b9318",
+      "distancias_sha256": "fa7ea7d11d78d86a4b9d7588edfab2c75a2869a991d5866c5745fb82698358f0",
+      "divergencias_ate_m": {
+        "1000": 0,
+        "2000": 0,
+        "250": 0,
+        "3000": 0,
+        "500": 0
+      },
+      "execucao_sha256": "975cd3648c66b6c940cf0a6211b5ec739adf127173a15749c90909e3cd986a36",
+      "mes": "2026-02",
+      "snapshot_sha256": "62dab291af922c71f2bb1378148ef4b8949863ac312832deacd693a29c2f94e1",
+      "total": 31
+    },
+    {
+      "celulas_h3_ocupadas": 31,
+      "comparacao": {
+        "correspondencia": 41
+      },
+      "diagnostico_sha256": "16e0a9e915be10553c356768052a5116f599bd38ac3a73aa55bab4689c5fee4b",
+      "distancias_sha256": "fa38820f057d56bdec5cc3572e5028729f1be68b82d29f34d8ce58c7d3b49698",
+      "divergencias_ate_m": {
+        "1000": 0,
+        "2000": 0,
+        "250": 0,
+        "3000": 0,
+        "500": 0
+      },
+      "execucao_sha256": "64c1b625e732fb102f2558d6723f487681576bd4ac403e1b81e26395b1a0e947",
+      "mes": "2026-03",
+      "snapshot_sha256": "c5253b7f00be76ca5d9d4e56bfd3544f5607dc1bfd6d9532ad79aa85bbcd83a7",
+      "total": 41
+    },
+    {
+      "celulas_h3_ocupadas": 6,
+      "comparacao": {
+        "correspondencia": 8
+      },
+      "diagnostico_sha256": "4832dc72a0d4c39e9ffe5cdfdc02e3450cc4326263a02a8256c846b10c6efc43",
+      "distancias_sha256": "23d78655d10f421f2c40a005f34f31a5ec938859708ebb391a172da14d5ef952",
+      "divergencias_ate_m": {
+        "1000": 0,
+        "2000": 0,
+        "250": 0,
+        "3000": 0,
+        "500": 0
+      },
+      "execucao_sha256": "c2a7eb1dda9125463f1580e1df631d6d6707da91e8b844d5886a32dff8f2e1fe",
+      "mes": "2026-04",
+      "snapshot_sha256": "f5f148015c66e6af18b8878f535b8b3d35556a56a77df955b896c478594f999c",
+      "total": 8
+    },
+    {
+      "celulas_h3_ocupadas": 24,
+      "comparacao": {
+        "correspondencia": 39
+      },
+      "diagnostico_sha256": "463388a96e8af7db610998647af5598fa9c8f6a74afdf4df00dd7aa8202558a7",
+      "distancias_sha256": "ae84606b6b57aefc0fda85d23da9c4ec039a4033df963647d854e71c10e93a43",
+      "divergencias_ate_m": {
+        "1000": 0,
+        "2000": 0,
+        "250": 0,
+        "3000": 0,
+        "500": 0
+      },
+      "execucao_sha256": "05a2f08f77fbb85e79c91a0be69a3cef0dfec2d1a4cb10f8b01adabcf4304483",
+      "mes": "2026-05",
+      "snapshot_sha256": "352d625a68a75c2857e48ddc279a19f5ee29668ecfe874e52d32ceb7e8993754",
+      "total": 39
+    },
+    {
+      "celulas_h3_ocupadas": 34,
+      "comparacao": {
+        "correspondencia": 40,
+        "divergencia": 1
+      },
+      "diagnostico_sha256": "aba44fc671e1278ef0fbfd5cffa7eddf368b76bac95770e3b207118ec2bbd408",
+      "distancias_sha256": "01f49f63b2179d85418f88ebbb16f7ff0d7671d406f0bb1166b2e696d26326c0",
+      "divergencias_ate_m": {
+        "1000": 1,
+        "2000": 1,
+        "250": 1,
+        "3000": 1,
+        "500": 1
+      },
+      "execucao_sha256": "82c293c35eaa8beee7a19d27c7dcccb08074c96953f05d9b9b257bb1c3b3e80c",
+      "mes": "2026-06",
+      "snapshot_sha256": "cc446e981774db3e3ac61dc7efcace43af22c754da035b572244b8f4451c57da",
+      "total": 41
+    },
+    {
+      "celulas_h3_ocupadas": 90,
+      "comparacao": {
+        "correspondencia": 122
+      },
+      "diagnostico_sha256": "799fdf786e906688783b0e95598c6cb84c556622bab67c6ae53201cff1003339",
+      "distancias_sha256": "cd84633fe317b307fd2046a32ebdf5be1ad847ac98e39c0674f0d94ae970a536",
+      "divergencias_ate_m": {
+        "1000": 0,
+        "2000": 0,
+        "250": 0,
+        "3000": 0,
+        "500": 0
+      },
+      "execucao_sha256": "51f1b230c08313e2dc267a7ba604cecf41951f2ac38428f12ec688d1194fff8d",
+      "mes": "2026-07",
+      "snapshot_sha256": "8ef86ddfe417b9fb719f34a0ddb7efdca10425dddffdc9aa84c337b9cfe784d9",
+      "total": 122
+    },
+    {
+      "celulas_h3_ocupadas": 700,
+      "comparacao": {
+        "correspondencia": 2192,
+        "divergencia": 39
+      },
+      "diagnostico_sha256": "644535db46e7e50eb62033514ff379a4edf57ef71e43c6060399b602d274a9bf",
+      "distancias_sha256": "7ea28ff099c0bee134c0586c746cd86f545a992cc293fb883d89114a67a5a2ad",
+      "divergencias_ate_m": {
+        "1000": 14,
+        "2000": 21,
+        "250": 7,
+        "3000": 25,
+        "500": 7
+      },
+      "execucao_sha256": "c9b43b971ea1562d48bb19f821d1a282c6a90bf9cf798651996b01d4946f52e5",
+      "mes": "2026-08",
+      "snapshot_sha256": "4574013b15b785f42078fe72dfa73b0b48a773666e88025ebe5ef440cc3694da",
+      "total": 2231
+    },
+    {
+      "celulas_h3_ocupadas": 1236,
+      "comparacao": {
+        "correspondencia": 3684,
+        "divergencia": 41,
+        "nao_comparavel": 1
+      },
+      "diagnostico_sha256": "f778fc8a8dabddd47e477a8393a054a58a30dd190e635f3faf68e86207787d55",
+      "distancias_sha256": "76141354c35349385693f9fc08d7c20ab5d28112dd67b63e177271f9c07ab4f5",
+      "divergencias_ate_m": {
+        "1000": 25,
+        "2000": 34,
+        "250": 16,
+        "3000": 41,
+        "500": 20
+      },
+      "execucao_sha256": "d0be7eeda9d1ecb962e40a883129f6396ef7b59ceace9d5f7d23b510fe1e0c2f",
+      "mes": "2026-09",
+      "snapshot_sha256": "69ecef072d0e0db63698f7e3adc101cd68f593294eefc3dcd97eeaf554bd0248",
+      "total": 3726
+    },
+    {
+      "celulas_h3_ocupadas": 948,
+      "comparacao": {
+        "correspondencia": 2256,
+        "divergencia": 15
+      },
+      "diagnostico_sha256": "16c58fa038788597b956cb8191b997a2c5bf578b3c437c9af7992bb35e6cf799",
+      "distancias_sha256": "45039963da098376ace2419d9618c1b204d535b5b5036f9945d3caae332a906c",
+      "divergencias_ate_m": {
+        "1000": 7,
+        "2000": 10,
+        "250": 2,
+        "3000": 13,
+        "500": 4
+      },
+      "execucao_sha256": "6080054166f8715a048b84ad318c146c3594f8e69a118c53dc2050fdaae37a35",
+      "mes": "2026-10",
+      "snapshot_sha256": "e8e09447152280c85935c83d65d818900593246070c96fbac61260a6ba94b64f",
+      "total": 2271
+    },
+    {
+      "celulas_h3_ocupadas": 422,
+      "comparacao": {
+        "correspondencia": 720,
+        "divergencia": 2
+      },
+      "diagnostico_sha256": "e4d613e3049d42830d51ac1e4a1773116f5a3098d4b4c09612b18974bfa9f332",
+      "distancias_sha256": "0922c2b75170422865aed47ba77d3db37acbaa0718b03f58b90a5d7119b79e49",
+      "divergencias_ate_m": {
+        "1000": 1,
+        "2000": 1,
+        "250": 1,
+        "3000": 1,
+        "500": 1
+      },
+      "execucao_sha256": "f6a9b577c79aa843253375ba0a21a6d40ae7eb249a2856b13035ea0980487d61",
+      "mes": "2026-11",
+      "snapshot_sha256": "bcbd2cb51d87e7eab810fe329d117cee4fd6e29962e9de298d25a4a0bcee2de9",
+      "total": 722
+    }
+  ],
+  "nota_metodologica_ibge_sha256": "bc88c44624c8852b4796b72b525f9092cd770415403c1a3486a8d48bcefc9e89",
+  "pares_divergentes": [
+    {
+      "espacial": "1300805",
+      "inpe": "1300144",
+      "total": 35
+    },
+    {
+      "espacial": "1303304",
+      "inpe": "1300144",
+      "total": 17
+    },
+    {
+      "espacial": "1303957",
+      "inpe": "1304302",
+      "total": 14
+    },
+    {
+      "espacial": "1301159",
+      "inpe": "1301100",
+      "total": 9
+    },
+    {
+      "espacial": "1300839",
+      "inpe": "1302504",
+      "total": 7
+    },
+    {
+      "espacial": "1300680",
+      "inpe": "1302900",
+      "total": 6
+    },
+    {
+      "espacial": "1301407",
+      "inpe": "1302306",
+      "total": 4
+    },
+    {
+      "espacial": "1300805",
+      "inpe": "1300300",
+      "total": 3
+    },
+    {
+      "espacial": "1302900",
+      "inpe": "1300680",
+      "total": 2
+    },
+    {
+      "espacial": "1302603",
+      "inpe": "1301902",
+      "total": 2
+    },
+    {
+      "espacial": "1301852",
+      "inpe": "1302504",
+      "total": 2
+    },
+    {
+      "espacial": "1303304",
+      "inpe": "1302702",
+      "total": 2
+    },
+    {
+      "espacial": "1302702",
+      "inpe": "1303304",
+      "total": 2
+    },
+    {
+      "espacial": "1300508",
+      "inpe": "1303403",
+      "total": 2
+    },
+    {
+      "espacial": "1300839",
+      "inpe": "1300086",
+      "total": 1
+    },
+    {
+      "espacial": "1301803",
+      "inpe": "1300201",
+      "total": 1
+    },
+    {
+      "espacial": "1303403",
+      "inpe": "1300508",
+      "total": 1
+    },
+    {
+      "espacial": "1304401",
+      "inpe": "1300680",
+      "total": 1
+    },
+    {
+      "espacial": "1301704",
+      "inpe": "1300904",
+      "total": 1
+    },
+    {
+      "espacial": "1302702",
+      "inpe": "1301704",
+      "total": 1
+    },
+    {
+      "espacial": "1302504",
+      "inpe": "1301852",
+      "total": 1
+    },
+    {
+      "espacial": "1300706",
+      "inpe": "1302405",
+      "total": 1
+    },
+    {
+      "espacial": "1301902",
+      "inpe": "1302900",
+      "total": 1
+    },
+    {
+      "espacial": "1300805",
+      "inpe": "1303304",
+      "total": 1
+    },
+    {
+      "espacial": "1303007",
+      "inpe": "1303403",
+      "total": 1
+    },
+    {
+      "espacial": "1302405",
+      "inpe": "1303502",
+      "total": 1
+    },
+    {
+      "espacial": "1302702",
+      "inpe": "1304104",
+      "total": 1
+    },
+    {
+      "espacial": "1300680",
+      "inpe": "1304401",
+      "total": 1
+    }
+  ],
+  "pares_divergentes_distintos": 28,
+  "publicacao": {
+    "arquivos": {
+      "mapa.html": {
+        "bytes": 1043750,
+        "sha256": "2e0611d8f245732b1965d0d77f69a7d44461d8b71f016e8c54551821396eba0a"
+      },
+      "mapa.json": {
+        "bytes": 1017275,
+        "sha256": "363278428c5dc2ead33ecee14605041f8cf44558f3a50271c8b522652ef4bef3"
+      }
+    },
+    "catalogo_sha256": "4dd8bc2f348a0d5ba363bd075afe1b261fbb801f4ef8da27f80e3d60153183ee",
+    "malha_sha256": "7283be5c8c905c80d308032097d92849a89f67f561deec95c84e1d4607604fc8",
+    "sha256": "4cf800e12aa2714df7b0915a51832db2abf4349a51ee5dd6e93ee59c203dee63",
+    "tipo": "publicacao_cartografica",
+    "versao": 1
+  },
+  "qualidade": {
+    "cobertura_valida": true,
+    "crs_projecao": "EPSG:5880",
+    "escala_m_por_unidade": 2077.712319488363,
+    "max_diferenca_simetrica_relativa": 0.014958404060616324,
+    "tolerancia_m": 750,
+    "versao_geos": "3.14.1",
+    "versao_h3": "4.5.1",
+    "versao_pyproj": "3.8.0",
+    "versao_shapely": "2.2.0",
+    "vertices_mapa": 23180,
+    "vertices_original": 2241418
+  },
+  "testes": {
+    "chromium": "158.0.1 (binário headless de teste @sparticuz/chromium; sem dependência nova no projeto)",
+    "ci_remoto": "não executado",
+    "mapa_browser": "ok",
+    "node": 8,
+    "pip_audit": "nenhuma vulnerabilidade conhecida nos locks consultados",
+    "pip_check": "ok",
+    "portal_browser": "ok",
+    "python": 226,
+    "ruff": "ok"
+  },
+  "total": 13297
+}

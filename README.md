@@ -53,6 +53,19 @@ detecções). São 13.175 correspondências espaciais, 121 divergências e uma
 detecção fora da malha. O diagnóstico não altera os resultados ou o portal
 existentes. Consulte [metodologia, instalação e comandos geo](docs/DIA_3.md).
 
+## Mapa territorial (Dia 4)
+
+Abra [o mapa estático](site/mapa.html) a partir do portal publicado. Os
+62 municípios, os 16 meses históricos, as camadas INPE, IBGE e H3 r6 e as
+121 divergências podem ser explorados sem rede. Os 16 diagnósticos e
+distâncias foram reproduzidos com os hashes do Dia 3. A malha simplificada
+é só para exibição; o diagnóstico continua usando a geometria integral.
+Consulte [metodologia, evidências e reprodução](docs/DIA_4.md).
+
+```bash
+rastro geo verificar mapa site
+```
+
 ## Coletar, verificar e consultar
 
 O coletor usa um endereço mensal fixo do INPE, aceita apenas meses encerrados,
@@ -167,7 +180,8 @@ node --test testes/worker.test.mjs testes/worker_publication.test.mjs
 O CI instala as versões de `requirements-dev.lock`, executa `pip check`,
 `pip-audit`, Ruff e a suíte. Também instala Chromium headless e roda
 `python scripts/verificar_navegador.py`, que confere filtros, URL, séries,
-busca municipal, downloads, layout móvel e acesso sem JavaScript. Os testes
+busca municipal, downloads, layout móvel e acesso sem JavaScript. A suíte do mapa
+confere camadas, zoom, seleção e CSP HTTP. Os testes
 Node conferem a API Worker com catálogo isolado e com os 16 meses publicados.
 Para repetir localmente:
 
@@ -175,6 +189,7 @@ Para repetir localmente:
 python3 -m pip install -r requirements-dev.lock -e .
 python3 -m playwright install chromium
 python3 scripts/verificar_navegador.py
+python3 scripts/verificar_mapa_navegador.py
 ```
 
 A suíte cobre meses de 28, 29, 30 e 31 dias, compatibilidade histórica,
@@ -183,7 +198,7 @@ e consultas HTTP. O CI instala a API para executar esses testes. A análise
 real foi repetida com as regras 5: 594.309 linhas lidas, 1.842 selecionadas
 e 50 grupos municipais.
 
-O portal ainda não tem mapa nem diagnóstico espacial. Comparações entre
+O portal inclui mapa e diagnóstico espacial do catálogo verificado. Comparações entre
 meses são descritivas; séries diárias sofrem influência de condições de
 observação. A [FAQ do INPE](https://data.inpe.br/queimadas/faq/) apresenta
 condições de uso e limitações dos dados. As tabelas derivadas distribuídas

@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from string import Template
 
-from .caderno import CSS, FIXTURE_SHA256, _hash_csp, _renderizar
+from .caderno import CSS, JS as CADERNO_JS, FIXTURE_SHA256, _hash_csp, _renderizar
 from .coleta import ler_aquisicao
 from .exportacao import _artefatos, _csv_bytes, _json_bytes
 from .limites import LIMITE_HTML
@@ -172,9 +172,11 @@ atualizar();
 '''.strip()
 
 
-def _cabecalhos_cloudflare():
-    csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(JS)}'; "
-           f"style-src 'sha256-{_hash_csp(PORTAL_CSS)}'; connect-src 'none'; "
+def _cabecalhos_cloudflare(*, legado=False):
+    script_caderno = "" if legado else f" 'sha256-{_hash_csp(CADERNO_JS)}'"
+    estilo_caderno = "" if legado else f" 'sha256-{_hash_csp(CSS)}'"
+    csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(JS)}'{script_caderno}; "
+           f"style-src 'sha256-{_hash_csp(PORTAL_CSS)}'{estilo_caderno}; connect-src 'none'; "
            "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
     return ("/*\n"
             "  X-Content-Type-Options: nosniff\n"

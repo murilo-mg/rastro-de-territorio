@@ -53,3 +53,46 @@ test("download público aponta para o artefato versionado do mês", async () => 
   assert.match(r.headers.get("content-disposition"), /por_dia\.csv/);
   assert.match(await r.text(), /^dia_utc,deteccoes/m);
 });
+
+test("mapa publicado é consistente com catálogo e manifesto sem dados individuais", async () => {
+  const { createHash } = await import("node:crypto");
+  const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+  const [raw, html, catalogo, manifesto] = await Promise.all(
+    ["mapa.json", "mapa.html", "catalogo.json", "mapa-manifesto.json"].map(n => readFile(path.join(raiz,n)))
+  );
+  const mapa = JSON.parse(raw), cat = JSON.parse(catalogo), meta = JSON.parse(manifesto);
+  assert.equal(mapa.versao, 1);
+  assert.equal(mapa.catalogo_sha256, sha(catalogo));
+  assert.equal(meta.catalogo_sha256, mapa.catalogo_sha256);
+  for (const [nome, bytes] of [["mapa.json",raw],["mapa.html",html]]) {
+    assert.deepEqual(meta.arquivos[nome], { sha256: sha(bytes), bytes: bytes.length });
+    assert.ok(bytes.length < 8 * 1024**2);
+  }
+  assert.equal(Object.keys(mapa.municipios).length,62);
+  assert.deepEqual(mapa.periodos.map(p=>p.mes),cat.resultados.map(p=>p.mes));
+  for(const p of mapa.periodos){
+    const r=cat.resultados.find(r=>r.mes===p.mes);
+    assert.equal(p.execucao_sha256,r.execucao_sha256);
+    assert.equal(p.total,r.deteccoes);
+    assert.equal(Object.values(p.inpe).reduce((a,b)=>a+b,0)+p.sem_codigo_reconhecido,p.total);
+    if(p.diagnostico)assert.equal(p.diagnostico.h3.reduce((a, [,n])=>a+n,0),p.total);
+  }
+  assert.ok(!raw.toString().includes('"source_id"'));
+  const dados = html.toString().match(/<script type="application\/json" id="dados-mapa">([\s\S]*?)<\/script>/)[1];
+  assert.deepEqual(JSON.parse(dados),mapa);
+});
+
+test("CSP HTTP contempla portal, mapa e caderno sem unsafe-inline ou rede", async () => {
+  const { createHash } = await import("node:crypto");
+  const csp = (await readFile(path.join(raiz,"_headers"),"utf8")).split("\n").find(l=>l.includes("Content-Security-Policy:"));
+  assert.ok(csp.includes("connect-src 'none'"));
+  assert.ok(!csp.includes("unsafe-inline"));
+  const catalogo=JSON.parse(await readFile(path.join(raiz,"catalogo.json"),"utf8"));
+  for(const nome of ["index.html","mapa.html",`cadernos/${catalogo.resultados[0].execucao_sha256}.html`]){
+    const html=await readFile(path.join(raiz,nome),"utf8");
+    for(const regex of [/<script>([\s\S]*?)<\/script>/,/<style>([\s\S]*?)<\/style>/]){
+      const conteudo=html.match(regex)[1];
+      assert.ok(csp.includes("sha256-"+createHash("sha256").update(conteudo).digest("base64")),nome);
+    }
+  }
+});

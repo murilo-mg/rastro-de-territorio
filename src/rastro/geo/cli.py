@@ -39,7 +39,7 @@ def main(argv):
     b.add_argument("--diagnostico", type=Path, required=True)
     b.add_argument("--saida", type=Path, required=True)
     v = sub.add_parser("verificar", help="Conferir integridade interna do artefato geo")
-    v.add_argument("tipo", choices=["malha", "diagnostico", "distancias"])
+    v.add_argument("tipo", choices=["malha", "diagnostico", "distancias", "mapa"])
     v.add_argument("pasta", type=Path)
     q = sub.add_parser(
         "consultar", help="Agregar diagnóstico local usando DuckDB sem extensão remota"
@@ -48,6 +48,14 @@ def main(argv):
     q.add_argument(
         "--por", choices=["comparacao", "topologia", "h3_r6"], default="comparacao"
     )
+    pub = sub.add_parser(
+        "publicar-mapa", help="Gerar portal novo com mapa e diagnóstico espacial"
+    )
+    pub.add_argument("--portal", type=Path, required=True)
+    pub.add_argument("--malha", type=Path, required=True)
+    pub.add_argument("--diagnostico", type=Path, action="append", default=[])
+    pub.add_argument("--distancias", type=Path, action="append", default=[])
+    pub.add_argument("--saida", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.comando == "preparar":
@@ -78,10 +86,24 @@ def main(argv):
                 from .diagnostico import verificar_diagnostico
 
                 resultado = verificar_diagnostico(args.pasta)
+            elif args.tipo == "mapa":
+                from .publicacao import verificar_mapa
+
+                resultado = verificar_mapa(args.pasta)
             else:
                 from .distancias import verificar_distancias
 
                 resultado = verificar_distancias(args.pasta)
+        elif args.comando == "publicar-mapa":
+            from .publicacao import publicar_mapa
+
+            resultado = publicar_mapa(
+                args.portal,
+                args.malha,
+                args.saida,
+                diagnosticos=args.diagnostico,
+                distancias=args.distancias,
+            )
         else:
             from .consultas import consultar
 

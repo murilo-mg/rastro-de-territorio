@@ -79,3 +79,18 @@ permitido, parâmetros fora do contrato e excesso de consultas são recusados.
   ou a validade científica do conteúdo.
 - O contrato é versionado em `/openapi.json`; endpoints de leitura são
   compatíveis com cache por `ETag`.
+
+## Artefato cartográfico estático (Dia 4)
+
+O contrato HTTP v1 não foi modificado. A publicação inclui
+`/mapa.html`, `/mapa.json` (esquema `versao: 1`) e
+`/mapa-manifesto.json`. O JSON contém `periodos` com contagens
+INPE, identidades da execução/snapshot, e `diagnostico` (nulo quando
+ausente). Se disponível, o diagnóstico inclui classes, contagens
+espaciais, pares divergentes, H3 r6 e distâncias agregadas.
+`municipios` e `celulas` contêm paths e coordenadas **de tela**
+em uma projeção EPSG:5880 generalizada, não GeoJSON nem posições
+individuais. `viewbox`, `qualidade` e hashes documentam sua exibição.
+Sem autenticação, processamento por requisição ou API adicional.
+Não reutilizar o mapa com outro catálogo: validar `catalogo_sha256`.
+Veja [Dia 4](DIA_4.md).

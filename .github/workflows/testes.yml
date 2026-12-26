@@ -44,7 +44,9 @@ jobs:
         run: python -m playwright install --with-deps --only-shell chromium
 
       - name: Conferir portal no navegador
-        run: python scripts/verificar_navegador.py
+        run: |
+          python scripts/verificar_navegador.py
+          python scripts/verificar_mapa_navegador.py
 
   geo:
     runs-on: ubuntu-latest
@@ -63,4 +65,6 @@ jobs:
       - name: Conferir dependências
         run: python -m pip check
       - name: Testar geo sem rede
-        run: python -m unittest discover -s testes -p 'test_geo.py' -v
+        run: |
+          python -m unittest discover -s testes -p 'test_geo.py' -v
+          rastro geo verificar mapa site
