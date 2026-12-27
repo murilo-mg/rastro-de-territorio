@@ -63,15 +63,36 @@
   <section id="investigacao" class="atlas-grid" aria-label="Atlas interativo">
     <article class="painel painel-mapa">
       <div class="painel-topo"><div><h2>Distribuição territorial</h2><p id="mapa-recorte">Municípios · contagens informadas pelo INPE</p></div><span class="tag">IBGE 2025</span></div>
+      <div id="mapa-ferramentas" class="mapa-ferramentas" hidden>
+        <label for="mapa-modo">Camada do mapa<select id="mapa-modo" disabled>
+          <option value="inpe">Informado · INPE</option>
+          <option value="espacial">Atribuição espacial · IBGE</option>
+          <option value="diferenca">Diferença espacial − informada</option>
+        </select></label>
+        <button id="mapa-navegar" type="button" disabled aria-pressed="false" title="Ativa arraste no mapa; desative para rolar a página normalmente">Mover mapa</button>
+      </div>
       <div class="mapa-canvas" id="mapa-canvas" hidden>
-        <svg id="mapa-atlas" viewBox="0 0 1000 718" role="group" aria-label="Mapa municipal; use também o seletor ou ranking para consultar qualquer município"></svg>
-        <div class="mapa-top"><span class="mapa-norte" aria-hidden="true">↑ N da grade</span><div class="zoom-controls"><button id="mapa-selecao" type="button" disabled>Enquadrar seleção</button><button id="mapa-reset" type="button" disabled>Visão geral</button></div></div>
+        <svg id="mapa-atlas" viewBox="0 0 1000 718" tabindex="0" role="group" aria-label="Mapa municipal. Use as setas para mover, mais e menos para aproximar; selecione um município com Enter."></svg>
+        <div class="mapa-top">
+          <span class="mapa-norte" aria-hidden="true">↑ N da grade</span>
+          <div class="zoom-controls"><button id="mapa-mais" type="button" disabled aria-label="Aproximar mapa">+</button><button id="mapa-menos" type="button" disabled aria-label="Afastar mapa">−</button><button id="mapa-selecao" type="button" disabled>Enquadrar seleção</button><button id="mapa-reset" type="button" disabled>Visão geral</button></div>
+        </div>
+        <span id="mapa-previa" class="mapa-previa" hidden></span>
+      </div>
+      <div id="mapa-telemetria" class="mapa-telemetria" hidden>
+        <div><span class="telemetria-label">MIRA · GRADE DO MAPA</span><output id="mapa-coordenadas">Mova o ponteiro ou selecione um território</output><small id="mapa-coordenadas-nota"></small></div>
+        <div class="mapa-escala"><svg id="escala-metrica" width="132" height="30" viewBox="0 0 132 30" role="img" aria-label="Escala métrica"></svg><small>Distância projetada</small></div>
       </div>
       <p id="mapa-indisponivel" class="nota">Geometria integrada indisponível nesta publicação. Use a lista municipal.</p>
-      <div class="mapa-legenda" id="mapa-legenda" hidden><svg id="legenda-simbolos" viewBox="0 0 152 53" role="img" aria-label="Exemplos de círculos de área proporcional"></svg><span>Área proporcional à contagem<br>Escala relativa fixa no catálogo</span></div>
+      <div class="mapa-legenda" id="mapa-legenda" hidden><svg id="legenda-simbolos" viewBox="0 0 152 60" role="img" aria-label="Exemplos de círculos de área proporcional"></svg><span>Área proporcional à contagem; tamanho em tela estável ao navegar</span></div>
+      <div class="delta-legenda" id="delta-legenda" hidden>
+        <p>Diferença de registros por município · espacial menos informado</p>
+        <div class="delta-chaves"><span><i class="neg3"></i>≤ −11</span><span><i class="neg2"></i>−10 a −3</span><span><i class="neg1"></i>−2 a −1</span><span><i class="neutra"></i>0</span><span><i class="pos1"></i>+1 a +2</span><span><i class="pos2"></i>+3 a +10</span><span><i class="pos3"></i>≥ +11</span></div>
+      </div>
       <p id="mapa-detalhe" class="mapa-detalhe">Selecione um município para investigar.</p>
       <p id="mapa-nao-mapeados" class="nota"></p>
-      <p class="nota">Polígonos simplificados para visualização. Os círculos não representam focos individuais nem área queimada. Ao enquadrar, os símbolos também ampliam.</p>
+      <p id="mapa-diagnostico" class="nota" hidden></p>
+      <p class="nota">Polígonos simplificados para visualização. A mira não identifica focos. O mapa não representa área queimada. Métricas, ranking e gráfico continuam usando a contagem informada pelo INPE.</p>
       $link_mapa
     </article>
     <article class="painel painel-tempo">
@@ -80,7 +101,7 @@
       <div class="grafico-scroll" id="mensal-scroll">
         <svg id="serie-mensal" class="grafico" viewBox="0 0 720 238" role="group" aria-label="Série mensal de detecções"></svg>
       </div>
-      <p id="grafico-leitura" class="leitura" aria-live="polite">Selecione uma barra ou use o controle de mês.</p>
+      <p id="grafico-leitura" class="leitura" aria-live="polite">Aponte ou foque uma barra para uma prévia no mapa; clique para selecionar.</p>
       <div class="tempo-controle">
         <button id="mes-anterior" type="button" disabled aria-label="Mês anterior">‹</button>
         <button id="reproduzir" type="button" disabled aria-pressed="false">Reproduzir</button>

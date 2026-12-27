@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rastro · Experimento cartográfico</title>
+<link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
+<style>
+body{margin:24px auto;max-width:1050px;padding:0 16px;background:#f6f5ef;color:#24382c;font:16px system-ui,sans-serif}h1{font-size:24px}#mapa{height:65vh;min-height:300px;border:1px solid #82978a}#status{font-variant-numeric:tabular-nums}select{padding:8px;margin:8px}small{display:block;margin-top:10px}
+</style></head><body>
+<h1>Rastro de Território · Experimento WebGL</h1>
+<p>Geometria real IBGE. Detecções informadas pelo INPE, não área queimada. Classes absolutas: 0, 1–9, 10–99, 100–999, 1.000 ou mais.</p>
+<label>Período <select id="mes" disabled><option value="">Todo o catálogo</option></select></label>
+<label>Município <select id="municipio" disabled><option value="">Todos</option></select></label>
+<p id="status" role="status">Carregando malha local…</p><div id="mapa"></div>
+<small id="coords">Mova o cursor para ler a posição WGS84.</small>
+<script src="node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
+<script type="module" src="demo.mjs"></script></body></html>

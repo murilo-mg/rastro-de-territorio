@@ -21,19 +21,24 @@ LIMITE_MESES = 120
 
 # Fontes separadas, empacotadas no HTML para consulta offline e CSP por hash.
 _FRONTEND = Path(__file__).with_name("frontend")
-PORTAL_CSS = (_FRONTEND / "painel.css").read_text(encoding="utf-8").strip()
-JS = "\n;\n".join(
-    (_FRONTEND / nome).read_text(encoding="utf-8").strip()
-    for nome in ("modelo.js", "painel.js")
-)
-PAGINA = Template((_FRONTEND / "painel.html").read_text(encoding="utf-8"))
+def _fontes(pasta, scripts):
+    return (
+        (pasta / "painel.css").read_text(encoding="utf-8").strip(),
+        "\n;\n".join((pasta / nome).read_text(encoding="utf-8").strip() for nome in scripts),
+        Template((pasta / "painel.html").read_text(encoding="utf-8")),
+    )
 
 
-def _cabecalhos_cloudflare(*, legado=False):
+PORTAL_CSS, JS, PAGINA = _fontes(_FRONTEND, ("modelo.js", "cartografia.js", "painel.js"))
+CSS_DIA5, JS_DIA5, PAGINA_DIA5 = _fontes(_FRONTEND / "dia5", ("modelo.js", "painel.js"))
+
+
+def _cabecalhos_cloudflare(*, legado=False, dia5=False):
+    js, css = (JS_DIA5, CSS_DIA5) if dia5 else (JS, PORTAL_CSS)
     script_caderno = "" if legado else f" 'sha256-{_hash_csp(CADERNO_JS)}'"
     estilo_caderno = "" if legado else f" 'sha256-{_hash_csp(CSS)}'"
-    csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(JS)}'{script_caderno}; "
-           f"style-src 'sha256-{_hash_csp(PORTAL_CSS)}'{estilo_caderno}; connect-src 'none'; "
+    csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(js)}'{script_caderno}; "
+           f"style-src 'sha256-{_hash_csp(css)}'{estilo_caderno}; connect-src 'none'; "
            "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
     return ("/*\n"
             "  X-Content-Type-Options: nosniff\n"
@@ -56,19 +61,35 @@ def _json_html(objeto):
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
 
 
-def _mapa_resumido(mapa):
+def _mapa_resumido(mapa, *, dia5=False):
     if mapa is None:
         return None
     # Somente a malha de apresentação já pública; sem pontos e sem novos dados privados.
-    return {
+    dados = {
         "municipios": mapa["municipios"],
         "viewbox": mapa["viewbox"],
         "edicao_malha": mapa["edicao_malha"],
         "malha_sha256": mapa["malha_sha256"],
     }
+    if not dia5:
+        q = mapa["qualidade"]
+        dados["escala_m_por_unidade"] = q["escala_m_por_unidade"]
+        dados["crs_projecao"] = q["crs_projecao"]
+        dados["origem_projetada"] = q.get("origem_projetada")
+        dados["periodos_espaciais"] = [
+            {"mes": p["mes"], "diagnostico": (
+                {"espaciais": p["diagnostico"]["espaciais"],
+                 "sem_atribuicao": p["diagnostico"]["sem_atribuicao"],
+                 "divergencias": p["diagnostico"]["comparacao"].get("divergencia", 0),
+                 "sha256": p["diagnostico"]["sha256"]}
+                if p["diagnostico"] is not None else None)}
+            for p in mapa["periodos"]
+        ]
+    return dados
 
 
-def _pagina(catalogo, *, mapa=None):
+def _pagina(catalogo, *, mapa=None, dia5=False):
+    css, js, pagina = (CSS_DIA5, JS_DIA5, PAGINA_DIA5) if dia5 else (PORTAL_CSS, JS, PAGINA)
     resultados = catalogo["resultados"]
     opcoes = "".join(
         f'<option value="{r["mes"]}">{_mes_legivel(r["mes"])}</option>'
@@ -112,14 +133,14 @@ def _pagina(catalogo, *, mapa=None):
             f'<details><summary>Baixar</summary><div class="links-download">{" ".join(links)}</div></details>'
             '</div></td></tr>'
         )
-    csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(JS)}'; "
-           f"style-src 'sha256-{_hash_csp(PORTAL_CSS)}'; connect-src 'none'; "
+    csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(js)}'; "
+           f"style-src 'sha256-{_hash_csp(css)}'; connect-src 'none'; "
            "object-src 'none'; base-uri 'none'; form-action 'none'")
     link_mapa = ('<a id="link-mapa" href="mapa.html">Explorar mapa territorial e diagnóstico espacial</a>'
                  if mapa is not None else "")
-    return PAGINA.substitute(
-        css=PORTAL_CSS, js=JS, csp=html.escape(csp, quote=True),
-        dados=_json_html(catalogo), dados_mapa=_json_html(_mapa_resumido(mapa)),
+    return pagina.substitute(
+        css=css, js=js, csp=html.escape(csp, quote=True),
+        dados=_json_html(catalogo), dados_mapa=_json_html(_mapa_resumido(mapa, dia5=dia5)),
         n_meses="1 mês disponível" if len(resultados) == 1 else f"{len(resultados)} meses disponíveis", meses=opcoes, municipios=selecao,
         linhas="".join(linhas), link_mapa=link_mapa,
         periodo=(_mes_legivel(resultados[0]["mes"]) if len(resultados) == 1 else

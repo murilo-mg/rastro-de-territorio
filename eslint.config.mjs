@@ -13,7 +13,7 @@ export default [
   },
   {
     files: ["src/rastro/frontend/painel.js"],
-    languageOptions: { globals: { RastroModelo: "readonly" } },
+    languageOptions: { globals: { RastroModelo: "readonly", RastroCartografia: "readonly", requestAnimationFrame: "readonly", cancelAnimationFrame: "readonly", ResizeObserver: "readonly" } },
   },
   {
     files: ["worker.mjs"],

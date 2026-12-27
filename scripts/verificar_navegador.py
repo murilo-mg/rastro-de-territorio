@@ -87,6 +87,26 @@ def conferir():
             assert painel.locator("#diario-box").is_visible()
             assert painel.locator("#serie-diaria .barra-tempo, #serie-diaria .zero").count() == 30
             assert painel.locator("#mapa-atlas path.limite").count() == 62
+            mapa = painel.locator("#mapa-atlas")
+            vista = mapa.get_attribute("viewBox")
+            painel.locator("#mapa-mais").click()
+            assert mapa.get_attribute("viewBox") != vista
+            assert "Escala projetada:" in painel.locator("#escala-metrica").get_attribute("aria-label")
+            mapa.focus()
+            antes = mapa.get_attribute("viewBox")
+            painel.keyboard.press("ArrowRight")
+            assert mapa.get_attribute("viewBox") != antes
+            painel.locator("#mapa-reset").click()
+            assert mapa.get_attribute("viewBox") == vista
+            painel.locator("#mapa-modo").select_option("diferenca")
+            assert painel.locator("#delta-legenda").is_visible()
+            painel.locator("#mapa-modo").select_option("espacial")
+            assert painel.locator("#mapa-legenda").is_visible()
+            painel.locator("#mapa-modo").select_option("inpe")
+            mapa.locator("path[data-municipio='1300086']").focus()
+            assert "X rel." in painel.locator("#mapa-coordenadas").inner_text() or "E " in painel.locator("#mapa-coordenadas").inner_text()
+            painel.locator("#mes").focus()
+
             painel.goto((site / "index.html").as_uri() + "?municipio=1303403")
             assert painel.locator("#met-total").inner_text() == "247"
             assert painel.locator("#met-dias").inner_text() == "52"

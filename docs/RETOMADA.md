@@ -398,3 +398,11 @@ histórico inicial, não o estado atual de todas as tarefas.
 As próximas prioridades são operação/publicação automatizada,
 incerteza espacial e validação de novos produtos, mantendo a
 confiabilidade do catálogo. O deploy e CI remoto precisam confirmação.
+
+## Atualização de estado — Dia 6 (27/12/2026)
+
+O Dia 5 foi publicado pelo mantenedor. O Dia 6 prepara a cartografia de
+consulta e auditoria sem alterar os dados: navegação, escala, sondagem
+temporal, comparação INPE/IBGE e diferença assinada. O experimento MapLibre
+está isolado da produção e depende da malha georreferenciada e do pacote
+WebGL para execução real. Consulte [Dia 6](DIA_6.md).

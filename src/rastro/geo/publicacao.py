@@ -40,8 +40,8 @@ def _hash(bruto):
     return hashlib.sha256(bruto).hexdigest()
 
 
-def _index(catalogo, dados):
-    return _pagina(catalogo, mapa=dados)
+def _index(catalogo, dados, *, dia5=False):
+    return _pagina(catalogo, mapa=dados, dia5=dia5)
 
 
 def _index_anterior(catalogo):
@@ -56,11 +56,11 @@ def _index_anterior(catalogo):
     return resultado
 
 
-def _headers(*, anterior=False):
+def _headers(*, anterior=False, dia5=False):
     from ..caderno import _hash_csp
 
     return (
-        (_cabecalhos_anteriores() if anterior else _cabecalhos_cloudflare())
+        (_cabecalhos_anteriores() if anterior else _cabecalhos_cloudflare(dia5=dia5))
         .replace("script-src ", f"script-src 'sha256-{_hash_csp(MAP_JS)}' ", 1)
         .replace("style-src ", f"style-src 'sha256-{_hash_csp(MAP_CSS)}' ", 1)
     )
@@ -101,10 +101,10 @@ def _catalogo(portal, *, integrado=False):
     if integrado:
         if headers == _headers(anterior=True).encode():
             valido = index == _index_anterior(catalogo)
-        elif headers == _headers().encode():
+        elif headers in {_headers().encode(), _headers(dia5=True).encode()}:
             try:
                 dados = _json_estrito(_regular(portal, "mapa.json"))
-                valido = index == _index(catalogo, dados)
+                valido = index == _index(catalogo, dados, dia5=headers == _headers(dia5=True).encode())
             except (KeyError, TypeError, AttributeError) as erro:
                 raise ValueError("Geometria integrada incompatível") from erro
         else:
@@ -112,6 +112,8 @@ def _catalogo(portal, *, integrado=False):
     elif headers in {_cabecalhos_anteriores().encode(),
                      _cabecalhos_anteriores(legado=True).encode()}:
         valido = index == _pagina_anterior(catalogo)
+    elif headers in {_cabecalhos_cloudflare(dia5=True).encode(), _cabecalhos_cloudflare(dia5=True, legado=True).encode()}:
+        valido = index == _pagina(catalogo, dia5=True)
     else:
         valido = headers in {_cabecalhos_cloudflare().encode(),
                              _cabecalhos_cloudflare(legado=True).encode()} and index == _pagina(catalogo)
@@ -296,7 +298,7 @@ def _diagnosticos(diretorios, distancias, meses, meta_malha, ref):
     return por_mes
 
 
-def _geometria(malha, ref, celulas):
+def _simplificar_municipios(malha, ref):
     """Simplifica apenas a visualização; PIP e distâncias usam a malha original."""
     p = parquet_geo(Path(malha) / "municipios.parquet", 4674, TIPOS)
     tab = p.read(columns=["municipio_id", "nome", "geometry"], use_threads=False)
@@ -324,6 +326,11 @@ def _geometria(malha, ref, celulas):
     )
     if not np.isfinite(diferencas).all() or max(diferencas) > LIMITE_DIFERENCA:
         raise ValueError("Simplificação ultrapassa orçamento de diferença de área")
+    return codigos, originais, simplificados, diferencas
+
+
+def _geometria(malha, ref, celulas):
+    codigos, originais, simplificados, diferencas = _simplificar_municipios(malha, ref)
     wgs = pyproj.Transformer.from_crs(4326, 5880, always_xy=True)
     hexagonos = {}
     for c in sorted(celulas):
@@ -378,6 +385,7 @@ def _geometria(malha, ref, celulas):
             "max_diferenca_simetrica_relativa": float(max(diferencas)),
             "cobertura_valida": True,
             "escala_m_por_unidade": 1 / escala,
+            "origem_projetada": [float(xmin - 30 / escala), float(ymax + 30 / escala)],
             "versao_shapely": s.__version__,
             "versao_geos": s.geos_version_string,
             "versao_pyproj": pyproj.__version__,
@@ -517,6 +525,8 @@ def _validar_geometria(dados):
         or q["cobertura_valida"] is not True
         or q["crs_projecao"] != "EPSG:5880"
         or q["tolerancia_m"] != TOLERANCIA_M
+        or not _numero(q["escala_m_por_unidade"])
+        or q["escala_m_por_unidade"] <= 0
         or not _natural(q["vertices_original"])
         or not _natural(q["vertices_mapa"])
         or not 0 < q["vertices_mapa"] <= q["vertices_original"]
@@ -524,6 +534,12 @@ def _validar_geometria(dados):
         or not 0 <= q["max_diferenca_simetrica_relativa"] <= LIMITE_DIFERENCA
     ):
         raise ValueError("Metadados de geometria pública inválidos")
+    origem = q.get("origem_projetada")
+    if origem is not None and (
+        not isinstance(origem, list) or len(origem) != 2
+        or not all(_numero(v) for v in origem)
+    ):
+        raise ValueError("Origem projetada inválida")
     for c in dados["celulas"]:
         if not h3.is_valid_cell(c) or h3.get_resolution(c) != 6:
             raise ValueError("Célula pública inválida")

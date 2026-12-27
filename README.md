@@ -75,6 +75,14 @@ disponível. Consulte [decisões técnicas, pesquisa e validação](docs/DIA_5.m
 As fontes do painel são separadas em HTML/CSS/JavaScript, empacotadas no
 HTML final com CSP por hash e sem dependências de rede no navegador.
 
+## Cartografia investigativa (Dia 6)
+
+O painel agora inclui zoom, navegação por teclado, escala projetada reativa,
+sondagem temporal e comparação entre a classificação municipal do INPE e a
+atribuição espacial pela malha IBGE. O dado histórico é preservado, incluindo
+a limitação de coordenadas relativas no SVG original. O protótipo MapLibre
+fica isolado do site. Consulte [escopo, testes e próxima evolução](docs/DIA_6.md).
+
 ## Coletar, verificar e consultar
 
 O coletor usa um endereço mensal fixo do INPE, aceita apenas meses encerrados,
