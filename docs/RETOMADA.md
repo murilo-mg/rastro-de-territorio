@@ -1,5 +1,13 @@
 # Diagnóstico inicial e plano de evolução
 
+## Atualização em 27/12/2026 — Dia 5
+
+Atlas editorial com mapa municipal integrado, filtros sincronizados, série mensal,
+comparação de intervalos equivalentes, ranking corrigido e cadeia de evidências.
+Corrigido erro de função indefinida na API Worker. Fontes de frontend separadas
+e lint/testes JavaScript incluídos no CI. Ver [Dia 5](DIA_5.md), inclusive os
+limites de validação e próximos passos; não considerar deploy realizado.
+
 ## Atualização em 23/12/2026 — Dia 3
 
 Implementada a camada geo local opcional: malha oficial 2025 validada,

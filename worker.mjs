@@ -137,7 +137,7 @@ async function endpointApi(request, env) {
     }
     if (municipioId !== null && municipioId !== "sem_codigo"
         && (!/^13\d{5}$/.test(municipioId) || resolverMunicipio(catalogo, municipioId) === undefined)) {
-      return erro(404, "Código não consta da referência municipal");
+      return responder(request, { detail: "Código não consta da referência municipal" }, 404);
     }
     const quantidade = indiceMes(fim) - indiceMes(inicio) + 1;
     if (quantidade < 1) return responder(request, { detail: "O mês final precisa ser igual ou posterior ao inicial" }, 422);

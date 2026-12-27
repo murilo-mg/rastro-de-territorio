@@ -37,8 +37,17 @@ jobs:
       - name: Executar testes
         run: python -m unittest discover -s testes -p 'test_*.py' -v
 
-      - name: Testar API do Worker
-        run: node --test testes/worker.test.mjs testes/worker_publication.test.mjs
+      - name: Configurar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Analisar e testar o Worker e o modelo de investigação
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm run lint
+          npm test
 
       - name: Instalar Chromium headless
         run: python -m playwright install --with-deps --only-shell chromium

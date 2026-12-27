@@ -41,7 +41,8 @@ def conferir():
             assert pagina.locator("#mes").is_enabled()
             assert pagina.locator("#municipio").is_enabled()
             assert pagina.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            assert pagina.locator("#serie-diaria path").count() == 2
+            assert pagina.locator("#serie-mensal [data-mes]").count() == 2
+            assert pagina.locator("#diario-box").is_hidden()
             assert pagina.locator("#ranking li").count() >= 1
             assert pagina.locator("#hash-execucao").inner_text() != "—"
 
@@ -61,6 +62,7 @@ def conferir():
             assert pagina.locator("#municipio").input_value() == codigo
             assert pagina.locator("#resultados tr:visible .contagem").inner_text() == "2"
 
+            pagina.locator("#resultados tr:visible details summary").click()
             href = pagina.get_by_role("link", name="CSV municipal").first.get_attribute("href")
             assert (portal.parent / href).is_file()
             pagina.get_by_role("link", name="Abrir caderno de 2025-08").click()
@@ -82,8 +84,30 @@ def conferir():
             esperado = next(r for r in catalogo_site["resultados"] if r["mes"] == "2026-09")
             grupo = next((g for g in esperado["municipios"] if g["codigo"] == "1300086"), None)
             assert painel.locator("#met-total").inner_text() == f"{grupo['deteccoes'] if grupo else 0:,}".replace(",", ".")
-            assert painel.locator("#serie-diaria path").count() == 2
-            assert painel.locator("#ranking li").count() == 1
+            assert painel.locator("#diario-box").is_visible()
+            assert painel.locator("#serie-diaria .barra-tempo, #serie-diaria .zero").count() == 30
+            assert painel.locator("#mapa-atlas path.limite").count() == 62
+            painel.goto((site / "index.html").as_uri() + "?municipio=1303403")
+            assert painel.locator("#met-total").inner_text() == "247"
+            assert painel.locator("#met-dias").inner_text() == "52"
+            assert painel.locator("#ranking li.ativa .ranking-pos").inner_text() == "16."
+            assert painel.locator("#diario-box").is_hidden()
+            painel.locator("#intervalo summary").click()
+            painel.locator("#inicio").select_option("2026-09")
+            painel.locator("#fim").select_option("2026-11")
+            painel.locator("#aplicar-intervalo").click()
+            assert painel.locator("#met-total").inner_text() == "189"
+            assert "42" in painel.locator("#comparativo-ano").inner_text()
+            painel.locator("#comparacao summary").click()
+            painel.locator("#comparar").select_option("1300706")
+            assert painel.locator("#legenda-comparacao").is_visible()
+            painel.locator("#comparacao summary").click()
+            painel.locator("#serie-mensal [data-mes='2026-11']").focus()
+            painel.keyboard.press("Enter")
+            assert painel.locator("#mes").input_value() == "2026-11"
+            assert painel.locator("#met-total").inner_text() == "90"
+            painel.locator("#mes-anterior").click()
+            assert painel.locator("#mes").input_value() == "2026-10"
             assert painel.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert len(catalogo_site["resultados"]) >= 12
             painel.close()

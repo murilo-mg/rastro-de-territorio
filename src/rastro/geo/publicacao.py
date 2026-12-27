@@ -15,6 +15,8 @@ import shapely as s
 from ..caderno import FIXTURE_SHA256, _renderizar
 from ..exportacao import _csv_bytes
 from ..portal import LIMITE_MESES, LIMITE_PORTAL, _cabecalhos_cloudflare, _pagina
+from ..portal_legado import _cabecalhos_cloudflare as _cabecalhos_anteriores
+from ..portal_legado import _pagina as _pagina_anterior
 from ..resultado import _json_estrito, _ler_regular, verificar_resultado
 from ..territorio import carregar_referencia
 from .artefatos import canonico, identidade, parquet_geo, publicar
@@ -38,8 +40,12 @@ def _hash(bruto):
     return hashlib.sha256(bruto).hexdigest()
 
 
-def _index(catalogo):
-    base = _pagina(catalogo)
+def _index(catalogo, dados):
+    return _pagina(catalogo, mapa=dados)
+
+
+def _index_anterior(catalogo):
+    base = _pagina_anterior(catalogo)
     resultado = base.replace(
         b'</p></div>\n<div class="carimbo">',
         b"</p>" + LINK_MAPA.encode() + b'</div>\n<div class="carimbo">',
@@ -50,11 +56,11 @@ def _index(catalogo):
     return resultado
 
 
-def _headers():
+def _headers(*, anterior=False):
     from ..caderno import _hash_csp
 
     return (
-        _cabecalhos_cloudflare()
+        (_cabecalhos_anteriores() if anterior else _cabecalhos_cloudflare())
         .replace("script-src ", f"script-src 'sha256-{_hash_csp(MAP_JS)}' ", 1)
         .replace("style-src ", f"style-src 'sha256-{_hash_csp(MAP_CSS)}' ", 1)
     )
@@ -90,19 +96,26 @@ def _catalogo(portal, *, integrado=False):
         or not 0 < len(catalogo.get("resultados", [])) <= LIMITE_MESES
     ):
         raise ValueError("Catálogo incompatível")
-    headers_permitidos = (
-        {_headers().encode()}
-        if integrado
-        else {
-            _cabecalhos_cloudflare().encode(),
-            _cabecalhos_cloudflare(legado=True).encode(),
-        }
-    )
-    if (
-        _regular(portal, "index.html", LIMITE_PORTAL)
-        != (_index(catalogo) if integrado else _pagina(catalogo))
-        or _regular(portal, "_headers") not in headers_permitidos
-    ):
+    index = _regular(portal, "index.html", LIMITE_PORTAL)
+    headers = _regular(portal, "_headers")
+    if integrado:
+        if headers == _headers(anterior=True).encode():
+            valido = index == _index_anterior(catalogo)
+        elif headers == _headers().encode():
+            try:
+                dados = _json_estrito(_regular(portal, "mapa.json"))
+                valido = index == _index(catalogo, dados)
+            except (KeyError, TypeError, AttributeError) as erro:
+                raise ValueError("Geometria integrada incompatível") from erro
+        else:
+            valido = False
+    elif headers in {_cabecalhos_anteriores().encode(),
+                     _cabecalhos_anteriores(legado=True).encode()}:
+        valido = index == _pagina_anterior(catalogo)
+    else:
+        valido = headers in {_cabecalhos_cloudflare().encode(),
+                             _cabecalhos_cloudflare(legado=True).encode()} and index == _pagina(catalogo)
+    if not valido:
         raise ValueError("Index ou cabeçalhos não correspondem ao catálogo")
     meses = {}
     raiz = portal / "resultados"
@@ -136,6 +149,11 @@ def _catalogo(portal, *, integrado=False):
             ],
             "sintetico": e.snapshot_sha256 == FIXTURE_SHA256,
             "cobertura": "desconhecida",
+            "matriz_disponivel": "por_municipio_dia_utc" in e.agregacoes,
+            "municipios_diarios": [
+                {"codigo": g["municipio_id"], "valores": g["deteccoes_por_dia"]}
+                for g in e.agregacoes.get("por_municipio_dia_utc", [])
+            ],
         }
         if mes in meses or any(r.get(k) != v for k, v in esperado.items()):
             raise ValueError("Catálogo não corresponde à execução verificada")
@@ -461,13 +479,17 @@ def publicar_mapa(portal, malha, saida, *, diagnosticos=(), distancias=()):
     meta = {**corpo, "sha256": identidade(corpo)}
     with publicar(saida) as tmp:
         total = _copiar_portal(portal, tmp)
-        if total + len(bruto) + len(pagina) > LIMITE_PORTAL:
+        index = _index(catalogo, dados)
+        headers = _headers().encode()
+        manifesto = canonico(meta) + b"\n"
+        total += len(index) + len(headers) - (tmp / "index.html").stat().st_size - (tmp / "_headers").stat().st_size
+        if total + len(bruto) + len(pagina) + len(manifesto) > LIMITE_PORTAL:
             raise ValueError("Portal e mapa excedem o orçamento de publicação")
         (tmp / "mapa.json").write_bytes(bruto)
         (tmp / "mapa.html").write_bytes(pagina)
-        (tmp / "mapa-manifesto.json").write_bytes(canonico(meta) + b"\n")
-        (tmp / "index.html").write_bytes(_index(catalogo))
-        (tmp / "_headers").write_text(_headers(), encoding="utf-8")
+        (tmp / "mapa-manifesto.json").write_bytes(manifesto)
+        (tmp / "index.html").write_bytes(index)
+        (tmp / "_headers").write_bytes(headers)
         verificar_mapa(tmp)
     return meta
 

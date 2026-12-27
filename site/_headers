@@ -4,4 +4,4 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=()
   Cache-Control: public, max-age=300
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-NLHRslC3kULOm7kaNRuVCCsj3xPpCs1vvHPv1kcBCac=' 'sha256-C6MLuYX5kzZ5BXQCliWxs8+X5Q2yGWMvYKwshuAzMo0=' 'sha256-IklrDF5l3NNnKIeXnsKGzDYo+4WlmwEubipRdouCzBM='; style-src 'sha256-E1HkQ+W1BhuLHtC8RgvS592Z5gMIRZq4/WtV3wWSnSg=' 'sha256-5M/zX6MpPC+1EAe2ayH+cQoq3m9H+4QHbUYfQQ1zO6M=' 'sha256-YPPOdOf9XJI43hVkgU/jdP7dud51jwdZ0T/AHOT/r7g='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-NLHRslC3kULOm7kaNRuVCCsj3xPpCs1vvHPv1kcBCac=' 'sha256-9KFwIH5XH+iLrpuk2D4CHL7XD2tXPmpnLmDd++63tP8=' 'sha256-IklrDF5l3NNnKIeXnsKGzDYo+4WlmwEubipRdouCzBM='; style-src 'sha256-E1HkQ+W1BhuLHtC8RgvS592Z5gMIRZq4/WtV3wWSnSg=' 'sha256-2fR5q1OvTceCbRqEV0k8mayb6atPXZ0OPTB06jAd2qY=' 'sha256-YPPOdOf9XJI43hVkgU/jdP7dud51jwdZ0T/AHOT/r7g='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

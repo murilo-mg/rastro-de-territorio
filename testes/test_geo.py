@@ -374,6 +374,21 @@ class Integracao(unittest.TestCase):
             publicar_mapa(base, self.m, out)
         self.assertFalse(out.exists())
 
+    def test_mapa_recusa_matriz_diaria_adulterada(self):
+        import json
+        from rastro.geo.publicacao import publicar_mapa
+        from rastro.portal import _pagina
+
+        base, _, _ = self._portal_mapa()
+        c = json.loads((base / "catalogo.json").read_bytes())
+        c["resultados"][0]["municipios_diarios"][0]["valores"][0] += 1
+        (base / "catalogo.json").write_text(json.dumps(c))
+        (base / "index.html").write_bytes(_pagina(c))
+        out = self.p / "publicacao"
+        with self.assertRaisesRegex(ValueError, "execução verificada"):
+            publicar_mapa(base, self.m, out)
+        self.assertFalse(out.exists())
+
     def test_hash_zip_errado_e_cleanup(self):
         (self.p / "AM_Municipios_2025.zip").write_bytes(b"adulterado")
         with self.assertRaises(ValueError):

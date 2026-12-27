@@ -1,0 +1,14 @@
+{
+  "name": "rastro-de-territorio",
+  "private": true,
+  "scripts": {
+    "lint": "eslint src/rastro/frontend/*.js worker.mjs",
+    "test": "node --test testes/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5"
+  }
+}

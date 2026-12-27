@@ -66,6 +66,15 @@ Consulte [metodologia, evidências e reprodução](docs/DIA_4.md).
 rastro geo verificar mapa site
 ```
 
+## Atlas editorial (Dia 5)
+
+O [painel de investigação](site/index.html) sincroniza malha municipal, evolução
+mensal, comparação de territórios e períodos, reprodução temporal, ranking e
+cadeia de evidências. A página cartográfica detalhada do Dia 4 continua
+disponível. Consulte [decisões técnicas, pesquisa e validação](docs/DIA_5.md).
+As fontes do painel são separadas em HTML/CSS/JavaScript, empacotadas no
+HTML final com CSP por hash e sem dependências de rede no navegador.
+
 ## Coletar, verificar e consultar
 
 O coletor usa um endereço mensal fixo do INPE, aceita apenas meses encerrados,

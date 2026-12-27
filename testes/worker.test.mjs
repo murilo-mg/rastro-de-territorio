@@ -91,3 +91,11 @@ test("API rejeita escrita e não habilita CORS", async () => {
   assert.equal(head.status, 200);
   assert.equal(await head.text(), "");
 });
+
+test("série por código inválido responde 404 em vez de erro interno", async () => {
+  for (const codigo of ["9999999", "1399999", "invalido"]) {
+    const r = await consultar("/api/v1/serie?inicio=2025-08&fim=2025-10&municipio_id=" + codigo);
+    assert.equal(r.status, 404);
+    assert.equal((await r.json()).detail, "Código não consta da referência municipal");
+  }
+});

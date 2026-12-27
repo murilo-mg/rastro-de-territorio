@@ -141,7 +141,7 @@ class TestAtualizacao(unittest.TestCase):
         self.assertEqual(len(catalogo["resultados"][0]["municipios_diarios"][0]["valores"]), 31)
         for r in catalogo["resultados"]:
             verificar_resultado(entrada.parent / "resultados" / r["execucao_sha256"])
-        self.assertIn("Cobertura desconhecida", entrada.read_text())
+        self.assertIn("Cobertura observacional desconhecida", entrada.read_text())
         self.assertIn("Sintética", entrada.read_text())
         self.assertIn("id=\"serie-diaria\"", entrada.read_text())
         self.assertIn("id=\"ranking\"", entrada.read_text())
