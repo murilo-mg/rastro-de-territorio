@@ -136,7 +136,7 @@
       </div>
       <details class="metodo-sinais"><summary>Como interpretar os picos</summary>
         <p>Comparamos a contagem do dia com a mediana dos dias anteriores, inclusive antes do recorte. O MAD é a mediana das distâncias absolutas até essa mediana. Um escore modificado acima de 3,5 destaca um aumento para investigação.</p>
-        <p>A triagem se aplica ao estado e aos municípios reconhecidos. Exige dias consecutivos e MAD positivo. Suspendemos o cálculo quando o dia ou sua referência inclui um aviso de imageamento do Aqua. A cobertura efetiva é desconhecida. A estação seca também pode elevar os registros. O escore não estima risco ou significância estatística.</p>
+        <p>A triagem se aplica ao estado e aos municípios reconhecidos. Exige dias consecutivos e MAD positivo. Suspendemos o cálculo quando o dia ou sua referência inclui um aviso de imageamento do Aqua. A cobertura efetiva é desconhecida. A estação seca também pode elevar os registros. O escore não estima risco ou significância estatística. <a href="#investigacao-avancada">Comparar as três janelas</a>.</p>
       </details>
     </article>
     <article class="painel">
@@ -151,6 +151,61 @@
         <details class="metodo-sinais" id="h3-exemplos"><summary>Até oito células com mais meses de registro</summary><ol id="h3-lista"></ol></details>
       </div>
       <p class="nota">Uma célula pode atravessar divisas. Os meses podem ser alternados. A recorrência não indica continuidade do fogo, área queimada ou número de incêndios.</p>
+    </article>
+  </section>
+  <section id="investigacao-avancada" class="atlas-grid investigacao-avancada" aria-label="Sensibilidade e divergências" hidden>
+    <article class="painel">
+      <div class="painel-topo"><div><h2>Sensibilidade temporal</h2><p id="sensibilidade-recorte"></p></div></div>
+      <div class="contexto-semanal">
+        <h3>Contexto semanal</h3>
+        <p id="semanas-resumo" class="nota"></p>
+        <details class="metodo-sinais" id="semanas-box"><summary>Consultar semanas completas (UTC)</summary>
+          <div class="tabela-scroll tabela-investigacao" tabindex="0" aria-label="Contagens semanais completas">
+            <table><caption>Segunda a domingo. Avisos de imageamento destacados sem imputação.</caption>
+              <thead><tr><th scope="col">Semana UTC</th><th scope="col">Registros</th><th scope="col">Avisos</th></tr></thead>
+              <tbody id="semanas-lista"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <p id="sensibilidade-resumo" class="chamada" role="status"></p>
+      <dl class="metricas-investigacao">
+        <div><dt>Picos nas três janelas</dt><dd id="sensibilidade-todas">—</dd></div>
+        <div><dt>Dependem da janela</dt><dd id="sensibilidade-variaveis">—</dd></div>
+        <div><dt>Avaliação incompleta</dt><dd id="sensibilidade-incompletas">—</dd></div>
+      </dl>
+      <p id="sensibilidade-nota" class="nota"></p>
+      <details id="sensibilidade-box" class="metodo-sinais"><summary>Comparar os dias destacados</summary>
+        <div class="tabela-scroll tabela-investigacao" tabindex="0" aria-label="Comparação das janelas de referência">
+          <table><caption>Escore por janela em dias anteriores. Selecione a data para abrir o mês.</caption>
+            <thead><tr><th scope="col">Data UTC</th><th scope="col">Registros</th><th scope="col">14 dias</th><th scope="col">28 dias</th><th scope="col">42 dias</th></tr></thead>
+            <tbody id="sensibilidade-lista"></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="nota">Uma data pode ser destacada em menos janelas porque o histórico não permite o cálculo. As três referências usam dados sobrepostos. O INPE recomenda agregações semanais ou mensais para atenuar oscilações diárias. A concordância não é validação independente nem probabilidade de incêndio.</p>
+    </article>
+    <article class="painel">
+      <div class="painel-topo"><div><h2>Divergências territoriais</h2><p id="divergencias-recorte"></p></div></div>
+      <p class="chamada" id="divergencias-resumo" role="status"></p>
+      <div id="divergencias-dados" hidden>
+        <div id="divergencias-distancias" hidden>
+          <label for="raio-investigacao">Distância exploratória à divisa</label>
+          <select id="raio-investigacao"><option value="250">250 m</option><option value="500">500 m</option><option value="1000" selected>1 km</option><option value="2000">2 km</option><option value="3000">3 km</option></select>
+          <meter id="divergencias-ate" min="0" max="1" value="0" aria-label="Fração de divergências até a distância escolhida"></meter>
+          <p class="nota" id="divergencias-raio" role="status"></p>
+        </div>
+        <p class="nota" id="divergencias-nota"></p>
+        <details class="metodo-sinais" id="pares-box"><summary>Consultar pares INPE → malha IBGE</summary>
+          <div class="tabela-scroll tabela-investigacao" tabindex="0" aria-label="Pares de classificação municipal">
+            <table><caption>Classificação original e município que contém a coordenada.</caption>
+              <thead><tr><th scope="col">INPE</th><th scope="col">Malha IBGE</th><th scope="col">Registros</th></tr></thead>
+              <tbody id="pares-lista"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <p class="nota">Distância planar à divisa mais próxima em EPSG:5880. Uma divergência não comprova erro do sensor ou da fonte. Os pares não representam deslocamentos do fogo. Nenhuma classificação é substituída.</p>
     </article>
   </section>
   <section class="painel ranking-panel" aria-labelledby="ranking-titulo">

@@ -227,3 +227,25 @@ footer strong{color:var(--ink);font-family:Georgia,serif;font-size:16px;font-wei
 #h3-lista li{margin-top:9px}
 #serie-diaria .dia-pico{fill:var(--accent)}
 @media(max-width:640px){.lista-picos.tabela-scroll{max-height:320px}.lista-picos thead{position:absolute}.lista-picos th,.lista-picos td{padding:1px 4px;align-items:center}.lista-picos th:before,.lista-picos td:before{flex-basis:37%}}
+
+.investigacao-avancada{margin-top:20px;align-items:stretch}
+.investigacao-avancada .painel{min-width:0}
+.contexto-semanal{margin:12px 0;padding:10px 12px;background:#edf0e9;border:1px solid var(--line);border-radius:4px}
+.contexto-semanal .nota{margin-top:5px}
+.contexto-semanal .metodo-sinais{margin-top:8px;padding-top:8px}
+.investigacao-avancada .chamada{font-size:16px;font-weight:650;line-height:1.4;color:var(--forest);margin:12px 0}
+.metricas-investigacao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.metricas-investigacao>div{padding:10px 8px;border:1px solid var(--line);border-radius:4px}
+.metricas-investigacao dt{font-size:12px;color:var(--muted);line-height:1.25}
+.metricas-investigacao dd{margin:4px 0 0;font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
+.tabela-investigacao{max-height:340px;overscroll-behavior:contain;margin-top:10px}
+.tabela-investigacao:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.tabela-investigacao td,.tabela-investigacao th{font-size:12px;padding:6px;overflow-wrap:anywhere}
+.tabela-investigacao button{min-height:32px;padding:3px 4px;text-decoration:underline;text-underline-offset:3px}
+.tabela-investigacao .escore-pico{color:#793b25;background:var(--accent-light);font-weight:650}
+#divergencias-distancias label{display:block;font-size:13px;margin:10px 0 4px}
+#divergencias-ate{display:block;width:100%;height:20px;margin-top:12px;accent-color:#a14e30}
+#divergencias-ate::-webkit-meter-bar{border:0;background:#d7ded4;border-radius:3px}
+#divergencias-ate::-webkit-meter-optimum-value{background:#a14e30}
+#divergencias-ate::-moz-meter-bar{background:#a14e30}
+@media(max-width:640px){.metricas-investigacao{gap:4px}.metricas-investigacao>div{padding:8px 5px}.metricas-investigacao dt{font-size:11px}.metricas-investigacao dd{font-size:22px}.tabela-investigacao td,.tabela-investigacao th{padding:4px}.tabela-investigacao td::before,.tabela-investigacao th::before{flex-basis:34%}}

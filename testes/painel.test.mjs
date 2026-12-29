@@ -105,6 +105,9 @@ test("index publicado incorpora exatamente os dados e a geometria pública", () 
     assert.deepEqual(p.diagnostico.espaciais, origem.espaciais);
     assert.equal(p.diagnostico.sem_atribuicao, origem.sem_atribuicao);
     assert.equal(p.diagnostico.sha256, origem.sha256);
+    assert.deepEqual(p.diagnostico.comparacao, origem.comparacao);
+    assert.deepEqual(p.diagnostico.pares_divergentes, origem.pares_divergentes);
+    assert.deepEqual(p.diagnostico.distancias, origem.distancias);
   }
   assert.ok(Buffer.byteLength(html) < 1024 * 1024);
 });
@@ -137,7 +140,7 @@ test("integração do controlador: eventos e nós DOM (simulação, não layout 
   const document = {getElementById: id => ids.get(id), createElement: t => new No(t),
     createElementNS: (_, t) => new No(t), querySelectorAll: () => rows, addEventListener() {}};
   let url, tick;
-  runInNewContext(ler("../src/rastro/frontend/modelo.js")+"\n;\n"+ler("../src/rastro/frontend/cartografia.js")+"\n;\n"+ler("../src/rastro/frontend/sinais.js")+"\n;\n"+ler("../src/rastro/frontend/painel.js"), {
+  runInNewContext(ler("../src/rastro/frontend/modelo.js")+"\n;\n"+ler("../src/rastro/frontend/cartografia.js")+"\n;\n"+ler("../src/rastro/frontend/sinais.js")+"\n;\n"+ler("../src/rastro/frontend/investigacao.js")+"\n;\n"+ler("../src/rastro/frontend/painel.js"), {
     document, URLSearchParams, location:{search:"?municipio=1303403",pathname:"/index.html",hash:""},
     history:{replaceState: (_,__,v) => {url=v;}},
     setInterval: fn => {tick=fn; return 1;}, clearInterval: () => {tick=null;}, requestAnimationFrame: fn => {fn(); return 1;}, cancelAnimationFrame: () => {},
@@ -189,6 +192,12 @@ test("integração do controlador: eventos e nós DOM (simulação, não layout 
   ids.get("municipio").dispatch("change","");
   ids.get("mes").dispatch("change","");
   assert.match(ids.get("sinais-resumo").textContent,/16 picos em 226/);
+  assert.equal(ids.get("sensibilidade-todas").textContent,"9");
+  assert.match(ids.get("divergencias-resumo").textContent,/121 divergências/);
+  assert.equal(ids.get("divergencias-distancias").hidden,false);
+  ids.get("raio-investigacao").dispatch("change","3000");
+  assert.match(url,/raio=3000/);
+  assert.match(ids.get("divergencias-raio").textContent,/3.000 m/);
   assert.equal(ids.get("picos-lista").children.length,16);
   assert.match(ids.get("h3-resumo").textContent,/1.461 de 3.041/);
   assert.equal(ids.get("h3-mapa").children.length,2);

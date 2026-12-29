@@ -132,6 +132,26 @@ def conferir():
             assert len(catalogo_site["resultados"]) >= 12
             painel.goto((site / "index.html").as_uri() + "#sinais")
             assert "16 picos em 226" in painel.locator("#sinais-resumo").inner_text()
+            assert "69 semanas completas" in painel.locator("#semanas-resumo").inner_text()
+            assert painel.locator("#sensibilidade-todas").inner_text() == "9"
+            assert painel.locator("#sensibilidade-variaveis").inner_text() == "12"
+            assert painel.locator("#sensibilidade-incompletas").inner_text() == "11"
+            assert "121 divergências" in painel.locator("#divergencias-resumo").inner_text()
+            assert "62 até 1.000 m" in painel.locator("#divergencias-raio").inner_text()
+            painel.locator("#raio-investigacao").select_option("3000")
+            assert "99 até 3.000 m" in painel.locator("#divergencias-raio").inner_text()
+            assert painel.locator("#divergencias-ate").get_attribute("value") == "99"
+            painel.locator("#sensibilidade-box summary").click()
+            assert painel.locator("#sensibilidade-lista tr:visible").count() == 32
+            painel.locator("#semanas-box summary").click()
+            assert painel.locator("#semanas-lista tr:visible").count() == 69
+            painel.locator("#pares-box summary").click()
+            assert painel.locator("#pares-lista tr:visible").count() > 0
+            assert painel.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            painel.locator("#municipio").select_option("1303403")
+            assert painel.locator("#divergencias-distancias").is_hidden()
+            painel.locator("#municipio").select_option("")
+            assert "raio=3000" in painel.url
             assert "1.461 de 3.041" in painel.locator("#h3-resumo").inner_text()
             painel.locator("#minimo-h3").select_option("5")
             assert "89 de 3.041" in painel.locator("#h3-resumo").inner_text()
@@ -140,11 +160,21 @@ def conferir():
             painel.reload()
             assert painel.locator("#janela-sinais").input_value() == "14"
             assert painel.locator("#minimo-h3").input_value() == "5"
+            assert painel.locator("#raio-investigacao").input_value() == "3000"
             assert painel.evaluate("document.documentElement.scrollWidth <= innerWidth")
             painel.locator("#picos-lista button").first.press("Enter")
             assert painel.locator("#mes").input_value() == "2026-11"
             assert painel.locator("#serie-diaria .dia-pico").count() > 0
             assert painel.locator("#h3-visual").is_hidden()
+            painel.goto((site / "index.html").as_uri() + "?janela=42#investigacao-avancada")
+            painel.locator("#sensibilidade-box summary").click()
+            painel.locator("#sensibilidade-lista button").first.press("Enter")
+            assert painel.locator("#serie-diaria .dia-pico").count() > 0
+            assert painel.locator("#serie-diaria").evaluate("el => document.activeElement === el")
+            painel.set_viewport_size({"width": 1280, "height": 850})
+            painel.goto((site / "index.html").as_uri() + "#investigacao-avancada")
+            assert painel.locator("#sensibilidade-todas").inner_text() == "9"
+            assert painel.evaluate("document.documentElement.scrollWidth <= innerWidth")
             painel.close()
             navegador.close()
         assert not erros, f"Erros JavaScript: {erros}"

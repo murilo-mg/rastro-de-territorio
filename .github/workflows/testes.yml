@@ -41,6 +41,8 @@ jobs:
         run: |
           python scripts/conferir_sinais.py > "$RUNNER_TEMP/sinais.json"
           diff -u docs/evidencias/dia7.json "$RUNNER_TEMP/sinais.json"
+          python scripts/conferir_investigacao.py > "$RUNNER_TEMP/investigacao.json"
+          diff -u docs/evidencias/dia8.json "$RUNNER_TEMP/investigacao.json"
 
       - name: Configurar Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

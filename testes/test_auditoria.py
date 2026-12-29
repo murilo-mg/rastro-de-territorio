@@ -8,6 +8,8 @@ from pathlib import Path
 
 from rastro.auditoria import _pendencias, auditar
 from rastro.geo.conferencia import _headers, _index, conferir_conteudo
+from rastro.geo.formato import canonico, identidade
+from rastro.geo.mapa_html import renderizar
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 HOJE = datetime(2026, 12, 28, tzinfo=timezone.utc)
@@ -93,3 +95,51 @@ class TestAuditoria(unittest.TestCase):
         (site / "index.html").write_bytes(_index(c, mapa, dia5=True))
         (site / "_headers").write_text(_headers(dia5=True))
         conferir_conteudo(site)
+
+
+    def test_compatibilidade_dia7_e_csp(self):
+        site = self.pasta / "site"
+        shutil.copytree(SITE, site)
+        catalogo = json.loads((site / "catalogo.json").read_bytes())
+        mapa = json.loads((site / "mapa.json").read_bytes())
+        pagina, headers = _index(catalogo, mapa, dia7=True), _headers(dia7=True).encode()
+        self.assertEqual(sha256(pagina).hexdigest(), "1f265596ab345640d82bbed7b3fcfe70d27868448d188153451ddf31d91d95c8")
+        self.assertEqual(sha256(headers).hexdigest(), "f2694037e56ef90154822aff8f7b7393bf80e6041c96f0584a512f1b4b9d5c87")
+        (site / "index.html").write_bytes(pagina)
+        with self.assertRaisesRegex(ValueError, "Index ou cabeçalhos"):
+            conferir_conteudo(site)
+        (site / "_headers").write_bytes(headers)
+        conferir_conteudo(site)
+
+    def test_verifica_pares_apesar_de_hashes_regenerados(self):
+        site = self.pasta / "site"
+        shutil.copytree(SITE, site)
+        catalogo = json.loads((site / "catalogo.json").read_bytes())
+        original = (site / "mapa.json").read_bytes()
+        manifesto = json.loads((site / "mapa-manifesto.json").read_bytes())
+        for caso in ("duplicado", "origem", "categoria"):
+            with self.subTest(caso=caso):
+                mapa = json.loads(original)
+                diag = mapa["periodos"][0]["diagnostico"]
+                if caso == "duplicado":
+                    a, b, n = diag["pares_divergentes"][0]
+                    self.assertGreater(n, 1)
+                    diag["pares_divergentes"][0] = [a, b, n - 1]
+                    diag["pares_divergentes"].append([a, b, 1])
+                elif caso == "origem":
+                    # O par continua entre municípios conhecidos e conserva o total,
+                    # mas a nova origem não tem registros informados nesse mês.
+                    p = mapa["periodos"][0]
+                    a, b, n = diag["pares_divergentes"][0]
+                    zero = next(c for c, v in p["inpe"].items() if v == 0 and c != b)
+                    diag["pares_divergentes"][0] = [zero, b, n]
+                else:
+                    diag["comparacao"]["outra"] = 0
+                for nome, bruto in {"mapa.json": canonico(mapa)+b"\n", "mapa.html": renderizar(mapa)}.items():
+                    (site / nome).write_bytes(bruto)
+                    manifesto["arquivos"][nome] = {"sha256": sha256(bruto).hexdigest(), "bytes": len(bruto)}
+                manifesto["sha256"] = identidade({k:v for k,v in manifesto.items() if k != "sha256"})
+                (site / "mapa-manifesto.json").write_bytes(canonico(manifesto)+b"\n")
+                (site / "index.html").write_bytes(_index(catalogo, mapa))
+                with self.assertRaisesRegex(ValueError, "Somas espaciais|Pares territoriais"):
+                    conferir_conteudo(site)

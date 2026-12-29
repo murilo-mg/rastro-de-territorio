@@ -92,6 +92,13 @@ Use `rastro auditar site` para conferir a publicação sem rede. O
 [relatório do Dia 7](docs/DIA_7.md) detalha a pesquisa, a reprodução,
 a restauração e o experimento óptico separado.
 
+## Sensibilidade e divergências territoriais (Dia 8)
+
+Abaixo de **Padrões**, consulte semanas completas, compare os dias
+destacados nas três referências anteriores e examine os pares INPE/IBGE
+e as distâncias exploratórias à divisa. As contagens e atribuições
+originais são preservadas. Veja [pesquisa, metodologia e evidências](docs/DIA_8.md).
+
 ## Coletar, verificar e consultar
 
 O coletor usa um endereço mensal fixo do INPE, aceita apenas meses encerrados,

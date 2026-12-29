@@ -415,3 +415,12 @@ no Worker, auditoria e recuperação do site. Os 16 manifestos foram reproduzido
 a partir dos snapshots locais. Pendem a execução do CI desta revisão, o teste
 visual em navegador, a malha original para o experimento WebGL e a validação
 óptica em cenas reais. Consulte [Dia 7](DIA_7.md).
+
+
+## Atualização de estado — Dia 8 (29/12/2026)
+
+A validação remota do Dia 7 passou no commit e6a36b8. O Dia 8 adiciona
+contexto semanal, comparação de sensibilidade dos picos e investigação
+das divergências com raios cumulativos. A publicação estática preserva
+todos os dados e o formato do catálogo. Consulte [Dia 8](DIA_8.md).
+A validação do novo CI, Chromium e geo completo continua necessária.

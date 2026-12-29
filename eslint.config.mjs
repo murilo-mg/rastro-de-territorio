@@ -13,8 +13,9 @@ export default [
   },
   {
     files: ["src/rastro/frontend/painel.js"],
-    languageOptions: { globals: { RastroModelo: "readonly", RastroCartografia: "readonly", RastroSinais: "readonly", requestAnimationFrame: "readonly", cancelAnimationFrame: "readonly", ResizeObserver: "readonly" } },
+    languageOptions: { globals: { RastroModelo: "readonly", RastroCartografia: "readonly", RastroSinais: "readonly", RastroInvestigacao: "readonly", requestAnimationFrame: "readonly", cancelAnimationFrame: "readonly", ResizeObserver: "readonly" } },
   },
+  { files: ["src/rastro/frontend/investigacao.js"], languageOptions: { globals: { RastroModelo: "readonly", RastroSinais: "readonly" } } },
   { files: ["src/rastro/frontend/sinais.js"], languageOptions: { globals: { RastroModelo: "readonly" } } },
   {
     files: ["worker.mjs"],

@@ -29,13 +29,14 @@ def _fontes(pasta, scripts):
     )
 
 
-PORTAL_CSS, JS, PAGINA = _fontes(_FRONTEND, ("modelo.js", "cartografia.js", "sinais.js", "painel.js"))
+PORTAL_CSS, JS, PAGINA = _fontes(_FRONTEND, ("modelo.js", "cartografia.js", "sinais.js", "investigacao.js", "painel.js"))
+CSS_DIA7, JS_DIA7, PAGINA_DIA7 = _fontes(_FRONTEND / "dia7", ("modelo.js", "cartografia.js", "sinais.js", "painel.js"))
 CSS_DIA6, JS_DIA6, PAGINA_DIA6 = _fontes(_FRONTEND / "dia6", ("modelo.js", "cartografia.js", "painel.js"))
 CSS_DIA5, JS_DIA5, PAGINA_DIA5 = _fontes(_FRONTEND / "dia5", ("modelo.js", "painel.js"))
 
 
-def _cabecalhos_cloudflare(*, legado=False, dia5=False, dia6=False):
-    js, css = (JS_DIA5, CSS_DIA5) if dia5 else (JS_DIA6, CSS_DIA6) if dia6 else (JS, PORTAL_CSS)
+def _cabecalhos_cloudflare(*, legado=False, dia5=False, dia6=False, dia7=False):
+    js, css = (JS_DIA5, CSS_DIA5) if dia5 else (JS_DIA6, CSS_DIA6) if dia6 else (JS_DIA7, CSS_DIA7) if dia7 else (JS, PORTAL_CSS)
     script_caderno = "" if legado else f" 'sha256-{_hash_csp(CADERNO_JS)}'"
     estilo_caderno = "" if legado else f" 'sha256-{_hash_csp(CSS)}'"
     csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(js)}'{script_caderno}; "
@@ -62,7 +63,7 @@ def _json_html(objeto):
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
 
 
-def _mapa_resumido(mapa, *, dia5=False, dia6=False):
+def _mapa_resumido(mapa, *, dia5=False, dia6=False, dia7=False):
     if mapa is None:
         return None
     # Somente a malha de apresentação já pública; sem pontos e sem novos dados privados.
@@ -91,11 +92,16 @@ def _mapa_resumido(mapa, *, dia5=False, dia6=False):
             for p, origem in zip(dados["periodos_espaciais"], mapa["periodos"], strict=True):
                 if p["diagnostico"] is not None:
                     p["diagnostico"]["h3"] = origem["diagnostico"]["h3"]
+                    if not dia7:
+                        d = origem["diagnostico"]
+                        p["diagnostico"]["comparacao"] = d["comparacao"]
+                        p["diagnostico"]["pares_divergentes"] = d["pares_divergentes"]
+                        p["diagnostico"]["distancias"] = d["distancias"]
     return dados
 
 
-def _pagina(catalogo, *, mapa=None, dia5=False, dia6=False):
-    css, js, pagina = (CSS_DIA5, JS_DIA5, PAGINA_DIA5) if dia5 else (CSS_DIA6, JS_DIA6, PAGINA_DIA6) if dia6 else (PORTAL_CSS, JS, PAGINA)
+def _pagina(catalogo, *, mapa=None, dia5=False, dia6=False, dia7=False):
+    css, js, pagina = (CSS_DIA5, JS_DIA5, PAGINA_DIA5) if dia5 else (CSS_DIA6, JS_DIA6, PAGINA_DIA6) if dia6 else (CSS_DIA7, JS_DIA7, PAGINA_DIA7) if dia7 else (PORTAL_CSS, JS, PAGINA)
     resultados = catalogo["resultados"]
     opcoes = "".join(
         f'<option value="{r["mes"]}">{_mes_legivel(r["mes"])}</option>'
@@ -146,7 +152,7 @@ def _pagina(catalogo, *, mapa=None, dia5=False, dia6=False):
                  if mapa is not None else "")
     return pagina.substitute(
         css=css, js=js, csp=html.escape(csp, quote=True),
-        dados=_json_html(catalogo), dados_mapa=_json_html(_mapa_resumido(mapa, dia5=dia5, dia6=dia6)),
+        dados=_json_html(catalogo), dados_mapa=_json_html(_mapa_resumido(mapa, dia5=dia5, dia6=dia6, dia7=dia7)),
         n_meses="1 mês disponível" if len(resultados) == 1 else f"{len(resultados)} meses disponíveis", meses=opcoes, municipios=selecao,
         linhas="".join(linhas), link_mapa=link_mapa,
         periodo=(_mes_legivel(resultados[0]["mes"]) if len(resultados) == 1 else

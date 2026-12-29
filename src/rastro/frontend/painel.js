@@ -54,6 +54,7 @@
     }
     if (janela !== 28) q.set("janela", String(janela));
     if (minimo !== 2) q.set("minimo", String(minimo));
+    if (raioInvestigacao !== 1000) q.set("raio", String(raioInvestigacao));
     if (estado.codigo) q.set("municipio", estado.codigo);
     if (estado.comparar) q.set("comparar", estado.comparar);
     try { history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "") + location.hash); }
@@ -207,6 +208,101 @@
     texto("h3-recorte", "Amazonas · " + intervalo + " · resolução 6");
     celulas = RastroSinais.recorrencia(mapa, resumo, estado.codigo);
     mostrarGrade();
+  }
+
+  let raioInvestigacao = 1000, dadosDivergencias = null;
+  const I = RastroInvestigacao;
+  const rotulosExclusao = {historico:"histórico insuficiente", dados:"dados indisponíveis",
+    aviso:"aviso de imageamento", constante:"MAD zero"};
+  function celulaTexto(tr, label, value, cabecalho = false) {
+    const td = document.createElement(cabecalho ? "th" : "td");
+    if (cabecalho) td.scope = "row";
+    td.dataset.label = label; td.textContent = value; tr.append(td);
+    return td;
+  }
+
+  function sensibilidade() {
+    const s = I.sensibilidade(catalogo, estado);
+    const w = I.semanas(catalogo,estado);
+    texto("semanas-resumo",M.numero(w.completas.length)+" semanas completas · "+
+      M.numero(w.completas.filter(x=>x.avisos).length)+" com aviso · "+
+      M.numero(w.parciais+w.invalidas)+" semanas com dados parciais ou incompatíveis excluídas."+
+      (resumo.lacunas?" Semanas inteiramente ausentes também ficam fora.":""));
+    visivel("semanas-box",w.completas.length>0);
+    $("semanas-lista").replaceChildren();
+    for (const v of [...w.completas].reverse()) {
+      const tr = document.createElement("tr");
+      celulaTexto(tr,"Semana UTC",v.inicio.split("-").reverse().join("/")+" a "+v.fim.split("-").reverse().join("/"),true);
+      celulaTexto(tr,"Registros",M.numero(v.n));
+      celulaTexto(tr,"Avisos",v.avisos?M.numero(v.avisos)+" dia(s)":"Nenhum listado");
+      $("semanas-lista").append(tr);
+    }
+    texto("sensibilidade-recorte", nome(estado.codigo) + " · " + M.intervaloLegivel(estado.inicio, estado.fim));
+    texto("sensibilidade-resumo", M.numero(s.candidatos.length) + " dias destacados em pelo menos uma janela");
+    texto("sensibilidade-todas", M.numero(s.emTodas));
+    texto("sensibilidade-variaveis", M.numero(s.variaveis));
+    texto("sensibilidade-incompletas", M.numero(s.incompletos));
+    texto("sensibilidade-nota", M.numero(s.avaliadosEmTodas) + " de " + M.numero(s.dias) +
+      " dias publicados puderam ser avaliados nas três referências." + (resumo.lacunas ? " Meses ausentes não foram imputados." : ""));
+    visivel("sensibilidade-box", s.candidatos.length > 0);
+    const lista = $("sensibilidade-lista");
+    lista.replaceChildren();
+    for (const d of s.candidatos) {
+      const tr = document.createElement("tr"), th = celulaTexto(tr,"Data UTC","",true);
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = d.data.split("-").reverse().join("/");
+      b.addEventListener("click", () => {
+        const atual = I.JANELAS.indexOf(janela);
+        if (!d.valores[atual]?.pico) janela = I.JANELAS[d.valores.findIndex(v=>v.pico)];
+        $("janela-sinais").value = String(janela);
+        escolher(d.data.slice(0,7));
+        $("serie-diaria").focus();
+      });
+      th.append(b);
+      celulaTexto(tr,"Registros",M.numero(d.n));
+      d.valores.forEach((v,i) => {
+        const td = celulaTexto(tr,I.JANELAS[i]+" dias",v.motivo
+          ? "Sem escore (" + rotulosExclusao[v.motivo] + ")" : decimal.format(v.z)+(v.pico?" · pico":""));
+        if (v.pico) td.className = "escore-pico";
+      });
+      lista.append(tr);
+    }
+  }
+
+  function mostrarDistancias() {
+    const d = dadosDivergencias?.distancias?.find(v=>v.raio===raioInvestigacao);
+    visivel("divergencias-distancias", !!d);
+    if (!d) return;
+    const total = d.ate+d.acima;
+    $("divergencias-ate").setAttribute("max", String(total || 1));
+    $("divergencias-ate").setAttribute("value", String(d.ate));
+    visivel("divergencias-ate",total>0);
+    texto("divergencias-raio", M.numero(d.ate)+" até "+M.numero(d.raio)+" m · "+M.numero(d.acima)+
+      " acima · "+M.numero(total)+" divergências."+(total?"":" Sem divergências no período."));
+  }
+
+  function divergencias() {
+    const d = dadosDivergencias = I.espacial(catalogo, mapa, resumo, estado.codigo);
+    texto("divergencias-recorte", nome(estado.codigo) + " · " + M.intervaloLegivel(estado.inicio, estado.fim));
+    visivel("divergencias-dados", !d.motivo);
+    $("pares-lista").replaceChildren();
+    if (d.motivo) { texto("divergencias-resumo",d.motivo); mostrarDistancias(); return; }
+    texto("divergencias-resumo", estado.codigo
+      ? M.numero(d.saidas)+" saída(s) da classificação INPE · "+M.numero(d.entradas)+" entrada(s) na malha"
+      : M.numero(d.divergencias)+" divergências · "+M.numero(d.correspondencias)+" correspondências");
+    texto("divergencias-nota", estado.codigo
+      ? "Pares que envolvem o município selecionado. As distâncias agregadas estão disponíveis apenas para o estado."
+      : M.numero(d.naoComparaveis)+" registro(s) não comparável(is). Distâncias publicadas em "+d.comDistancias+
+        " de "+d.meses+" meses."+(d.distancias?"":" A comparação por raio exige o período completo."));
+    visivel("pares-box",d.pares.length>0);
+    for (const p of d.pares) {
+      const tr = document.createElement("tr");
+      celulaTexto(tr,"INPE",nome(p.a),true);
+      celulaTexto(tr,"Malha IBGE",nome(p.b));
+      celulaTexto(tr,"Registros",M.numero(p.n));
+      $("pares-lista").append(tr);
+    }
+    mostrarDistancias();
   }
 
   function mostrarGrade() {
@@ -552,13 +648,17 @@
   function render() {
     previa = null;
     resumo = M.resumo(catalogo, estado);
-    espelhar(); metricas(); grafico(); sinais(); diario(); cartografia(); ranking(); evidencia();
+    espelhar(); metricas(); grafico(); sinais(); sensibilidade(); divergencias(); diario(); cartografia(); ranking(); evidencia();
     document.querySelectorAll("#resultados tr").forEach(tr => { tr.hidden = tr.dataset.mes < estado.inicio || tr.dataset.mes > estado.fim; });
     atualizarURL();
   }
 
   controles.forEach(id => { $(id).disabled = false; });
   visivel("link-sinais", true);
+  visivel("investigacao-avancada", true);
+  $("raio-investigacao").addEventListener("change", e => {
+    parar(); raioInvestigacao = Number(e.target.value); mostrarDistancias(); atualizarURL();
+  });
   $("janela-sinais").addEventListener("change", e => {
     parar(); janela = Number(e.target.value); sinais(); diario(); atualizarURL();
   });
@@ -570,6 +670,8 @@
   if (["3","5"].includes(opcoes.get("minimo"))) minimo = Number(opcoes.get("minimo"));
   $("janela-sinais").value = String(janela);
   $("minimo-h3").value = String(minimo);
+  if (I.RAIOS.map(String).includes(opcoes.get("raio"))) raioInvestigacao = Number(opcoes.get("raio"));
+  $("raio-investigacao").value = String(raioInvestigacao);
   prepararMapa();
   $("municipio").addEventListener("change", e => territorio(e.target.value));
   $("comparar").addEventListener("change", e => { parar(); estado.comparar = e.target.value !== estado.codigo ? e.target.value : ""; render(); });

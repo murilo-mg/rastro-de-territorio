@@ -24,8 +24,8 @@ def _hash(bruto):
     return hashlib.sha256(bruto).hexdigest()
 
 
-def _index(catalogo, dados, *, dia5=False, dia6=False):
-    return _pagina(catalogo, mapa=dados, dia5=dia5, dia6=dia6)
+def _index(catalogo, dados, *, dia5=False, dia6=False, dia7=False):
+    return _pagina(catalogo, mapa=dados, dia5=dia5, dia6=dia6, dia7=dia7)
 
 
 def _index_anterior(catalogo):
@@ -40,14 +40,14 @@ def _index_anterior(catalogo):
     return resultado
 
 
-def _headers(*, anterior=False, dia5=False, dia6=False):
+def _headers(*, anterior=False, dia5=False, dia6=False, dia7=False):
     from ..caderno import _hash_csp
 
     return (
         (
             _cabecalhos_anteriores()
             if anterior
-            else _cabecalhos_cloudflare(dia5=dia5, dia6=dia6)
+            else _cabecalhos_cloudflare(dia5=dia5, dia6=dia6, dia7=dia7)
         )
         .replace("script-src ", f"script-src 'sha256-{_hash_csp(MAP_JS)}' ", 1)
         .replace("style-src ", f"style-src 'sha256-{_hash_csp(MAP_CSS)}' ", 1)
@@ -93,6 +93,7 @@ def _catalogo(portal, *, integrado=False):
             _headers().encode(),
             _headers(dia5=True).encode(),
             _headers(dia6=True).encode(),
+            _headers(dia7=True).encode(),
         }:
             try:
                 dados = _json_estrito(_regular(portal, "mapa.json"))
@@ -101,6 +102,7 @@ def _catalogo(portal, *, integrado=False):
                     dados,
                     dia5=headers == _headers(dia5=True).encode(),
                     dia6=headers == _headers(dia6=True).encode(),
+                    dia7=headers == _headers(dia7=True).encode(),
                 )
             except (KeyError, TypeError, AttributeError) as erro:
                 raise ValueError("Geometria integrada incompatível") from erro
@@ -111,6 +113,11 @@ def _catalogo(portal, *, integrado=False):
         _cabecalhos_anteriores(legado=True).encode(),
     }:
         valido = index == _pagina_anterior(catalogo)
+    elif headers in {
+        _cabecalhos_cloudflare(dia7=True).encode(),
+        _cabecalhos_cloudflare(dia7=True, legado=True).encode(),
+    }:
+        valido = index == _pagina(catalogo, dia7=True)
     elif headers in {
         _cabecalhos_cloudflare(dia6=True).encode(),
         _cabecalhos_cloudflare(dia6=True, legado=True).encode(),
@@ -258,6 +265,8 @@ def conferir_conteudo(portal):
         if d is not None:
             if (
                 not set(d["espaciais"]) <= set(ref)
+                or not set(d["comparacao"]) <= {"correspondencia", "divergencia", "nao_comparavel"}
+                or len({(a, b) for a, b, _ in d["pares_divergentes"]}) != len(d["pares_divergentes"])
                 or not all(
                     _natural(v)
                     for v in (
@@ -282,6 +291,15 @@ def conferir_conteudo(portal):
                 != d["comparacao"].get("divergencia", 0)
             ):
                 raise ValueError("Somas espaciais do mapa divergentes")
+            # Os pares são direcionados, não podem superar a contagem em cada origem/destino.
+            saidas, entradas = {}, {}
+            for a, b, v in d["pares_divergentes"]:
+                saidas[a] = saidas.get(a, 0) + v
+                entradas[b] = entradas.get(b, 0) + v
+            if any(v > p["inpe"][a] for a, v in saidas.items()) or any(
+                v > d["espaciais"].get(b, 0) for b, v in entradas.items()
+            ):
+                raise ValueError("Pares territoriais incompatíveis com as contagens")
             if d["distancias"] is not None:
                 raios = d["distancias"]["ate_m"]
                 if set(raios) != {str(r) for r in RADIOS}:
