@@ -292,7 +292,7 @@
       : M.numero(d.divergencias)+" divergências · "+M.numero(d.correspondencias)+" correspondências");
     texto("divergencias-nota", estado.codigo
       ? "Pares que envolvem o município selecionado. As distâncias agregadas estão disponíveis apenas para o estado."
-      : M.numero(d.naoComparaveis)+" registro(s) não comparável(is). Distâncias publicadas em "+d.comDistancias+
+      : M.numero(d.naoComparaveis)+" registro(s) sem comparação territorial válida (fora da malha, fronteira, conflito ou origem ausente/não reconhecida). Distâncias publicadas em "+d.comDistancias+
         " de "+d.meses+" meses."+(d.distancias?"":" A comparação por raio exige o período completo."));
     visivel("pares-box",d.pares.length>0);
     for (const p of d.pares) {

@@ -143,3 +143,27 @@ class TestAuditoria(unittest.TestCase):
                 (site / "index.html").write_bytes(_index(catalogo, mapa))
                 with self.assertRaisesRegex(ValueError, "Somas espaciais|Pares territoriais"):
                     conferir_conteudo(site)
+
+    def test_categorias_legitimas_sem_comparacao(self):
+        # Simula a presença de categorias raras no agregado, sem reprocessar geometria.
+        site = self.pasta / "site"
+        shutil.copytree(SITE, site)
+        catalogo = json.loads((site / "catalogo.json").read_bytes())
+        mapa = json.loads((site / "mapa.json").read_bytes())
+        meta = json.loads((site / "mapa-manifesto.json").read_bytes())
+        c = mapa["periodos"][0]["diagnostico"]["comparacao"]
+        for categoria in (
+            "ambiguo_fronteira", "indeterminado_topologia",
+            "origem_ausente", "origem_nao_reconhecida",
+        ):
+            c["correspondencia"] -= 1
+            c[categoria] = 1
+        for nome, bruto in {
+            "mapa.json": canonico(mapa)+b"\n", "mapa.html": renderizar(mapa),
+        }.items():
+            (site / nome).write_bytes(bruto)
+            meta["arquivos"][nome] = {"sha256": sha256(bruto).hexdigest(), "bytes": len(bruto)}
+        meta["sha256"] = identidade({k:v for k,v in meta.items() if k != "sha256"})
+        (site / "mapa-manifesto.json").write_bytes(canonico(meta)+b"\n")
+        (site / "index.html").write_bytes(_index(catalogo, mapa))
+        conferir_conteudo(site)

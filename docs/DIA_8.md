@@ -163,3 +163,15 @@ NBR/dNBR permanece separada em `rastro.optica`. O Dia 8 não baixa cenas,
 não rotula queimadas, não treina modelo e não introduz uma previsão. Comparar
 conclusões depois da validação de dados e registrar os limites de transferência
 para cada território.
+
+## Correção de compatibilidade geo
+
+O CI do commit c57e8f2 aprovou o job principal (inclusive Chromium) e acusou
+uma falha na publicação de fixture do job geo. O produtor já reconhecia
+sete categorias de comparação, mas a nova validação aceitava somente três.
+A correção reconhece todas as sete categorias originais, conserva a rejeição
+de categorias desconhecidas e conta as cinco sem comparação territorial válida
+separadamente de correspondências e divergências. O recorte histórico e as
+evidências permanecem inalterados. Testes de regressão verificam o agregado
+com categorias raras também sem depender das bibliotecas geo. A nova execução
+do job geo continua necessária antes de publicar.

@@ -4,6 +4,9 @@
 const RastroInvestigacao = (() => {
   const JANELAS = Object.freeze([14, 28, 42]);
   const RAIOS = Object.freeze([250, 500, 1000, 2000, 3000]);
+  const SEM_COMPARACAO = Object.freeze(["nao_comparavel", "ambiguo_fronteira",
+    "indeterminado_topologia", "origem_ausente", "origem_nao_reconhecida"]);
+  const CATEGORIAS = ["correspondencia", "divergencia", ...SEM_COMPARACAO];
   const natural = n => Number.isSafeInteger(n) && n >= 0;
   const soma = v => v.reduce((a,b) => a+b,0);
 
@@ -71,8 +74,9 @@ const RastroInvestigacao = (() => {
       if (r.sintetico !== false || r.recorte?.satelite !== "AQUA_M-T" || r.recorte?.estado_id !== 13 ||
           r.recorte?.fuso_agregacao !== "UTC" || !c || !Array.isArray(d.pares_divergentes))
         return falha("Falta diagnóstico compatível em parte do período.");
-      const valores = [c.correspondencia ?? 0,c.divergencia ?? 0,c.nao_comparavel ?? 0];
-      if (Object.keys(c).some(k => !["correspondencia","divergencia","nao_comparavel"].includes(k)) ||
+      const valores = [c.correspondencia ?? 0,c.divergencia ?? 0,
+        soma(SEM_COMPARACAO.map(k => c[k] ?? 0))];
+      if (Object.entries(c).some(([k,n]) => !CATEGORIAS.includes(k) || !natural(n)) ||
           !valores.every(natural) || soma(valores)!==r.deteccoes || d.divergencias!==valores[1])
         return falha("Contagens do diagnóstico inconsistentes.");
       const vistos = new Set();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Atlas de detecções de fogo no Amazonas: séries temporais, cartografia municipal e procedência dos dados do INPE.">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-3JWZMHPfiPCN3NS9oJqoEKwqxJsF9mlqbDJteQdXDAQ=&#x27;; style-src &#x27;sha256-3UEy7dbeREpnjx8P88+zWJYVnn+JFnzMyqL7C2wO2WQ=&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-956NWvkIXpPvqfEjDt/nq38VBT2kqiS5jyAVkLvkIvk=&#x27;; style-src &#x27;sha256-3UEy7dbeREpnjx8P88+zWJYVnn+JFnzMyqL7C2wO2WQ=&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <title>Rastro de Território · Atlas do Amazonas</title>
 <style>:root {
   color-scheme: light;
@@ -863,6 +863,9 @@ const RastroSinais = (() => {
 const RastroInvestigacao = (() => {
   const JANELAS = Object.freeze([14, 28, 42]);
   const RAIOS = Object.freeze([250, 500, 1000, 2000, 3000]);
+  const SEM_COMPARACAO = Object.freeze(["nao_comparavel", "ambiguo_fronteira",
+    "indeterminado_topologia", "origem_ausente", "origem_nao_reconhecida"]);
+  const CATEGORIAS = ["correspondencia", "divergencia", ...SEM_COMPARACAO];
   const natural = n => Number.isSafeInteger(n) && n >= 0;
   const soma = v => v.reduce((a,b) => a+b,0);
 
@@ -930,8 +933,9 @@ const RastroInvestigacao = (() => {
       if (r.sintetico !== false || r.recorte?.satelite !== "AQUA_M-T" || r.recorte?.estado_id !== 13 ||
           r.recorte?.fuso_agregacao !== "UTC" || !c || !Array.isArray(d.pares_divergentes))
         return falha("Falta diagnóstico compatível em parte do período.");
-      const valores = [c.correspondencia ?? 0,c.divergencia ?? 0,c.nao_comparavel ?? 0];
-      if (Object.keys(c).some(k => !["correspondencia","divergencia","nao_comparavel"].includes(k)) ||
+      const valores = [c.correspondencia ?? 0,c.divergencia ?? 0,
+        soma(SEM_COMPARACAO.map(k => c[k] ?? 0))];
+      if (Object.entries(c).some(([k,n]) => !CATEGORIAS.includes(k) || !natural(n)) ||
           !valores.every(natural) || soma(valores)!==r.deteccoes || d.divergencias!==valores[1])
         return falha("Contagens do diagnóstico inconsistentes.");
       const vistos = new Set();
@@ -1266,7 +1270,7 @@ const RastroInvestigacao = (() => {
       : M.numero(d.divergencias)+" divergências · "+M.numero(d.correspondencias)+" correspondências");
     texto("divergencias-nota", estado.codigo
       ? "Pares que envolvem o município selecionado. As distâncias agregadas estão disponíveis apenas para o estado."
-      : M.numero(d.naoComparaveis)+" registro(s) não comparável(is). Distâncias publicadas em "+d.comDistancias+
+      : M.numero(d.naoComparaveis)+" registro(s) sem comparação territorial válida (fora da malha, fronteira, conflito ou origem ausente/não reconhecida). Distâncias publicadas em "+d.comDistancias+
         " de "+d.meses+" meses."+(d.distancias?"":" A comparação por raio exige o período completo."));
     visivel("pares-box",d.pares.length>0);
     for (const p of d.pares) {

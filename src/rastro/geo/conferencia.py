@@ -15,6 +15,10 @@ from .mapa_html import MAP_CSS, MAP_JS, renderizar
 
 LIMITE_MAPA = 8 * 1024**2
 ARQUIVOS = ("mapa.html", "mapa.json")
+CATEGORIAS_COMPARACAO = frozenset({
+    "correspondencia", "divergencia", "nao_comparavel", "ambiguo_fronteira",
+    "indeterminado_topologia", "origem_ausente", "origem_nao_reconhecida",
+})
 LINK_MAPA = (
     '<p><a href="mapa.html">Explorar mapa territorial e diagnóstico espacial</a></p>'
 )
@@ -265,7 +269,7 @@ def conferir_conteudo(portal):
         if d is not None:
             if (
                 not set(d["espaciais"]) <= set(ref)
-                or not set(d["comparacao"]) <= {"correspondencia", "divergencia", "nao_comparavel"}
+                or not set(d["comparacao"]) <= CATEGORIAS_COMPARACAO
                 or len({(a, b) for a, b, _ in d["pares_divergentes"]}) != len(d["pares_divergentes"])
                 or not all(
                     _natural(v)

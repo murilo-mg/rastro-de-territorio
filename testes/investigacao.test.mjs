@@ -128,3 +128,23 @@ test("semanas respeitam limites do filtro e não completam lacunas nem matrizes 
   assert.equal(b.completas.length,0);
   assert.ok(b.invalidas>0);
 });
+
+test("categorias legítimas sem comparação são agregadas sem confundir divergências",()=>{
+  const m=structuredClone(mapa), d=m.periodos_espaciais[0].diagnostico;
+  const original=executar();
+  for (const k of ["ambiguo_fronteira","indeterminado_topologia","origem_ausente","origem_nao_reconhecida"]) {
+    d.comparacao.correspondencia--;
+    d.comparacao[k]=1;
+  }
+  const e=executar(c,m);
+  assert.equal(e.motivo,undefined);
+  assert.equal(e.correspondencias,original.correspondencias-4);
+  assert.equal(e.divergencias,original.divergencias);
+  assert.equal(e.naoComparaveis,original.naoComparaveis+4);
+  assert.deepEqual(normal(e.pares),normal(original.pares));
+  assert.deepEqual(normal(e.distancias),normal(original.distancias));
+  for (const invalido of [null,-1,0.5,"1"]) {
+    d.comparacao.origem_ausente=invalido;
+    assert.ok(executar(c,m).motivo);
+  }
+});
