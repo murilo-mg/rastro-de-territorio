@@ -130,6 +130,21 @@ def conferir():
             assert painel.locator("#mes").input_value() == "2026-10"
             assert painel.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert len(catalogo_site["resultados"]) >= 12
+            painel.goto((site / "index.html").as_uri() + "#sinais")
+            assert "16 picos em 226" in painel.locator("#sinais-resumo").inner_text()
+            assert "1.461 de 3.041" in painel.locator("#h3-resumo").inner_text()
+            painel.locator("#minimo-h3").select_option("5")
+            assert "89 de 3.041" in painel.locator("#h3-resumo").inner_text()
+            painel.locator("#janela-sinais").select_option("14")
+            assert painel.locator("#picos-lista tr").count() == 28
+            painel.reload()
+            assert painel.locator("#janela-sinais").input_value() == "14"
+            assert painel.locator("#minimo-h3").input_value() == "5"
+            assert painel.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            painel.locator("#picos-lista button").first.press("Enter")
+            assert painel.locator("#mes").input_value() == "2026-11"
+            assert painel.locator("#serie-diaria .dia-pico").count() > 0
+            assert painel.locator("#h3-visual").is_hidden()
             painel.close()
             navegador.close()
         assert not erros, f"Erros JavaScript: {erros}"

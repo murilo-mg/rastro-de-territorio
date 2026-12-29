@@ -17,7 +17,7 @@
       <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="3" fill="none" stroke="currentColor"/><path d="M6 28c9-2 13-15 27-15M6 34c12-3 14-14 28-14M6 20c9-1 12-12 20-13" stroke="currentColor" fill="none" stroke-width="1.6"/><circle cx="27" cy="13" r="2" fill="#d79c72"/></svg>
       <span>Rastro de Território</span>
     </a>
-    <nav aria-label="Navegação principal"><a href="#investigacao">Atlas</a><a href="#resultados-titulo">Dados</a><a href="#procedencia">Método</a></nav>
+    <nav aria-label="Navegação principal"><a href="#investigacao">Atlas</a><a id="link-sinais" href="#sinais" hidden>Padrões</a><a href="#resultados-titulo">Dados</a><a href="#procedencia">Método</a></nav>
     <span class="masthead-meta">AMAZONAS / INPE</span>
   </div>
 </header>
@@ -110,7 +110,7 @@
       </div>
       <div class="comparativo"><span>MESMO PERÍODO · ANO ANTERIOR</span><p id="comparativo-ano">Escolha um período para comparar.</p><p id="comparativo-municipio" hidden></p></div>
       <div id="diario-box" hidden><div class="painel-topo"><div><h3>Detalhe diário</h3><p id="legenda-serie">UTC · apenas para inspeção do mês</p></div><strong id="soma-serie">—</strong></div>
-        <div class="grafico-scroll"><svg id="serie-diaria" class="grafico" viewBox="0 0 720 156" role="img" aria-label="Série diária"></svg></div><p id="diario-nota" class="nota">Variações de curto prazo sofrem influência das condições de observação.</p>
+        <div class="grafico-scroll"><svg id="serie-diaria" tabindex="-1" class="grafico" viewBox="0 0 720 156" role="img" aria-label="Série diária"></svg></div><p id="diario-nota" class="nota">Variações de curto prazo sofrem influência das condições de observação.</p>
       </div>
       <p id="diario-placeholder" class="nota">Escolha um mês para abrir a distribuição diária.</p>
     </article>
@@ -118,6 +118,40 @@
   <section id="avisos-cobertura" class="avisos" hidden aria-labelledby="avisos-titulo">
     <h2 id="avisos-titulo">Avisos de imageamento</h2><p id="avisos-texto"></p>
     <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/pages/secao_informacoes/avisos/" rel="noreferrer">Consultar comunicados oficiais do INPE</a>
+  </section>
+  <section id="sinais" class="atlas-grid sinais" aria-label="Padrões de detecção" hidden>
+    <article class="painel">
+      <div class="painel-topo">
+        <div><h2>Picos de detecções</h2><p id="sinais-recorte"></p></div>
+        <label>Referência anterior<select id="janela-sinais"><option value="14">14 dias</option><option value="28" selected>28 dias</option><option value="42">42 dias</option></select></label>
+      </div>
+      <p class="chamada" id="sinais-resumo" role="status"></p>
+      <p class="nota" id="sinais-limites"></p>
+      <div id="picos-box" class="tabela-scroll lista-picos" tabindex="0" aria-label="Dias acima do limiar">
+        <table>
+          <caption>Selecione uma data para ver o gráfico diário do mês.</caption>
+          <thead><tr><th scope="col">Data UTC</th><th scope="col" class="num">Registros</th><th scope="col" class="num">Mediana</th><th scope="col" class="num">MAD</th><th scope="col" class="num">Escore</th></tr></thead>
+          <tbody id="picos-lista"></tbody>
+        </table>
+      </div>
+      <details class="metodo-sinais"><summary>Como interpretar os picos</summary>
+        <p>Comparamos a contagem do dia com a mediana dos dias anteriores, inclusive antes do recorte. O MAD é a mediana das distâncias absolutas até essa mediana. Um escore modificado acima de 3,5 destaca um aumento para investigação.</p>
+        <p>A triagem se aplica ao estado e aos municípios reconhecidos. Exige dias consecutivos e MAD positivo. Suspendemos o cálculo quando o dia ou sua referência inclui um aviso de imageamento do Aqua. A cobertura efetiva é desconhecida. A estação seca também pode elevar os registros. O escore não estima risco ou significância estatística.</p>
+      </details>
+    </article>
+    <article class="painel">
+      <div class="painel-topo">
+        <div><h2>Recorrência na grade H3</h2><p id="h3-recorte"></p></div>
+        <label id="h3-filtro">Meses com registros<select id="minimo-h3"><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="5">5 ou mais</option></select></label>
+      </div>
+      <p id="h3-resumo" class="chamada" role="status"></p>
+      <div id="h3-visual">
+        <svg id="h3-mapa" role="img" aria-label="Células recorrentes na grade estadual"></svg>
+        <p class="nota" id="h3-legenda"></p>
+        <details class="metodo-sinais" id="h3-exemplos"><summary>Até oito células com mais meses de registro</summary><ol id="h3-lista"></ol></details>
+      </div>
+      <p class="nota">Uma célula pode atravessar divisas. Os meses podem ser alternados. A recorrência não indica continuidade do fogo, área queimada ou número de incêndios.</p>
+    </article>
   </section>
   <section class="painel ranking-panel" aria-labelledby="ranking-titulo">
     <div class="painel-topo"><div><h2 id="ranking-titulo">Ranking territorial</h2><p id="ranking-count">Municípios com registros no recorte.</p></div><div class="ranking-controls"><label class="visually-hidden" for="busca-municipio">Buscar município</label><input id="busca-municipio" type="search" placeholder="Buscar município" disabled><label class="visually-hidden" for="ordenar-ranking">Ordenar municípios</label><select id="ordenar-ranking" disabled><option value="total">Maior contagem</option><option value="nome">Nome A–Z</option></select></div></div>

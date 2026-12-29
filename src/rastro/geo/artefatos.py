@@ -13,19 +13,11 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from pyproj import CRS
 
+from .formato import canonico, identidade
+
 LIMITE_ARQUIVO = 512 * 1024**2
 LIMITE_MANIFESTO = 128 * 1024
 MANIFESTO = "manifesto.json"
-
-
-def canonico(obj):
-    return json.dumps(
-        obj, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False
-    ).encode()
-
-
-def identidade(obj):
-    return hashlib.sha256(canonico(obj)).hexdigest()
 
 
 def arquivo_info(caminho, destino=None):

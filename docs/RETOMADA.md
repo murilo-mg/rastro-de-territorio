@@ -406,3 +406,12 @@ consulta e auditoria sem alterar os dados: navegação, escala, sondagem
 temporal, comparação INPE/IBGE e diferença assinada. O experimento MapLibre
 está isolado da produção e depende da malha georreferenciada e do pacote
 WebGL para execução real. Consulte [Dia 6](DIA_6.md).
+
+## Revisão do Dia 7 em 28/12/2026
+
+O Dia 6 foi observado no site público e o CI de seu commit passou nos dois
+trabalhos. A revisão do Dia 7 inclui triagem diária, recorrência H3, correções
+no Worker, auditoria e recuperação do site. Os 16 manifestos foram reproduzidos
+a partir dos snapshots locais. Pendem a execução do CI desta revisão, o teste
+visual em navegador, a malha original para o experimento WebGL e a validação
+óptica em cenas reais. Consulte [Dia 7](DIA_7.md).

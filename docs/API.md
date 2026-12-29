@@ -94,3 +94,12 @@ individuais. `viewbox`, `qualidade` e hashes documentam sua exibição.
 Sem autenticação, processamento por requisição ou API adicional.
 Não reutilizar o mapa com outro catálogo: validar `catalogo_sha256`.
 Veja [Dia 4](DIA_4.md).
+
+## Revisão do Worker no Dia 7
+
+A API mantém o catálogo resolvido por binding ASSETS por até 60 segundos.
+Requisições simultâneas podem carregar o catálogo separadamente. Falhas de
+leitura não entram no cache. A série municipal responde 409 para matriz
+indisponível e para linha ausente com total positivo, tamanho incorreto ou
+soma incoerente. Um grupo sem registros e com matriz disponível pode exibir
+uma série de zeros. A API local FastAPI permanece independente.

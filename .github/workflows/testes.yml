@@ -37,6 +37,11 @@ jobs:
       - name: Executar testes
         run: python -m unittest discover -s testes -p 'test_*.py' -v
 
+      - name: Conferir evidências do recorte histórico
+        run: |
+          python scripts/conferir_sinais.py > "$RUNNER_TEMP/sinais.json"
+          diff -u docs/evidencias/dia7.json "$RUNNER_TEMP/sinais.json"
+
       - name: Configurar Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -48,6 +53,7 @@ jobs:
           npm ci --ignore-scripts --no-audit
           npm run lint
           npm test
+          node --test --test-isolation=none testes/worker*.test.mjs
 
       - name: Instalar Chromium headless
         run: python -m playwright install --with-deps --only-shell chromium

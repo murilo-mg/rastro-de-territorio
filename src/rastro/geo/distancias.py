@@ -11,10 +11,10 @@ import shapely as s
 from .artefatos import escritor, finalizar, parquet_geo, publicar, verificar
 from .diagnostico import LOTE, verificar_diagnostico
 from .malha import verificar_malha, versoes
+from .formato import RADIOS
 
 TIPO = "distancias_auxiliares"
 NOMES = ("distancias.parquet",)
-RADIOS = (250, 500, 1000, 2000, 3000)
 SCHEMA = pa.schema(
     [
         ("source_id", pa.string()),

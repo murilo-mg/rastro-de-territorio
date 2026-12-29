@@ -95,12 +95,13 @@ test("index publicado incorpora exatamente os dados e a geometria pública", () 
   assert.deepEqual(geo.municipios, mapa.municipios);
   assert.deepEqual(geo.viewbox, mapa.viewbox);
   assert.equal(geo.malha_sha256, mapa.malha_sha256);
-  assert.deepEqual(Object.keys(geo).sort(), ["crs_projecao", "edicao_malha", "escala_m_por_unidade", "malha_sha256", "municipios", "origem_projetada", "periodos_espaciais", "viewbox"]);
+  assert.deepEqual(Object.keys(geo).sort(), ["centros_h3", "crs_projecao", "edicao_malha", "escala_m_por_unidade", "malha_sha256", "municipios", "origem_projetada", "periodos_espaciais", "viewbox"]);
   assert.equal(geo.escala_m_por_unidade, mapa.qualidade.escala_m_por_unidade);
   assert.equal(geo.origem_projetada, null);
   assert.deepEqual(geo.periodos_espaciais.map(p => p.mes), mapa.periodos.map(p=>p.mes));
   for (const p of geo.periodos_espaciais) {
     const origem = mapa.periodos.find(x=>x.mes===p.mes).diagnostico;
+    assert.deepEqual(p.diagnostico.h3, origem.h3);
     assert.deepEqual(p.diagnostico.espaciais, origem.espaciais);
     assert.equal(p.diagnostico.sem_atribuicao, origem.sem_atribuicao);
     assert.equal(p.diagnostico.sha256, origem.sha256);
@@ -122,6 +123,7 @@ test("integração do controlador: eventos e nós DOM (simulação, não layout 
     replaceChildren() { this.children = []; }
     addEventListener(k, fn) { this.events[k] = fn; }
     dispatch(k, value) { if (value !== undefined) this.value = value; this.events[k]?.({target:this}); }
+    focus() { this.focused=true; }
     getBoundingClientRect() { return {left:0, top:0, width:600, height:440}; }
     querySelector() { return null; }
   }
@@ -135,7 +137,7 @@ test("integração do controlador: eventos e nós DOM (simulação, não layout 
   const document = {getElementById: id => ids.get(id), createElement: t => new No(t),
     createElementNS: (_, t) => new No(t), querySelectorAll: () => rows, addEventListener() {}};
   let url, tick;
-  runInNewContext(ler("../src/rastro/frontend/modelo.js")+"\n;\n"+ler("../src/rastro/frontend/cartografia.js")+"\n;\n"+ler("../src/rastro/frontend/painel.js"), {
+  runInNewContext(ler("../src/rastro/frontend/modelo.js")+"\n;\n"+ler("../src/rastro/frontend/cartografia.js")+"\n;\n"+ler("../src/rastro/frontend/sinais.js")+"\n;\n"+ler("../src/rastro/frontend/painel.js"), {
     document, URLSearchParams, location:{search:"?municipio=1303403",pathname:"/index.html",hash:""},
     history:{replaceState: (_,__,v) => {url=v;}},
     setInterval: fn => {tick=fn; return 1;}, clearInterval: () => {tick=null;}, requestAnimationFrame: fn => {fn(); return 1;}, cancelAnimationFrame: () => {},
@@ -184,4 +186,20 @@ test("integração do controlador: eventos e nós DOM (simulação, não layout 
   tick();
   assert.equal(ids.get("mes").value,"2026-11");
   assert.equal(tick,null);
+  ids.get("municipio").dispatch("change","");
+  ids.get("mes").dispatch("change","");
+  assert.match(ids.get("sinais-resumo").textContent,/16 picos em 226/);
+  assert.equal(ids.get("picos-lista").children.length,16);
+  assert.match(ids.get("h3-resumo").textContent,/1.461 de 3.041/);
+  assert.equal(ids.get("h3-mapa").children.length,2);
+  ids.get("minimo-h3").dispatch("change","5");
+  assert.match(ids.get("h3-resumo").textContent,/89 de 3.041/);
+  ids.get("janela-sinais").dispatch("change","14");
+  assert.match(ids.get("sinais-resumo").textContent,/28 picos em 272/);
+  assert.match(url,/janela=14&minimo=5/);
+  ids.get("picos-lista").children[0].children[0].children[0].dispatch("click");
+  assert.equal(ids.get("mes").value,"2026-11");
+  assert.equal(ids.get("serie-diaria").focused,true);
+  assert.equal(ids.get("h3-visual").hidden,true);
+  assert.ok(ids.get("serie-diaria").children.some(el=>el.attrs.class==="barra-tempo dia-pico"));
 });

@@ -88,3 +88,12 @@ test("diferenças locais não são divergências individuais; zera somente se da
   assert.equal(C.mapaDados(ausente,grupos,meses,"inpe").grupos.get("1303403"),247);
   assert.deepEqual([-99,-10,-2,0,1,10,11].map(C.classeDiferenca),["neg3","neg2","neg1","neutra","pos1","pos2","pos3"]);
 });
+
+test("lacuna de calendário e diagnóstico duplicado impedem saldo espacial",()=>{
+  const periodos = [{mes:"2025-08",diagnostico:{espaciais:{},sem_atribuicao:0,divergencias:0}},
+                    {mes:"2025-10",diagnostico:{espaciais:{},sem_atribuicao:0,divergencias:0}}];
+  const meses = periodos.map(p=>p.mes);
+  assert.equal(C.mapaDados(periodos,new Map(),meses,"diferenca",3).completo,false);
+  assert.equal(C.mapaDados([periodos[0],periodos[0]],new Map(),meses,"espacial").completo,false);
+  assert.equal(C.mapaDados(periodos,new Map(),meses,"inpe",3).completo,true);
+});

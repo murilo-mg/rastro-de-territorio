@@ -12,15 +12,22 @@ export function prepararAtlas(geo, catalogo, mapa) {
       throw new Error("Feição ou identificador incompatível");
     }
     ids.add(id);
-    for (const pol of (g.type === "Polygon" ? [g.coordinates] : g.coordinates)) {
+    const partes = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    if (!Array.isArray(partes) || !partes.length) throw new Error("Geometria vazia");
+    for (const pol of partes) {
+      if (!Array.isArray(pol) || !pol.length) throw new Error("Polígono vazio");
       for (const ring of pol) {
-        if (ring.length < 4) throw new Error("Anel inválido");
+        if (!Array.isArray(ring) || ring.length < 4 ||
+            ring.some(p => !Array.isArray(p) || p.length !== 2)) throw new Error("Anel inválido");
         for (const [x, y] of ring) {
           if (!Number.isFinite(x) || !Number.isFinite(y) || x < -180 || x > 180 || y < -90 || y > 90) {
             throw new Error("Coordenadas fora de WGS84");
           }
           bounds[0][0] = Math.min(bounds[0][0], x); bounds[0][1] = Math.min(bounds[0][1], y);
           bounds[1][0] = Math.max(bounds[1][0], x); bounds[1][1] = Math.max(bounds[1][1], y);
+        }
+        if (ring[0][0] !== ring.at(-1)[0] || ring[0][1] !== ring.at(-1)[1]) {
+          throw new Error("Anel GeoJSON aberto");
         }
       }
     }

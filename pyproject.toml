@@ -23,7 +23,7 @@ rastro = "rastro.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-rastro = ["dados_referencia/*", "frontend/*", "frontend/dia5/*"]
+rastro = ["dados_referencia/*", "frontend/*", "frontend/dia5/*", "frontend/dia6/*"]
 
 [tool.ruff.lint]
 select = ["E9", "F63", "F7", "F82"]

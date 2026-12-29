@@ -112,6 +112,9 @@ def _operar(argv):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "auditar":
+        from .auditoria import main as auditar
+        return auditar(argv[1:])
     if argv and argv[0] == "geo":
         from .geo.cli import main as geo_main
         return geo_main(argv[1:])
@@ -123,7 +126,7 @@ def main(argv=None):
         description="Detecções do INPE: Amazonas, mês configurável, AQUA_M-T.",
         epilog=("Outros comandos: verificar PASTA [--json]; "
                 "caderno PASTA [--saida ARQUIVO.html]; "
-                "portal, coletar, atualizar, servir, geo (use COMANDO --help)."),
+                "portal, coletar, atualizar, servir, geo, auditar (use COMANDO --help)."),
     )
     entrada = parser.add_mutually_exclusive_group(required=True)
     entrada.add_argument("--csv", type=Path, help="CSV local a preservar em snapshot")

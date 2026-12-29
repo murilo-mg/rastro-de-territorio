@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Atlas de detecções de fogo no Amazonas: séries temporais, cartografia municipal e procedência dos dados do INPE.">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="$csp">
+<title>Rastro de Território · Atlas do Amazonas</title>
+<style>$css</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="marca" href="index.html" aria-label="Rastro de Território, início">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="3" fill="none" stroke="currentColor"/><path d="M6 28c9-2 13-15 27-15M6 34c12-3 14-14 28-14M6 20c9-1 12-12 20-13" stroke="currentColor" fill="none" stroke-width="1.6"/><circle cx="27" cy="13" r="2" fill="#d79c72"/></svg>
+      <span>Rastro de Território</span>
+    </a>
+    <nav aria-label="Navegação principal"><a href="#investigacao">Atlas</a><a href="#resultados-titulo">Dados</a><a href="#procedencia">Método</a></nav>
+    <span class="masthead-meta">AMAZONAS / INPE</span>
+  </div>
+</header>
+<main id="conteudo" class="shell">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">OBSERVATÓRIO DO FOGO <span>·</span> AMAZONAS</p>
+      <h1>O fogo no território<span>.</span></h1>
+      <p class="lead">Explore onde e quando o fogo foi detectado — e confira a origem de cada registro agregado.</p>
+    </div>
+    <div class="catalogo-meta"><span>CATÁLOGO DE OBSERVAÇÕES</span><strong id="carimbo-periodo">$n_meses</strong><span>$periodo · AQUA_M-T · UTC</span></div>
+  </section>
+
+  <div class="barra-filtros" aria-label="Recorte de investigação">
+    <label for="municipio">Território<select id="municipio" disabled><option value="">Amazonas · todos os grupos</option>$municipios</select></label>
+    <label for="mes">Período<select id="mes" disabled><option value="">Todos os meses</option><option value="@intervalo">Intervalo personalizado</option>$meses</select></label>
+    <details class="filtro-avancado" id="intervalo">
+      <summary>Intervalo</summary>
+      <div class="range-form">
+        <label for="inicio">De<select id="inicio" disabled>$meses</select></label>
+        <label for="fim">Até<select id="fim" disabled>$meses</select></label>
+        <button id="aplicar-intervalo" type="button" disabled>Aplicar</button>
+        <button id="ultimos-tres" type="button" class="subtle" disabled>Últimos 3 meses disponíveis</button>
+        <p id="erro-intervalo" role="status"></p>
+      </div>
+    </details>
+    <details class="filtro-avancado" id="comparacao">
+      <summary>Comparar território</summary>
+      <label for="comparar">Município de comparação<select id="comparar" disabled><option value="">Sem comparação</option>$municipios</select></label>
+    </details>
+    <a id="limpar-filtros" href="index.html">Limpar</a>
+  </div>
+  <p id="estado" class="status" role="status" aria-live="polite">Catálogo completo · $total detecções registradas</p>
+  <noscript><p class="aviso">Os filtros e o mapa integrado requerem JavaScript. As tabelas, cadernos e arquivos permanecem disponíveis abaixo.</p></noscript>
+  <section class="metricas" aria-label="Resumo do recorte">
+    <div class="metrica principal"><span>Detecções registradas</span><strong id="met-total">$total</strong><small>Não equivale a incêndios distintos</small></div>
+    <div class="metrica"><span>Dias com detecção</span><strong id="met-dias">—</strong><small id="dias-nota">Dias UTC com pelo menos um registro</small></div>
+    <div class="metrica"><span>Maior mês</span><strong id="met-pico">—</strong><small id="pico-nota">Dentro do período selecionado</small></div>
+    <div class="metrica"><span>Grupos com registro</span><strong id="met-municipios">—</strong><small id="met-periodo">$periodo</small></div>
+  </section>
+  <p class="aviso interpretacao"><strong>Leitura dos dados.</strong> Detecções não são incêndios distintos nem área queimada. Cobertura observacional desconhecida; ausência de registros não prova ausência de fogo.</p>
+
+  <section id="investigacao" class="atlas-grid" aria-label="Atlas interativo">
+    <article class="painel painel-mapa">
+      <div class="painel-topo"><div><h2>Distribuição territorial</h2><p id="mapa-recorte">Municípios · contagens informadas pelo INPE</p></div><span class="tag">IBGE 2025</span></div>
+      <div id="mapa-ferramentas" class="mapa-ferramentas" hidden>
+        <label for="mapa-modo">Camada do mapa<select id="mapa-modo" disabled>
+          <option value="inpe">Informado · INPE</option>
+          <option value="espacial">Atribuição espacial · IBGE</option>
+          <option value="diferenca">Diferença espacial − informada</option>
+        </select></label>
+        <button id="mapa-navegar" type="button" disabled aria-pressed="false" title="Ativa arraste no mapa; desative para rolar a página normalmente">Mover mapa</button>
+      </div>
+      <div class="mapa-canvas" id="mapa-canvas" hidden>
+        <svg id="mapa-atlas" viewBox="0 0 1000 718" tabindex="0" role="group" aria-label="Mapa municipal. Use as setas para mover, mais e menos para aproximar; selecione um município com Enter."></svg>
+        <div class="mapa-top">
+          <span class="mapa-norte" aria-hidden="true">↑ N da grade</span>
+          <div class="zoom-controls"><button id="mapa-mais" type="button" disabled aria-label="Aproximar mapa">+</button><button id="mapa-menos" type="button" disabled aria-label="Afastar mapa">−</button><button id="mapa-selecao" type="button" disabled>Enquadrar seleção</button><button id="mapa-reset" type="button" disabled>Visão geral</button></div>
+        </div>
+        <span id="mapa-previa" class="mapa-previa" hidden></span>
+      </div>
+      <div id="mapa-telemetria" class="mapa-telemetria" hidden>
+        <div><span class="telemetria-label">MIRA · GRADE DO MAPA</span><output id="mapa-coordenadas">Mova o ponteiro ou selecione um território</output><small id="mapa-coordenadas-nota"></small></div>
+        <div class="mapa-escala"><svg id="escala-metrica" width="132" height="30" viewBox="0 0 132 30" role="img" aria-label="Escala métrica"></svg><small>Distância projetada</small></div>
+      </div>
+      <p id="mapa-indisponivel" class="nota">Geometria integrada indisponível nesta publicação. Use a lista municipal.</p>
+      <div class="mapa-legenda" id="mapa-legenda" hidden><svg id="legenda-simbolos" viewBox="0 0 152 60" role="img" aria-label="Exemplos de círculos de área proporcional"></svg><span>Área proporcional à contagem; tamanho em tela estável ao navegar</span></div>
+      <div class="delta-legenda" id="delta-legenda" hidden>
+        <p>Diferença de registros por município · espacial menos informado</p>
+        <div class="delta-chaves"><span><i class="neg3"></i>≤ −11</span><span><i class="neg2"></i>−10 a −3</span><span><i class="neg1"></i>−2 a −1</span><span><i class="neutra"></i>0</span><span><i class="pos1"></i>+1 a +2</span><span><i class="pos2"></i>+3 a +10</span><span><i class="pos3"></i>≥ +11</span></div>
+      </div>
+      <p id="mapa-detalhe" class="mapa-detalhe">Selecione um município para investigar.</p>
+      <p id="mapa-nao-mapeados" class="nota"></p>
+      <p id="mapa-diagnostico" class="nota" hidden></p>
+      <p class="nota">Polígonos simplificados para visualização. A mira não identifica focos. O mapa não representa área queimada. Métricas, ranking e gráfico continuam usando a contagem informada pelo INPE.</p>
+      $link_mapa
+    </article>
+    <article class="painel painel-tempo">
+      <div class="painel-topo"><div><h2>Evolução mensal</h2><p id="grafico-contexto">Catálogo completo · clique em uma barra para selecionar o mês.</p></div></div>
+      <div class="chart-legend"><span><i class="swatch primary"></i> <span id="serie-principal">Recorte principal</span></span><span id="legenda-comparacao" hidden><i class="swatch secondary"></i> <span id="serie-comparacao"></span></span><span><i class="swatch missing"></i> Lacuna</span></div>
+      <div class="grafico-scroll" id="mensal-scroll">
+        <svg id="serie-mensal" class="grafico" viewBox="0 0 720 238" role="group" aria-label="Série mensal de detecções"></svg>
+      </div>
+      <p id="grafico-leitura" class="leitura" aria-live="polite">Aponte ou foque uma barra para uma prévia no mapa; clique para selecionar.</p>
+      <div class="tempo-controle">
+        <button id="mes-anterior" type="button" disabled aria-label="Mês anterior">‹</button>
+        <button id="reproduzir" type="button" disabled aria-pressed="false">Reproduzir</button>
+        <label class="slider-label" for="tempo-mes"><span id="tempo-label">Selecionar mês</span><input type="range" id="tempo-mes" min="0" max="0" value="0" disabled aria-label="Examinar mês do catálogo"></label>
+        <button id="mes-seguinte" type="button" disabled aria-label="Mês seguinte">›</button>
+      </div>
+      <div class="comparativo"><span>MESMO PERÍODO · ANO ANTERIOR</span><p id="comparativo-ano">Escolha um período para comparar.</p><p id="comparativo-municipio" hidden></p></div>
+      <div id="diario-box" hidden><div class="painel-topo"><div><h3>Detalhe diário</h3><p id="legenda-serie">UTC · apenas para inspeção do mês</p></div><strong id="soma-serie">—</strong></div>
+        <div class="grafico-scroll"><svg id="serie-diaria" class="grafico" viewBox="0 0 720 156" role="img" aria-label="Série diária"></svg></div><p id="diario-nota" class="nota">Variações de curto prazo sofrem influência das condições de observação.</p>
+      </div>
+      <p id="diario-placeholder" class="nota">Escolha um mês para abrir a distribuição diária.</p>
+    </article>
+  </section>
+  <section id="avisos-cobertura" class="avisos" hidden aria-labelledby="avisos-titulo">
+    <h2 id="avisos-titulo">Avisos de imageamento</h2><p id="avisos-texto"></p>
+    <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/pages/secao_informacoes/avisos/" rel="noreferrer">Consultar comunicados oficiais do INPE</a>
+  </section>
+  <section class="painel ranking-panel" aria-labelledby="ranking-titulo">
+    <div class="painel-topo"><div><h2 id="ranking-titulo">Ranking territorial</h2><p id="ranking-count">Municípios com registros no recorte.</p></div><div class="ranking-controls"><label class="visually-hidden" for="busca-municipio">Buscar município</label><input id="busca-municipio" type="search" placeholder="Buscar município" disabled><label class="visually-hidden" for="ordenar-ranking">Ordenar municípios</label><select id="ordenar-ranking" disabled><option value="total">Maior contagem</option><option value="nome">Nome A–Z</option></select></div></div>
+    <ol id="ranking" class="ranking-lista"></ol><button id="ranking-expandir" type="button" disabled>Ver todos</button>
+    <p class="nota">Posições entre municípios reconhecidos com registros. Grupos não territoriais e códigos não reconhecidos ficam separados da classificação.</p>
+  </section>
+  <section class="dados-area" aria-labelledby="resultados-titulo">
+    <article class="painel arquivos">
+      <div class="painel-topo"><div><h2 id="resultados-titulo">Dados e cadernos</h2><p id="arquivos-contexto">Uma execução por mês; cadernos e arquivos sempre preservam o recorte estadual original.</p></div></div>
+      <div class="tabela-scroll"><table><caption>Resultados mensais. Cobertura observacional desconhecida.</caption><thead><tr><th scope="col">Mês UTC</th><th scope="col" class="num">Detecções</th><th scope="col">Entrada</th><th scope="col">Arquivos</th></tr></thead><tbody id="resultados">$linhas</tbody></table></div>
+      <div class="links-dados"><a href="resumo_mensal.csv" download>Resumo mensal (CSV)</a><a href="catalogo.json" download>Catálogo integral (JSON)</a></div>
+    </article>
+    <article class="painel evidence-panel" id="procedencia" aria-labelledby="evidencia-titulo">
+      <div class="painel-topo"><div><h2 id="evidencia-titulo">Cadeia de evidências</h2><p>Uma execução por mês, independente do filtro municipal.</p></div></div>
+      <label class="evidence-label" for="evidencia-mes">Mês da execução<select id="evidencia-mes" disabled>$meses</select></label>
+      <ol class="cadeia">
+        <li><span>01 · Entrada registrada</span><strong id="origem">Selecione um mês</strong><p>Snapshot SHA-256</p><code id="hash-snapshot">—</code><a id="link-entrada" hidden rel="noreferrer">Arquivo mensal na fonte (pode ter sido revisado)</a></li>
+        <li><span>02 · Processamento</span><strong id="id-recorte">—</strong><p>Execução SHA-256</p><code id="hash-execucao">—</code></li>
+        <li><span>03 · Visualização e auditoria</span><strong id="evidencia-malha">Referência municipal IBGE</strong><a id="link-manifesto" href="catalogo.json">Manifesto da execução</a><a id="link-contexto" href="catalogo.json">Contexto da exportação</a></li>
+      </ol>
+      <p class="nota">Hashes conferem a integridade dos arquivos, não autenticam a origem remota ou a validade científica. O painel não publica coordenadas individuais nem imagens orbitais.</p>
+      <p class="nota">Fonte: <a href="https://data.inpe.br/queimadas/faq/" rel="noreferrer">INPE · Programa Queimadas</a> (CC BY-SA 4.0); limites derivados da <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html" rel="noreferrer">malha municipal IBGE 2025</a> (CC BY 4.0). Transformações deste projeto; sem endosso institucional. Não usar para delimitação legal.</p>
+    </article>
+  </section>
+</main>
+<footer class="shell"><strong>Rastro de Território</strong><span>Observatório independente · informação científica reproduzível · sem rastreamento</span><a href="https://github.com/murilo-mg/rastro-de-territorio" rel="noreferrer">Repositório</a></footer>
+<script type="application/json" id="dados">$dados</script>
+<script type="application/json" id="dados-atlas-mapa">$dados_mapa</script>
+<script>$js</script>
+</body>
+</html>

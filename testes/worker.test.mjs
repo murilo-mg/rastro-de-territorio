@@ -99,3 +99,30 @@ test("série por código inválido responde 404 em vez de erro interno", async (
     assert.equal((await r.json()).detail, "Código não consta da referência municipal");
   }
 });
+
+test("bindings distintos não compartilham o catálogo e falhas permitem nova tentativa", async () => {
+  let buscas = 0;
+  const outro = {ASSETS: {async fetch() {
+    buscas++;
+    if (buscas === 1) return new Response(null, {status: 503});
+    return Response.json({...catalogo, resultados: catalogo.resultados.slice(0,1)});
+  }}};
+  const consultarOutro = () => worker.fetch(new Request("https://rastro.example/api/v1/periodos"), outro);
+  assert.equal((await consultarOutro()).status, 500);
+  assert.equal((await (await consultarOutro()).json()).periodos.length, 1);
+  assert.equal((await (await consultar("/api/v1/periodos")).json()).periodos.length, 2);
+  assert.equal((await (await consultarOutro()).json()).periodos.length, 1);
+  assert.equal(buscas, 2);
+});
+
+test("série municipal incompleta não vira uma sequência de zeros", async () => {
+  const path = "/api/v1/meses/2025-08/serie?municipio_id=1300060";
+  assert.equal((await consultar(path)).status, 409);
+  for (const valores of [[3], [-1,4], [0,0], null]) {
+    const c = structuredClone(catalogo);
+    c.resultados[0].municipios_diarios.push({codigo:"1300060",valores});
+    const r = await worker.fetch(new Request("https://rastro.example"+path),
+      {ASSETS: {fetch: async () => Response.json(c)}});
+    assert.equal(r.status,409);
+  }
+});

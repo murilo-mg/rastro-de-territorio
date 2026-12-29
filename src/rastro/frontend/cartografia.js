@@ -72,10 +72,11 @@ const RastroCartografia = (() => {
       y: (geo.viewbox[1] + geo.viewbox[3] - pontoMapa[1]) * m, absoluto: false};
   }
 
-  function mapaDados(periodos, grupos, meses, modo) {
+  function mapaDados(periodos, grupos, meses, modo, esperados = meses.length) {
     const selecionados = new Set(meses);
     const diagn = (periodos || []).filter(p => selecionados.has(p.mes) && p.diagnostico);
-    const completo = meses.length > 0 && diagn.length === meses.length;
+    const completo = esperados > 0 && selecionados.size === esperados && diagn.length === esperados
+      && new Set(diagn.map(p => p.mes)).size === esperados;
     if (modo === "inpe") return {grupos, completo: true, diagnosticos: diagn.length};
     if (!completo) return {grupos: new Map(), completo: false, diagnosticos: diagn.length};
     const espaciais = new Map();

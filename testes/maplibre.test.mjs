@@ -51,3 +51,11 @@ test("adaptador troca estados por município e mês sem recriar geometria", () =
   atlas.remover();
   assert.equal(atlas.map.removido, true);
 });
+
+test("adaptador rejeita polígono vazio, anel aberto e coordenadas incompletas",()=>{
+  for(const coordinates of [[],[[[-60,-3],[-59,-3],[-59,-2],[-60,-2]]],[[[-60,-3],[-59],[-59,-2],[-60,-3]]]]){
+    const invalido=structuredClone(geo);
+    invalido.features[0].geometry.coordinates=coordinates;
+    assert.throws(()=>prepararAtlas(invalido,catalogo,mapa), /vazio|Anel/);
+  }
+});

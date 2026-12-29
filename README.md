@@ -83,6 +83,15 @@ atribuição espacial pela malha IBGE. O dado histórico é preservado, incluind
 a limitação de coordenadas relativas no SVG original. O protótipo MapLibre
 fica isolado do site. Consulte [escopo, testes e próxima evolução](docs/DIA_6.md).
 
+## Padrões de detecção e auditoria (Dia 7)
+
+Em **Padrões**, compare as contagens diárias com os 14, 28 ou 42 dias
+anteriores e consulte as células H3 com registros em vários meses. As
+exclusões e os limites de interpretação acompanham os resultados.
+Use `rastro auditar site` para conferir a publicação sem rede. O
+[relatório do Dia 7](docs/DIA_7.md) detalha a pesquisa, a reprodução,
+a restauração e o experimento óptico separado.
+
 ## Coletar, verificar e consultar
 
 O coletor usa um endereço mensal fixo do INPE, aceita apenas meses encerrados,

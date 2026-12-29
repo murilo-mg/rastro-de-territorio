@@ -41,7 +41,10 @@ const OPENAPI = {
     } } },
   },
 };
-let catalogoEmMemoria;
+// Um binding pode mudar entre invocações do mesmo isolate.
+// Só valores resolvidos entram no cache. I/O continua pertencendo à requisição.
+const catalogos = new WeakMap();
+const VALIDADE_MS = 60_000;
 
 function jsonBytes(value) {
   return new TextEncoder().encode(JSON.stringify(value));
@@ -59,22 +62,19 @@ async function responder(request, corpo, status = 200, extras = {}) {
 }
 
 async function obterCatalogo(request, env) {
-  if (!catalogoEmMemoria) {
-    catalogoEmMemoria = (async () => {
-      const resposta = await env.ASSETS.fetch(new Request(new URL("/catalogo.json", request.url)));
-      if (!resposta.ok) throw new Error("Catálogo estático indisponível");
-      const catalogo = await resposta.json();
-      if (catalogo.versao_portal !== 4 || !Array.isArray(catalogo.resultados)
-          || !Array.isArray(catalogo.referencia_municipal)) {
-        throw new Error("Versão ou estrutura do catálogo incompatível");
-      }
-      return catalogo;
-    })().catch(erro => {
-      catalogoEmMemoria = undefined;
-      throw erro;
-    });
+  const assets = env.ASSETS;
+  const agora = Date.now();
+  const salvo = catalogos.get(assets);
+  if (salvo && agora >= salvo.inicio && agora - salvo.inicio < VALIDADE_MS) return salvo.dados;
+  const resposta = await assets.fetch(new Request(new URL("/catalogo.json", request.url)));
+  if (!resposta.ok) throw new Error("Catálogo estático indisponível");
+  const dados = await resposta.json();
+  if (dados.versao_portal !== 4 || !Array.isArray(dados.resultados)
+      || !Array.isArray(dados.referencia_municipal)) {
+    throw new Error("Versão ou estrutura do catálogo incompatível");
   }
-  return catalogoEmMemoria;
+  if ((catalogos.get(assets)?.inicio ?? -1) < agora) catalogos.set(assets, {inicio: agora, dados});
+  return dados;
 }
 
 function normalizar(texto) {
@@ -190,11 +190,20 @@ async function endpointApi(request, env) {
           && (!/^13\d{5}$/.test(municipioId) || resolverMunicipio(catalogo, municipioId) === undefined)) {
         return responder(request, { detail: "Código não consta da referência municipal" }, 404);
       }
-      if (!r.municipios_diarios?.length && municipioId !== null) {
+      if (municipioId !== null && (r.matriz_disponivel === false || !Array.isArray(r.municipios_diarios))) {
         return responder(request, { detail: "Resultado sem matriz municipal diária" }, 409);
       }
       const codigo = municipioId === "sem_codigo" ? null : municipioId;
       const matriz = municipioId === null ? null : r.municipios_diarios.find(g => g.codigo === codigo);
+      if (municipioId !== null) {
+        const esperado = r.municipios.find(g => g.codigo === codigo)?.deteccoes ?? 0;
+        const serie = matriz?.valores;
+        if ((!matriz && esperado > 0) || (matriz && (!Array.isArray(serie)
+            || serie.length !== r.dias.length || serie.some(n => !Number.isSafeInteger(n) || n < 0)
+            || serie.reduce((s, n) => s + n, 0) !== esperado))) {
+          return responder(request, { detail: "Série municipal diária inconsistente" }, 409);
+        }
+      }
       const dias = r.dias.map((d, i) => ({ dia_utc: d[0], deteccoes: municipioId === null ? d[1] : matriz?.valores[i] || 0 }));
       return responder(request, { mes, municipio_id: municipioId, cobertura: "desconhecida",
         aviso: "Zero significa ausência de registros, não ausência de fogo. Série diária descritiva.", dias });

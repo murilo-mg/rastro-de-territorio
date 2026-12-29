@@ -52,6 +52,8 @@
     else if (estado.inicio !== meses[0] || estado.fim !== meses.at(-1)) {
       q.set("inicio", estado.inicio); q.set("fim", estado.fim);
     }
+    if (janela !== 28) q.set("janela", String(janela));
+    if (minimo !== 2) q.set("minimo", String(minimo));
     if (estado.codigo) q.set("municipio", estado.codigo);
     if (estado.comparar) q.set("comparar", estado.comparar);
     try { history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "") + location.hash); }
@@ -165,6 +167,76 @@
     texto("grafico-leitura", M.intervaloLegivel(estado.inicio, estado.fim) + " · " + M.numero(resumo.total) + " detecções");
   }
 
+  let janela = 28, minimo = 2, celulas = null, picos = new Set();
+  const decimal = new Intl.NumberFormat("pt-BR", {maximumFractionDigits:2});
+  function sinais() {
+    const t = RastroSinais.triagem(catalogo, estado, janela);
+    picos = new Set(t.picos.map(d => d.data));
+    visivel("sinais", true);
+    const intervalo = M.intervaloLegivel(estado.inicio, estado.fim);
+    texto("sinais-recorte", nome(estado.codigo) + " · " + intervalo + " · UTC");
+    texto("sinais-resumo", t.avaliados
+      ? M.numero(t.picos.length) + (t.picos.length === 1 ? " pico" : " picos") + " em " + M.numero(t.avaliados) + " dias avaliados de " + M.numero(t.dias.length) + " publicados."
+      : "Sem dias avaliáveis neste recorte.");
+    const causas = {historico:"histórico insuficiente", dados:"dados incompatíveis ou indisponíveis",
+      aviso:"aviso de imageamento na data ou na referência", constante:"MAD igual a zero"};
+    const motivos = Object.entries(t.motivos).filter(([,n]) => n).map(([chave,n]) => M.numero(n) + " por " + causas[chave]);
+    texto("sinais-limites", (motivos.length ? "Dias sem escore — " + motivos.join(", ") + ". " : "") +
+      (resumo.lacunas ? "Meses ausentes ficam fora da contagem. " : "") + "Triagem exploratória, sem ajuste sazonal.");
+    const lista = $("picos-lista");
+    lista.replaceChildren();
+    visivel("picos-box", !!t.picos.length);
+    for (const d of t.picos) {
+      const tr = document.createElement("tr");
+      const cab = document.createElement("th");
+      cab.scope = "row"; cab.dataset.label = "Data UTC";
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = d.data.split("-").reverse().join("/");
+      b.addEventListener("click", () => {
+        escolher(d.data.slice(0,7));
+        $("serie-diaria").focus();
+      });
+      cab.append(b); tr.append(cab);
+      for (const [rotulo,n] of [["Registros",d.n],["Mediana",d.mediana],["MAD",d.mad],["Escore",d.z]]) {
+        const td = document.createElement("td");
+        td.dataset.label = rotulo; td.className = "num"; td.textContent = decimal.format(n);
+        tr.append(td);
+      }
+      lista.append(tr);
+    }
+    texto("h3-recorte", "Amazonas · " + intervalo + " · resolução 6");
+    celulas = RastroSinais.recorrencia(mapa, resumo, estado.codigo);
+    mostrarGrade();
+  }
+
+  function mostrarGrade() {
+    visivel("h3-filtro", !celulas.motivo);
+    visivel("h3-visual", !celulas.motivo);
+    const el = $("h3-mapa"), lista = $("h3-lista");
+    el.replaceChildren(); lista.replaceChildren();
+    if (celulas.motivo) { texto("h3-resumo", celulas.motivo); return; }
+    const itens = celulas.repetidas.filter(c => c.meses.length >= minimo);
+    const frase = M.numero(itens.length) + " de " + M.numero(celulas.ocupadas) +
+      " células ocupadas têm registros em pelo menos " + minimo + " meses.";
+    texto("h3-resumo", minimo > resumo.resultados.length ? "O mínimo escolhido supera o número de meses do recorte." : frase);
+    visivel("h3-visual", itens.length > 0);
+    if (!itens.length) return;
+    el.setAttribute("viewBox", mapa.viewbox.join(" "));
+    el.setAttribute("aria-label", frase + " Cada ponto representa uma célula.");
+    add(el, "path", {class:"fundo", "fill-rule":"evenodd", d:Object.values(mapa.municipios).map(g => g.path).join(" ")});
+    // Um caminho por conjunto evita milhares de nós no DOM.
+    const marcas = itens.map(({centro:[x,y]}) => "M" + x + "," + y + "m-3,0a3,3 0 1,0 6,0a3,3 0 1,0 -6,0Z");
+    add(el, "path", {class:"pontos",d:marcas.join("")});
+    texto("h3-legenda", "Cada ponto representa uma célula com registros em meses distintos. Pontos próximos podem se sobrepor. " +
+      (resumo.avisos.length ? "O período inclui avisos de imageamento." : ""));
+    for (const c of itens.slice(0,8)) {
+      const li = document.createElement("li");
+      li.textContent = c.id + " · " + c.meses.length + " meses · " + M.numero(c.total) +
+        " detecções · " + c.meses.map(M.mesLegivel).join(", ");
+      lista.append(li);
+    }
+  }
+
   function diario() {
     const unico = estado.inicio === estado.fim;
     visivel("diario-box", unico); visivel("diario-placeholder", !unico);
@@ -177,12 +249,13 @@
     texto("legenda-serie", nome(estado.codigo) + " · UTC · " + M.mesLegivel(r.mes));
     texto("diario-nota", valores === null ? "Matriz diária municipal indisponível; não imputamos zeros." : "Inspeção diária, não comparação de risco; cobertura observacional desconhecida.");
     if (valores === null) return;
+    if (picos.size) texto("diario-nota", "Barras em terracota indicam picos na janela de " + janela + " dias. Cobertura observacional desconhecida.");
     const max = Math.max(1, ...valores), base = 125, passo = 674 / valores.length;
     add(el, "line", {x1: 36, x2: 710, y1: base, y2: base, class: "grade"});
     add(el, "text", {x: 30, y: 20, "text-anchor": "end"}, M.numero(max));
     valores.forEach((n, i) => {
       const x = 36 + i * passo, h = n / max * 105;
-      const bar = n ? add(el, "rect", {x, y: base - h, width: passo - 3, height: h, class: "barra-tempo"}) :
+      const bar = n ? add(el, "rect", {x, y: base - h, width: passo - 3, height: h, class: picos.has(r.dias[i][0]) ? "barra-tempo dia-pico" : "barra-tempo"}) :
         add(el, "line", {x1: x, x2: x + passo - 3, y1: base, y2: base, class: "zero"});
       add(bar, "title", {}, r.dias[i][0] + " UTC: " + M.numero(n));
       if (i % 5 === 0 || i === valores.length - 1) add(el, "text", {x: x + passo / 2, y: base + 19, "text-anchor": "middle"}, String(i + 1));
@@ -393,7 +466,8 @@
     if (!mapa) return;
     const grupos = previa ? previa.grupos : resumo.grupos;
     const recorteMeses = previa ? [previa.mes] : resumo.resultados.map(r => r.mes);
-    gruposMapa = C.mapaDados(mapa.periodos_espaciais, grupos, recorteMeses, modoMapa);
+    const quantidadeEsperada = previa ? 1 : resumo.esperados;
+    gruposMapa = C.mapaDados(mapa.periodos_espaciais, grupos, recorteMeses, modoMapa, quantidadeEsperada);
     const leg = modoMapa === "inpe" ? "município informado pelo INPE" : modoMapa === "espacial" ? "atribuição espacial pela malha IBGE" : "diferença espacial − informada";
     texto("mapa-recorte", (previa ? M.mesLegivel(previa.mes) + " · prévia" : M.intervaloLegivel(estado.inicio, estado.fim)) + " · " + leg);
     visivel("mapa-previa", !!previa);
@@ -412,9 +486,9 @@
     if (modoMapa === "inpe") {
       const fora = M.soma([...grupos].filter(([c]) => !limites.has(c)).map(([, n]) => n));
       texto("mapa-nao-mapeados", fora ? M.numero(fora) + " detecções em grupos sem geometria municipal reconhecida." : "Todos os grupos com registros têm geometria municipal reconhecida.");
-    } else texto("mapa-nao-mapeados", gruposMapa.completo ? M.numero(gruposMapa.semAtribuicao) + " detecções sem atribuição espacial única; não mapeadas." : "Sem dados espaciais completos neste recorte.");
+    } else texto("mapa-nao-mapeados", gruposMapa.completo ? M.numero(gruposMapa.semAtribuicao) + (gruposMapa.semAtribuicao === 1 ? " detecção sem atribuição espacial única, fora do mapa." : " detecções sem atribuição espacial única, fora do mapa.") : "Sem dados espaciais completos neste recorte.");
     visivel("mapa-diagnostico", modoMapa !== "inpe");
-    if (modoMapa !== "inpe") texto("mapa-diagnostico", gruposMapa.diagnosticos + " de " + recorteMeses.length + " meses publicados com diagnóstico." +
+    if (modoMapa !== "inpe") texto("mapa-diagnostico", gruposMapa.diagnosticos + " de " + quantidadeEsperada + " meses do intervalo com diagnóstico." +
       (gruposMapa.completo ? " " + M.numero(gruposMapa.divergencias) + " divergências individuais; o saldo municipal não equivale à sua quantidade." : " Não imputamos zeros para meses sem diagnóstico."));
     $("mapa-selecao").disabled = !limites.has(estado.codigo);
     const link = $("link-mapa");
@@ -478,12 +552,24 @@
   function render() {
     previa = null;
     resumo = M.resumo(catalogo, estado);
-    espelhar(); metricas(); grafico(); diario(); cartografia(); ranking(); evidencia();
+    espelhar(); metricas(); grafico(); sinais(); diario(); cartografia(); ranking(); evidencia();
     document.querySelectorAll("#resultados tr").forEach(tr => { tr.hidden = tr.dataset.mes < estado.inicio || tr.dataset.mes > estado.fim; });
     atualizarURL();
   }
 
   controles.forEach(id => { $(id).disabled = false; });
+  visivel("link-sinais", true);
+  $("janela-sinais").addEventListener("change", e => {
+    parar(); janela = Number(e.target.value); sinais(); diario(); atualizarURL();
+  });
+  $("minimo-h3").addEventListener("change", e => {
+    parar(); minimo = Number(e.target.value); mostrarGrade(); atualizarURL();
+  });
+  const opcoes = new URLSearchParams(location.search);
+  if (["14","42"].includes(opcoes.get("janela"))) janela = Number(opcoes.get("janela"));
+  if (["3","5"].includes(opcoes.get("minimo"))) minimo = Number(opcoes.get("minimo"));
+  $("janela-sinais").value = String(janela);
+  $("minimo-h3").value = String(minimo);
   prepararMapa();
   $("municipio").addEventListener("change", e => territorio(e.target.value));
   $("comparar").addEventListener("change", e => { parar(); estado.comparar = e.target.value !== estado.codigo ? e.target.value : ""; render(); });
