@@ -1,0 +1,41 @@
+[
+  {
+    "antes": "S2B_T20MMS_20250827T142713_L2A",
+    "depois": "S2C_T20MMS_20250921T142816_L2A",
+    "pares": 65536,
+    "pares_validos": 59831,
+    "fracao_valida": 0.9129486083984375,
+    "mediana_dnbr": -0.03684730497023552,
+    "epsg": 32720,
+    "x0": 493400,
+    "y0": 9171700,
+    "lado": 256,
+    "resolucao_m": 20
+  },
+  {
+    "antes": "S2B_T20MMS_20250827T142713_L2A",
+    "depois": "S2C_T20MMS_20250921T142816_L2A",
+    "pares": 65536,
+    "pares_validos": 64246,
+    "fracao_valida": 0.980316162109375,
+    "mediana_dnbr": 0.009234148879357085,
+    "epsg": 32720,
+    "x0": 478040,
+    "y0": 9171700,
+    "lado": 256,
+    "resolucao_m": 20
+  },
+  {
+    "antes": "S2B_T20MMS_20250827T142713_L2A",
+    "depois": "S2C_T20MMS_20250921T142816_L2A",
+    "pares": 65536,
+    "pares_validos": 62153,
+    "fracao_valida": 0.9483795166015625,
+    "mediana_dnbr": 0.005088977162323427,
+    "epsg": 32720,
+    "x0": 462680,
+    "y0": 9171700,
+    "lado": 256,
+    "resolucao_m": 20
+  }
+]

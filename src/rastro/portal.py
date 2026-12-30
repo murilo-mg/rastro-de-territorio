@@ -35,13 +35,15 @@ CSS_DIA6, JS_DIA6, PAGINA_DIA6 = _fontes(_FRONTEND / "dia6", ("modelo.js", "cart
 CSS_DIA5, JS_DIA5, PAGINA_DIA5 = _fontes(_FRONTEND / "dia5", ("modelo.js", "painel.js"))
 
 
-def _cabecalhos_cloudflare(*, legado=False, dia5=False, dia6=False, dia7=False):
+def _cabecalhos_cloudflare(*, legado=False, dia5=False, dia6=False, dia7=False, dia8=False):
     js, css = (JS_DIA5, CSS_DIA5) if dia5 else (JS_DIA6, CSS_DIA6) if dia6 else (JS_DIA7, CSS_DIA7) if dia7 else (JS, PORTAL_CSS)
     script_caderno = "" if legado else f" 'sha256-{_hash_csp(CADERNO_JS)}'"
     estilo_caderno = "" if legado else f" 'sha256-{_hash_csp(CSS)}'"
     csp = (f"default-src 'none'; script-src 'sha256-{_hash_csp(js)}'{script_caderno}; "
            f"style-src 'sha256-{_hash_csp(css)}'{estilo_caderno}; connect-src 'none'; "
            "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+    if not (dia5 or dia6 or dia7 or dia8):
+        csp += "; img-src data:"
     return ("/*\n"
             "  X-Content-Type-Options: nosniff\n"
             "  Referrer-Policy: no-referrer\n"
@@ -100,7 +102,7 @@ def _mapa_resumido(mapa, *, dia5=False, dia6=False, dia7=False):
     return dados
 
 
-def _pagina(catalogo, *, mapa=None, dia5=False, dia6=False, dia7=False):
+def _pagina(catalogo, *, mapa=None, dia5=False, dia6=False, dia7=False, dia8=False):
     css, js, pagina = (CSS_DIA5, JS_DIA5, PAGINA_DIA5) if dia5 else (CSS_DIA6, JS_DIA6, PAGINA_DIA6) if dia6 else (CSS_DIA7, JS_DIA7, PAGINA_DIA7) if dia7 else (PORTAL_CSS, JS, PAGINA)
     resultados = catalogo["resultados"]
     opcoes = "".join(
@@ -150,7 +152,13 @@ def _pagina(catalogo, *, mapa=None, dia5=False, dia6=False, dia7=False):
            "object-src 'none'; base-uri 'none'; form-action 'none'")
     link_mapa = ('<a id="link-mapa" href="mapa.html">Explorar mapa territorial e diagnóstico espacial</a>'
                  if mapa is not None else "")
+    icone = ""
+    if not (dia5 or dia6 or dia7 or dia8):
+        csp += "; img-src data:"
+        png = (_FRONTEND / "icone.b64").read_text(encoding="ascii").strip()
+        icone = f'<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,{png}">\n'
     return pagina.substitute(
+        icone=icone,
         css=css, js=js, csp=html.escape(csp, quote=True),
         dados=_json_html(catalogo), dados_mapa=_json_html(_mapa_resumido(mapa, dia5=dia5, dia6=dia6, dia7=dia7)),
         n_meses="1 mês disponível" if len(resultados) == 1 else f"{len(resultados)} meses disponíveis", meses=opcoes, municipios=selecao,

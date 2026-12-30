@@ -242,3 +242,7 @@ Documentação: [contrato dos dados](docs/DADOS.md),
 [referência municipal](docs/REFERENCIA_MUNICIPAL.md),
 [API](docs/API.md), [caderno](docs/CADERNO.md) e
 [diagnóstico de evolução](docs/RETOMADA.md).
+
+## Dia 9
+
+[Experimento óptico com Sentinel-2](docs/DIA_9.md) e ícone da página inicial.

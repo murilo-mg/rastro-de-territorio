@@ -28,8 +28,8 @@ def _hash(bruto):
     return hashlib.sha256(bruto).hexdigest()
 
 
-def _index(catalogo, dados, *, dia5=False, dia6=False, dia7=False):
-    return _pagina(catalogo, mapa=dados, dia5=dia5, dia6=dia6, dia7=dia7)
+def _index(catalogo, dados, *, dia5=False, dia6=False, dia7=False, dia8=False):
+    return _pagina(catalogo, mapa=dados, dia5=dia5, dia6=dia6, dia7=dia7, dia8=dia8)
 
 
 def _index_anterior(catalogo):
@@ -44,14 +44,14 @@ def _index_anterior(catalogo):
     return resultado
 
 
-def _headers(*, anterior=False, dia5=False, dia6=False, dia7=False):
+def _headers(*, anterior=False, dia5=False, dia6=False, dia7=False, dia8=False):
     from ..caderno import _hash_csp
 
     return (
         (
             _cabecalhos_anteriores()
             if anterior
-            else _cabecalhos_cloudflare(dia5=dia5, dia6=dia6, dia7=dia7)
+            else _cabecalhos_cloudflare(dia5=dia5, dia6=dia6, dia7=dia7, dia8=dia8)
         )
         .replace("script-src ", f"script-src 'sha256-{_hash_csp(MAP_JS)}' ", 1)
         .replace("style-src ", f"style-src 'sha256-{_hash_csp(MAP_CSS)}' ", 1)
@@ -95,6 +95,7 @@ def _catalogo(portal, *, integrado=False):
             valido = index == _index_anterior(catalogo)
         elif headers in {
             _headers().encode(),
+            _headers(dia8=True).encode(),
             _headers(dia5=True).encode(),
             _headers(dia6=True).encode(),
             _headers(dia7=True).encode(),
@@ -106,6 +107,7 @@ def _catalogo(portal, *, integrado=False):
                     dados,
                     dia5=headers == _headers(dia5=True).encode(),
                     dia6=headers == _headers(dia6=True).encode(),
+                    dia8=headers == _headers(dia8=True).encode(),
                     dia7=headers == _headers(dia7=True).encode(),
                 )
             except (KeyError, TypeError, AttributeError) as erro:
@@ -117,6 +119,11 @@ def _catalogo(portal, *, integrado=False):
         _cabecalhos_anteriores(legado=True).encode(),
     }:
         valido = index == _pagina_anterior(catalogo)
+    elif headers in {
+        _cabecalhos_cloudflare(dia8=True).encode(),
+        _cabecalhos_cloudflare(dia8=True, legado=True).encode(),
+    }:
+        valido = index == _pagina(catalogo, dia8=True)
     elif headers in {
         _cabecalhos_cloudflare(dia7=True).encode(),
         _cabecalhos_cloudflare(dia7=True, legado=True).encode(),
