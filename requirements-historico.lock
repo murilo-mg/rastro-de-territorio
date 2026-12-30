@@ -1,0 +1,4 @@
+# Somente aquisição/reprodução das planilhas MapBiomas; sem uso no portal.
+defusedxml==0.7.1
+et-xmlfile==2.0.0
+openpyxl==3.1.5

@@ -87,3 +87,14 @@ Antes de publicar, confira o catálogo e execute
 Para novos períodos, regenere um portal-base, integre a malha e os
 diagnósticos e promova o conjunto completo; não copie só o HTML.
 O [Dia 4](DIA_4.md) detalha os comandos e os critérios de verificação.
+
+
+## Extensão histórica (Dia 10)
+
+A página `site/historico/index.html` e os cinco arquivos auxiliares são
+assets estáticos. Não altere `run_worker_first: ["/api/*"]`: assim, as
+consultas ao histórico não consomem o orçamento da API. Antes de publicar,
+execute `python scripts/conferir_historico.py`, além da auditoria e dos
+testes. Se o portal foi regenerado com novos meses, siga a seção de
+atualizações do [Dia 10](DIA_10.md) para reinstalar/verificar a extensão
+antes de trocar o site. Não envie os ZIP originais de dados ao Cloudflare.

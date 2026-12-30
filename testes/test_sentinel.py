@@ -56,6 +56,7 @@ class Sentinel(unittest.TestCase):
         import base64
         import re
         from rastro.geo.conferencia import _headers, _index
+        from rastro.historico import incluir_csp, incluir_link
 
         raiz = Path(__file__).resolve().parents[1] / "site"
         dados = [
@@ -63,8 +64,8 @@ class Sentinel(unittest.TestCase):
             for arq in ("catalogo.json", "mapa.json")
         ]
         html = _index(*dados)
-        self.assertEqual(html, (raiz / "index.html").read_bytes())
-        self.assertEqual(_headers(), (raiz / "_headers").read_text())
+        self.assertEqual(incluir_link(html), (raiz / "index.html").read_bytes())
+        self.assertEqual(incluir_csp(_headers()), (raiz / "_headers").read_text())
         self.assertIn("img-src data:", _headers())
         self.assertIn("connect-src 'none'", _headers())
         png = re.search(rb'href="data:image/png;base64,([^"]+)"', html)

@@ -6,7 +6,7 @@ export default [
       sourceType: "script",
       globals: {
         document: "readonly", location: "readonly", history: "readonly",
-        URLSearchParams: "readonly", setInterval: "readonly", clearInterval: "readonly",
+        URLSearchParams: "readonly", matchMedia: "readonly", setInterval: "readonly", clearInterval: "readonly",
       },
     },
     rules: { "no-undef": "error" },

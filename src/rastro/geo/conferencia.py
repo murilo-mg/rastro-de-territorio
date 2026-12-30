@@ -75,6 +75,9 @@ def _catalogo(portal, *, integrado=False):
         "resultados",
         "cadernos",
     }
+    tem_historico = integrado and ((portal / "historico").exists() or (portal / "historico").is_symlink())
+    if tem_historico:
+        esperados.add("historico")
     if integrado:
         esperados.update({*ARQUIVOS, "mapa-manifesto.json"})
     if {p.name for p in portal.iterdir()} != esperados:
@@ -90,7 +93,14 @@ def _catalogo(portal, *, integrado=False):
         raise ValueError("Catálogo incompatível")
     index = _regular(portal, "index.html", LIMITE_PORTAL)
     headers = _regular(portal, "_headers")
-    if integrado:
+    if tem_historico:
+        from .. import historico
+
+        dados = _json_estrito(_regular(portal, "mapa.json"))
+        valido = (headers == historico.incluir_csp(_headers()).encode()
+                  and index == historico.incluir_link(_index(catalogo, dados)))
+        historico.verificar(portal)
+    elif integrado:
         if headers == _headers(anterior=True).encode():
             valido = index == _index_anterior(catalogo)
         elif headers in {

@@ -10,9 +10,19 @@ from rastro.auditoria import _pendencias, auditar
 from rastro.geo.conferencia import _headers, _index, conferir_conteudo
 from rastro.geo.formato import canonico, identidade
 from rastro.geo.mapa_html import renderizar
+from rastro.historico import LINK
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 HOJE = datetime(2026, 12, 28, tzinfo=timezone.utc)
+
+
+def copiar_dia9(site):
+    """Recria uma publicação anterior, sem o módulo histórico independente."""
+    shutil.copytree(SITE, site)
+    shutil.rmtree(site / "historico")
+    index = site / "index.html"
+    index.write_bytes(index.read_bytes().replace(LINK, b"", 1))
+    (site / "_headers").write_text(_headers())
 
 
 class TestAuditoria(unittest.TestCase):
@@ -68,7 +78,7 @@ class TestAuditoria(unittest.TestCase):
 
     def test_erro_em_matriz_mesmo_com_html_regenerado(self):
         site = self.pasta / "site"
-        shutil.copytree(SITE, site)
+        copiar_dia9(site)
         c = json.loads((site / "catalogo.json").read_bytes())
         mapa = json.loads((site / "mapa.json").read_bytes())
         c["resultados"][0]["municipios_diarios"][0]["valores"][0] += 1
@@ -79,7 +89,7 @@ class TestAuditoria(unittest.TestCase):
 
     def test_compatibilidade_dia6_e_csp(self):
         site = self.pasta / "site"
-        shutil.copytree(SITE, site)
+        copiar_dia9(site)
         c = json.loads((site / "catalogo.json").read_bytes())
         mapa = json.loads((site / "mapa.json").read_bytes())
         dia6 = _index(c, mapa, dia6=True)
@@ -99,7 +109,7 @@ class TestAuditoria(unittest.TestCase):
 
     def test_compatibilidade_dia7_e_csp(self):
         site = self.pasta / "site"
-        shutil.copytree(SITE, site)
+        copiar_dia9(site)
         catalogo = json.loads((site / "catalogo.json").read_bytes())
         mapa = json.loads((site / "mapa.json").read_bytes())
         pagina, headers = _index(catalogo, mapa, dia7=True), _headers(dia7=True).encode()
@@ -113,7 +123,7 @@ class TestAuditoria(unittest.TestCase):
 
     def test_verifica_pares_apesar_de_hashes_regenerados(self):
         site = self.pasta / "site"
-        shutil.copytree(SITE, site)
+        copiar_dia9(site)
         catalogo = json.loads((site / "catalogo.json").read_bytes())
         original = (site / "mapa.json").read_bytes()
         manifesto = json.loads((site / "mapa-manifesto.json").read_bytes())
@@ -147,7 +157,7 @@ class TestAuditoria(unittest.TestCase):
     def test_categorias_legitimas_sem_comparacao(self):
         # Simula a presença de categorias raras no agregado, sem reprocessar geometria.
         site = self.pasta / "site"
-        shutil.copytree(SITE, site)
+        copiar_dia9(site)
         catalogo = json.loads((site / "catalogo.json").read_bytes())
         mapa = json.loads((site / "mapa.json").read_bytes())
         meta = json.loads((site / "mapa-manifesto.json").read_bytes())

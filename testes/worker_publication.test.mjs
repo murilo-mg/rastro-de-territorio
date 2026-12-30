@@ -88,7 +88,7 @@ test("CSP HTTP contempla portal, mapa e caderno sem unsafe-inline ou rede", asyn
   assert.ok(csp.includes("connect-src 'none'"));
   assert.ok(!csp.includes("unsafe-inline"));
   const catalogo=JSON.parse(await readFile(path.join(raiz,"catalogo.json"),"utf8"));
-  for(const nome of ["index.html","mapa.html",`cadernos/${catalogo.resultados[0].execucao_sha256}.html`]){
+  for(const nome of ["index.html","mapa.html","historico/index.html",`cadernos/${catalogo.resultados[0].execucao_sha256}.html`]){
     const html=await readFile(path.join(raiz,nome),"utf8");
     for(const regex of [/<script>([\s\S]*?)<\/script>/,/<style>([\s\S]*?)<\/style>/]){
       const conteudo=html.match(regex)[1];

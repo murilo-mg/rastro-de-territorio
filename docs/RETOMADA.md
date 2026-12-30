@@ -1,5 +1,12 @@
 # Diagnóstico inicial e plano de evolução
 
+## Atualização em 30/12/2026 — Dia 10
+
+Arquivo histórico agregado INPE 1998–2026 e MapBiomas Fogo 5.1 1985–2025,
+com visualização anual/mensal e 62 municípios. A camada detalhada continua
+com a retenção anterior. Ver [Dia 10](DIA_10.md), inclusive a remontagem
+manual em cada nova publicação e as limitações científicas.
+
 ## Atualização em 27/12/2026 — Dia 5
 
 Atlas editorial com mapa municipal integrado, filtros sincronizados, série mensal,

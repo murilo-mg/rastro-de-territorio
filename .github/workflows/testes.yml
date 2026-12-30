@@ -43,6 +43,8 @@ jobs:
           diff -u docs/evidencias/dia7.json "$RUNNER_TEMP/sinais.json"
           python scripts/conferir_investigacao.py > "$RUNNER_TEMP/investigacao.json"
           diff -u docs/evidencias/dia8.json "$RUNNER_TEMP/investigacao.json"
+          python scripts/conferir_historico.py > "$RUNNER_TEMP/historico.json"
+          diff -u docs/evidencias/dia10.json "$RUNNER_TEMP/historico.json"
 
       - name: Configurar Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -64,6 +66,7 @@ jobs:
         run: |
           python scripts/verificar_navegador.py
           python scripts/verificar_mapa_navegador.py
+          python scripts/verificar_historico_navegador.py
 
   geo:
     runs-on: ubuntu-latest

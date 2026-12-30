@@ -17,6 +17,15 @@ códigos municipais informados pela fonte. O [registro da análise real](docs/VA
 descreve a entrada e as regras anteriores. Reprocessar os mesmos bytes com
 as regras atuais preserva as contagens e gera outra identidade de execução.
 
+## Atlas histórico (Dia 10)
+
+Abra **[Histórico](site/historico/index.html)** no portal: INPE de junho de
+1998 a novembro de 2026 (299.315 detecções) e MapBiomas Fogo 5.1 de
+1985 a 2025 (área queimada), com série anual/mensal interativa e os 62
+municípios. A extensão compacta não altera a API v1 nem os cadernos de
+resolução diária. As duas medidas representam fenômenos diferentes.
+Consulte [método, reprodução e limites](docs/DIA_10.md).
+
 ## Instalar e processar
 
 Requer Python 3.12 ou superior e Linux. O núcleo usa a biblioteca padrão;
